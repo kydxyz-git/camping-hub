@@ -273,14 +273,15 @@ def merge_text(ps, tags=''):
             out[-1] = {**out[-1], 'html': out[-1]['html'] + f'<p>{html.escape(tags)}</p>', 'plain': out[-1]['plain'] + '\n\n' + tags}
         else:
             out.append({'k': 'text', 'html': f'<p>{html.escape(tags)}</p>', 'plain': tags})
-    # 본문 글자는 나눔고딕 15로 못박음 (261129 소제목 24px가 뒤 본문까지 번져 커짐 → 사장님 "나눔고딕 15로 바꿔서 내가 올렸어")
+    # 본문 글자는 BODY_STYLE로 못박음 (261129 소제목 24px가 뒤 본문까지 번져 커짐 → 사장님 "나눔고딕 15로 바꿔서 내가 올렸어")
     for p in out:
         if p['k'] == 'text':
             p['html'] = re.sub(r'<p>(?!<br>)(.*?)</p>', rf'<p><span style="{BODY_STYLE}">\1</span></p>', p['html'])
     return out
 
 
-BODY_STYLE = "font-family:'나눔고딕',NanumGothic,nanumgothic,sans-serif;font-size:15px;"
+# 261129 사장님 "이거는 니가 추천해줘야지" → 추천안 나눔바른고딕 16 채택 (휴대폰 독자·나눔스퀘어 소제목과 같은 계열)
+BODY_STYLE = "font-family:'나눔바른고딕',NanumBarunGothic,nanumbarungothic,sans-serif;font-size:16px;"
 
 
 PAGE =r'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
