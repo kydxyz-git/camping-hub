@@ -155,6 +155,28 @@ def one_sentence_per_line(p):
 
 SHORT_JOIN = 12
 
+# 소제목 크게 (261129 사장님 "중간 정렬로 글자 키우고 … 글자체라던지 앞뒤 도형 서식이라던지 아무튼 가독성 좋게").
+# 본문은 왼쪽 그대로, 소제목만 가운데: 위 장식 줄 + (번호면 STEP 01) + 큰 굵은 제목. 원고 json에 "head": "big"인 글만(시험 중).
+HEAD_FONT = "'NanumSquare','나눔스퀘어','Malgun Gothic',sans-serif"
+HEAD_COLOR, HEAD_ACCENT, HEAD_MUTED = '#1f2420', '#2e7d4f', '#a8b0aa'
+
+
+def head_html(h):
+    t = re.sub(r'^■\s*', '', h).strip()
+    m = re.match(r'^(\d+)\.\s*(.+)$', t)
+    c = 'text-align:center;'
+    f = f'font-family:{HEAD_FONT};'
+    rows = ['<p><br></p>', f'<p style="{c}"><span style="font-size:13px;color:{HEAD_MUTED};">─────  ◆  ─────</span></p>']
+    plain = ['─────  ◆  ─────']
+    if m:
+        no, t = m.group(1), m.group(2)
+        rows.append(f'<p style="{c}"><span style="{f}font-size:15px;color:{HEAD_ACCENT};"><b>STEP {int(no):02d}</b></span></p>')
+        plain.append(f'STEP {int(no):02d}')
+    rows.append(f'<p style="{c}"><span style="{f}font-size:24px;color:{HEAD_COLOR};"><b>{html.escape(t)}</b></span></p>')
+    plain.append(t)
+    rows.append('<p><br></p>')
+    return ''.join(rows), '\n'.join(plain) + '\n'
+
 
 def pieces(spec, out):
     """붙여넣을 조각 목록: 이어진 글 블록은 하나로 묶고, 사진은 한 장씩."""
@@ -202,7 +224,8 @@ def pieces(spec, out):
             im = pair(srcs) if len(srcs) > 1 else fit(load(srcs[0]))
             res.append({'k': 'img', 'src': jpeg(im, out / f'{n:02d}.jpg'), 'label': f'사진 {n}' + (' (2장 묶음)' if len(srcs) > 1 else '')})
         elif 'h' in b:
-            text.append((f'<p><b>{html.escape(b["h"])}</b></p><p><br></p>', b['h'] + '\n'))
+            text.append(head_html(b['h']) if spec.get('head') == 'big' else
+                        (f'<p><b>{html.escape(b["h"])}</b></p><p><br></p>', b['h'] + '\n'))
         elif 'link' in b:
             # 주소는 글자 그대로 붙여야 네이버가 링크 카드(미리보기)를 만든다
             if b.get('card_only') or b.get('label'):
