@@ -156,12 +156,13 @@ def one_sentence_per_line(p):
 SHORT_JOIN = 12
 
 # 소제목 크게 (261129 사장님 "중간 정렬로 글자 키우고 … 글자체라던지 앞뒤 도형 서식이라던지 아무튼 가독성 좋게").
-# 본문은 왼쪽 그대로, 소제목만 가운데: 위 장식 줄 + (번호면 STEP 01) + 큰 굵은 제목. 원고 json에 "head": "big"인 글만(시험 중).
+# 본문은 왼쪽 그대로, 소제목만 가운데: 위 장식 줄 + (번호면 01) + 큰 굵은 제목. 261129 수납법 시험 뒤 "잘돼 다 바꿔" → 기본값.
+# 번호 앞 글자는 글마다 다름("여기는 STEP인데 다른데는 STEP이 아니야") → 원고 json "head_label": "STEP" 같이 준 글만 붙임. "head": "plain"이면 옛 모양.
 HEAD_FONT = "'NanumSquare','나눔스퀘어','Malgun Gothic',sans-serif"
 HEAD_COLOR, HEAD_ACCENT, HEAD_MUTED = '#1f2420', '#2e7d4f', '#a8b0aa'
 
 
-def head_html(h):
+def head_html(h, label=''):
     t = re.sub(r'^■\s*', '', h).strip()
     m = re.match(r'^(\d+)\.\s*(.+)$', t)
     c = 'text-align:center;'
@@ -170,8 +171,8 @@ def head_html(h):
     plain = ['─────  ◆  ─────']
     if m:
         no, t = m.group(1), m.group(2)
-        rows.append(f'<p style="{c}"><span style="{f}font-size:15px;color:{HEAD_ACCENT};"><b>STEP {int(no):02d}</b></span></p>')
-        plain.append(f'STEP {int(no):02d}')
+        rows.append(f'<p style="{c}"><span style="{f}font-size:15px;color:{HEAD_ACCENT};"><b>{(label + ' ') if label else ''}{int(no):02d}</b></span></p>')
+        plain.append(f"{(label + ' ') if label else ''}{int(no):02d}")
     rows.append(f'<p style="{c}"><span style="{f}font-size:24px;color:{HEAD_COLOR};"><b>{html.escape(t)}</b></span></p>')
     plain.append(t)
     rows.append('<p><br></p>')
@@ -224,7 +225,7 @@ def pieces(spec, out):
             im = pair(srcs) if len(srcs) > 1 else fit(load(srcs[0]))
             res.append({'k': 'img', 'src': jpeg(im, out / f'{n:02d}.jpg'), 'label': f'사진 {n}' + (' (2장 묶음)' if len(srcs) > 1 else '')})
         elif 'h' in b:
-            text.append(head_html(b['h']) if spec.get('head') == 'big' else
+            text.append(head_html(b['h'], spec.get('head_label', '')) if spec.get('head') != 'plain' else
                         (f'<p><b>{html.escape(b["h"])}</b></p><p><br></p>', b['h'] + '\n'))
         elif 'link' in b:
             # 주소는 글자 그대로 붙여야 네이버가 링크 카드(미리보기)를 만든다
@@ -272,7 +273,14 @@ def merge_text(ps, tags=''):
             out[-1] = {**out[-1], 'html': out[-1]['html'] + f'<p>{html.escape(tags)}</p>', 'plain': out[-1]['plain'] + '\n\n' + tags}
         else:
             out.append({'k': 'text', 'html': f'<p>{html.escape(tags)}</p>', 'plain': tags})
+    # 본문 글자는 나눔고딕 15로 못박음 (261129 소제목 24px가 뒤 본문까지 번져 커짐 → 사장님 "나눔고딕 15로 바꿔서 내가 올렸어")
+    for p in out:
+        if p['k'] == 'text':
+            p['html'] = re.sub(r'<p>(?!<br>)(.*?)</p>', rf'<p><span style="{BODY_STYLE}">\1</span></p>', p['html'])
     return out
+
+
+BODY_STYLE = "font-family:'나눔고딕',NanumGothic,nanumgothic,sans-serif;font-size:15px;"
 
 
 PAGE =r'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
