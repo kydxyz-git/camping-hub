@@ -40,6 +40,8 @@
   .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; font-size:12px; color:var(--muted); }
   .nums b { display:block; font-size:15px; color:var(--text); font-variant-numeric:tabular-nums; }
   /* 시청 유지(롱폼): 시점마다 칸 하나 = 위 % · 막대 · 아래 시각 (사용자 261130 '분 표시랑 그래프가 안 맞는 것 같아') */
+  .lnk { font-size:12px; margin-top:6px; padding:4px 8px; border-radius:6px; background:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lnk b { color:var(--text); }
   .ret-h { font-size:11px; color:var(--muted); margin-top:8px; }
   .ret { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:3px; margin-top:3px; }
   .ret > div { display:flex; flex-direction:column; align-items:stretch; text-align:center; min-width:0; }
@@ -134,6 +136,21 @@ function chart(daily) {
     <div class="muted m-hide">막대 = 하루 조회 · 위 숫자 = 그날 구독 변화 · 분석 숫자는 1~2일 늦게 들어와요</div>`;
 }
 
+let LINKS = { toLong: {}, fromShorts: {} };
+// 롱폼: '쇼츠에서 넘어옴 N명' · 쇼츠: '→ 롱폼 N명' (상세가 있을 때만)
+function linkLine(v) {
+  const short = t => esc(String(t || '').split('|')[0].trim().slice(0, 18));
+  if (v.kind === 'long') {
+    const k = LINKS.fromShorts[v.id];
+    if (k == null) return '';
+    const tot = (v.analytics_life || {}).views || 0;
+    return `<div class="lnk" title="쇼츠의 관련 동영상 링크를 눌러 이 영상으로 온 사람 (공개 뒤 누적, 분석 1~2일 늦음)">↩ 쇼츠에서 넘어옴 <b>${n(k)}명</b>${tot ? ` <span class="muted">· 조회의 ${Math.round(k / tot * 100)}%</span>` : ''}</div>`;
+  }
+  const to = LINKS.toLong[v.id];
+  if (!to || !to.length) return '';
+  const sum = to.reduce((a, x) => a + x.views, 0);
+  return `<div class="lnk" title="${esc(to.map(x => `${x.title} ${x.views}명`).join('\n'))}">→ 롱폼 <b>${n(sum)}명</b> <span class="muted">${to.length === 1 ? short(to[0].title) : `롱폼 ${to.length}개`}</span></div>`;
+}
 function video(v, pv) {
   const life = v.analytics_life || {}, pct = life.averageViewPercentage, r30 = (v.retention || {})['0:30'];
   const isShort = v.kind === 'short', url = isShort ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
@@ -154,7 +171,7 @@ function video(v, pv) {
     <div class="b"><div class="t">${esc(v.title)}</div>
       <div class="tags"><span class="tag ${isShort ? 'short' : 'long'}">${isShort ? '쇼츠' : '롱폼'} ${m}:${String(s).padStart(2, '0')}</span><span class="tag">${md(ymd(kst(v.published)))} 공개</span>${flags.map(f => `<span class="tag ${f[0]}">${esc(f[1])}</span>`).join('')}</div>
       <div class="nums"><div>조회<b>${n(v.views)}${delta(dv)}</b></div><div>평균 시청<b>${pct ? Math.round(pct) + '%' : '<span class="muted">집계 전</span>'}</b></div><div>${isShort ? '구독+' : '0:30 남음'}<b>${isShort ? (life.subscribersGained ?? '-') : (r30 != null ? Math.round(r30 * 100) + '%' : '<span class="muted">집계 전</span>')}</b></div></div>
-      ${ret}</div></a>`;
+      ${linkLine(v)}${ret}</div></a>`;
 }
 
 function render({ cur, prev, board }) {
@@ -162,6 +179,20 @@ function render({ cur, prev, board }) {
   const pv = Object.fromEntries(((prev || {}).videos || []).map(v => [v.id, v]));
   const vids = (cur.videos || []).slice().sort((a, b) => (b.published > a.published ? 1 : -1));
   const pub = vids.filter(v => v.privacy === 'public'), hidden = vids.filter(v => v.privacy !== 'public');
+  // 쇼츠 → 롱폼 (사용자 261130 '롱폼 넘어간 사람 수'): 롱폼 유입 중 SHORTS_CONTENT_LINKS(쇼츠의 관련 동영상 링크)
+  // 롱폼별 합계는 traffic에서, 어느 쇼츠에서 왔는지는 from_shorts(상세, 받아지면)에서
+  const titleOf = Object.fromEntries(vids.map(v => [v.id, v.title]));
+  LINKS = { toLong: {}, fromShorts: {} };
+  for (const v of vids) {
+    if (v.kind !== 'long') continue;
+    const t = ((cur.traffic || {})[v.id] || []).find(x => x.insightTrafficSourceType === 'SHORTS_CONTENT_LINKS');
+    if (t) LINKS.fromShorts[v.id] = t.views || 0;
+    for (const x of v.from_shorts || []) {
+      const sid = x.insightTrafficSourceDetail;
+      if (!titleOf[sid]) continue;
+      (LINKS.toLong[sid] = LINKS.toLong[sid] || []).push({ id: v.id, title: v.title, views: x.views || 0 });
+    }
+  }
   const d7 = (cur.daily || []).slice(-7);
   const sum = (arr, k) => arr.reduce((a, x) => a + (x[k] || 0), 0);
   const subs7 = sum(d7, 'subscribersGained') - sum(d7, 'subscribersLost');
