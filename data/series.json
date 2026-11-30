@@ -984,7 +984,7 @@
     "name": "놀러가기 좋은 펜션",
     "emoji": "🏡",
     "color": "#F5A623",
-    "published": true,
+    "published": false,
     "sort": "created_desc",
     "eps": [
       {
