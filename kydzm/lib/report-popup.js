@@ -104,12 +104,37 @@
 .krp-foot button,.krp-foot a{flex:1;white-space:nowrap;border:1px solid var(--line,#ddd);background:var(--bg,#fff);color:var(--text,#1a1a1a);border-radius:10px;padding:10px 6px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
 .krp-foot .ok{background:var(--pri-bg,#1a1a1a);color:var(--pri-fg,#fff);border-color:var(--pri-bg,#1a1a1a)}
 .krp-nav{flex:0 0 36px!important;padding:10px 0!important}
+/* 가독성 (사용자 261130 '가독성이 너무 떨어지네') — 글자·줄 간격 키우고, 항목은 '무엇'(굵게) / '왜'(아래 줄, 흐리게)로 나눔 */
+.krp{max-width:520px}
+.krp-body{padding:6px 18px 14px;word-break:keep-all;overflow-wrap:anywhere}
+.krp-title{font-size:19px;line-height:1.4;margin:6px 0 4px}
+.krp-one{font-size:15px;line-height:1.7;padding:12px 14px;margin-bottom:14px}
+.krp-kpis{gap:8px;margin-bottom:14px}
+.krp-kpi{padding:10px 12px}.krp-kpi .l{font-size:12px}.krp-kpi .v{font-size:20px;margin:2px 0}.krp-kpi .s{font-size:12px}
+.krp-sec{margin:16px 0 0}
+.krp-sec h4{font-size:14px;margin:0 0 8px;padding-left:8px;border-left:3px solid var(--krp-c,#888)}
+.krp-item{margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--soft,#f6f6f6);font-size:14px;line-height:1.6}
+.krp-item .tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px;background:var(--line,#e5e5e5)}
+.krp-item .tag.good{background:#2f9e5b;color:#fff}.krp-item .tag.bad{background:#e08a1e;color:#fff}
+.krp-item .why{display:block;margin-top:3px;font-size:13px;color:var(--muted,#888)}
+.krp-sec .act{font-size:13px;margin-top:4px}
 /* 채널 색 (사용자 261130 '유튜브인지 인스타인지 팝업창 색으로 구분') — 위 띠·채널 칩·한 줄 요약 왼쪽 줄 */
 .krp{border-top:6px solid var(--krp-c,#888)}
 .krp-ch{background:var(--krp-c,#888)!important;color:#fff!important}
 .krp-one{border-left:4px solid var(--krp-c,#888)}
 `;
     document.head.appendChild(st);
+  }
+
+  // 한 항목: 앞 꼬리표(잘됨:/아쉬움:/[날짜 …])는 칩으로, ' — ' 앞은 굵게 '무엇', 뒤는 아래 줄 '왜'
+  function itemHtml(p) {
+    let s = String(p || '').trim(), tag = '', cls = '';
+    const m = s.match(/^(잘됨|잘된|아쉬움|안됨|안된|주의|추천)\s*[:：]\s*/);
+    if (m) { tag = m[1]; cls = /잘/.test(tag) ? 'good' : /아쉬|안/.test(tag) ? 'bad' : ''; s = s.slice(m[0].length); }
+    else { const b = s.match(/^\[([^\]]{1,24})\]\s*/); if (b) { tag = b[1]; s = s.slice(b[0].length); } }
+    const k = s.indexOf(' — ');
+    const head = k > 0 ? s.slice(0, k) : s, why = k > 0 ? s.slice(k + 3) : '';
+    return `<div class="krp-item">${tag ? `<span class="tag ${cls}">${esc(tag)}</span>` : ''}<b>${esc(head)}</b>${why ? `<span class="why">${esc(why)}</span>` : ''}</div>`;
   }
 
   function cardHtml(r, i, n) {
@@ -124,7 +149,7 @@
         <div class="krp-period">${esc(r.period || '')}</div>
         <div class="krp-one">${esc(r.oneLiner || '')}</div>
         ${(r.kpis || []).length ? `<div class="krp-kpis">${r.kpis.slice(0, 4).map(k => `<div class="krp-kpi"><div class="l">${esc(k.label)}</div><div class="v">${esc(k.value)}</div>${k.sub ? `<div class="s">${esc(k.sub)}</div>` : ''}</div>`).join('')}</div>` : ''}
-        ${secsUse.map(s => `<div class="krp-sec"><h4>${esc(s.title)}</h4>${(s.body || []).slice(0, 4).map(p => `<p>· ${esc(p)}</p>`).join('')}${s.action ? `<div class="act">→ ${esc(s.action)}</div>` : ''}</div>`).join('')}
+        ${secsUse.map(s => `<div class="krp-sec"><h4>${esc(s.title)}</h4>${(s.body || []).slice(0, 4).map(itemHtml).join('')}${s.action ? `<div class="act">→ ${esc(s.action)}</div>` : ''}</div>`).join('')}
       </div>`;
   }
 
