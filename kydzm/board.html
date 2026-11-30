@@ -464,7 +464,7 @@
 </style>
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
-<script src="lib/nav.js?v=261126u"></script>
+<script src="lib/nav.js?v=261130a"></script>
 </head>
 <body class="kn-wide">
 
@@ -742,7 +742,7 @@ function toggleDone(t, doneDate) {
   let nextId = null, nextMsg = '';
   if (t.repeat && t.repeat.every) {
     const base = t.date && t.date > kstToday() ? t.date : kstToday();
-    nextId = createTask({ title: t.title, project: t.project, bucket: 'open', date: nextRepeat(t.repeat, base), repeat: t.repeat });
+    nextId = createTask({ title: t.title, project: t.project, bucket: 'open', date: nextRepeat(t.repeat, base), repeat: t.repeat, ...(t.short ? { short: t.short } : {}), ...(t.link ? { link: t.link } : {}) });   // 한 줄 요약·화면 링크도 다음 회차로 (261130)
     nextMsg = ` · 다음 회차 ${md(nextRepeat(t.repeat, base))}`;
   }
   // 완료 직후: 되돌리기 · 완료 날짜 바꾸기 (사용자 요청 261103)
@@ -1727,6 +1727,8 @@ function taskRowHtml(t, opts = {}) {
   if (t.bucket === 'done' && t.done_at) meta.push(`<span>${md(ymdOf(t.done_at))} 완료</span>`);
   if (t.bucket === 'canceled') meta.push(`<span>취소됨</span>`);
   if (t.deal) { const dl = (S.data.deals || []).find(x => x.id === t.deal); if (dl) meta.push(`<span class="deal-chip">🤝 ${esc(dl.company)}</span>`); }
+  // 할 일에 걸린 관리 화면 (예: 링크 점검 → links.html, 261130) — 누르면 그 화면, 줄 펼치기는 안 함
+  if (t.link && /^[a-z0-9_-]+\.html(\?[^"'<>]*)?(#[^"'<>]*)?$/i.test(t.link)) meta.push(`<a class="auto-chip" href="${esc(t.link)}" target="_top" onclick="event.stopPropagation()">🔗 화면 열기</a>`);
   if (t.auto) meta.push(`<span class="auto-chip" title="${esc(t.auto)}">🤖 자동 결과 확인</span>`);
   if (t.review === 'pending') meta.push(`<button class="rv-btn" data-act="review-ok" data-coll="tasks" data-id="${esc(t.id)}" title="Claude가 한 일 — 맞으면 눌러 확인">🤖 확인</button>`);
   else if (t.by === 'claude') meta.push('<span title="Claude가 마지막으로 바꿈">🤖</span>');
