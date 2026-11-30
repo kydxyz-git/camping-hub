@@ -491,19 +491,37 @@ function wantKind(key) {
 const TUNE_WINDOW = 5, POLL_GAP_HOURS = 48;
 const postText = p => `${p.name || ''} ${p.body || ''}`;
 const isPoll = p => String(p.body || '').includes('①');
+// 261130: 주제는 묶음(tuning.groups — 없으면 낱말 그대로), 점수 = 해당 주제 중 가장 높은 것 + 형식 점수(tuning.formats)
+function postFormat(p) {
+  if (p.kind === '수익화' || p.kind === '특가') return '';
+  const body = String(p.body || '');
+  if (body.includes('①')) return '투표';
+  if (body.includes('맞팔') || body.includes('스하리')) return '맞팔';
+  if (p.kind === '정보') return '정보';
+  const lines = body.split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length <= 3 && [...body].length <= 70 && isQuestion(lines[lines.length - 1] || '')) return '짧은 질문';
+  return '일상';
+}
+// post.py is_question과 같게 — 물음표 없이 끝나는 반말 질문도 질문
+const isQuestion = line => /\?|몇|뭐|어디|언제|어떻게|얼마|하나만|솔직하게|(사람|[어야해둬나니까냐지])$/.test(line.replace(/[ .~!ㅋㅎㅠ]+$/, ''));
+function topicHits(p) {
+  const w = (S.tuning || {}).words || {}, g = (S.tuning || {}).groups || {}, t = postText(p);
+  return Object.keys(w).filter(k => (g[k] || [k]).some(x => t.includes(x)));
+}
 function topicOf(p) {
-  const w = (S.tuning || {}).words || {}, t = postText(p);
+  const w = (S.tuning || {}).words || {};
   let best = '';
-  for (const k of Object.keys(w)) if (t.includes(k) && (best === '' || w[k] > w[best])) best = k;
+  for (const k of topicHits(p)) if (best === '' || w[k] > w[best]) best = k;
   return best;
 }
 function topicScore(p) {
-  const w = (S.tuning || {}).words || {}, t = postText(p);
-  return Object.keys(w).reduce((a, k) => a + (t.includes(k) ? w[k] : 0), 0);
+  const w = (S.tuning || {}).words || {}, hits = topicHits(p);
+  const sc = hits.length ? Math.max(...hits.map(k => w[k])) : 0;
+  return sc + Number(((S.tuning || {}).formats || {})[postFormat(p)] || 0);
 }
 function rankPool(pool, lastTopic) {
   pool = pool.slice(0, TUNE_WINDOW);
-  if (!pool.length || !Object.keys((S.tuning || {}).words || {}).length) return pool[0] || null;
+  if (!pool.length || !(Object.keys((S.tuning || {}).words || {}).length || Object.keys((S.tuning || {}).formats || {}).length)) return pool[0] || null;
   const order = pool.map((_, i) => i).sort((a, b) => (topicScore(pool[b]) - topicScore(pool[a])) || (a - b));
   for (const i of order) if (!lastTopic || topicOf(pool[i]) !== lastTopic) return pool[i];
   return pool[order[0]];
