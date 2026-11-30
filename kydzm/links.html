@@ -155,7 +155,9 @@ function judge(x, lc, api, chrome, mainAf) {
     if (rOk && r.status === 'broken') return ['bad', r.detail || '링크 깨짐', chips];
     if (rOk && r.af && mainAf && r.af !== mainAf) return ['bad', `파트너스 코드가 내 코드(${mainAf})가 아님 — 수익이 안 잡힘`, chips];
     if (cUse && /판매 종료|품절/.test(c.status)) return ['bad', `${c.status}${c.title ? ' — ' + c.title : ''}`, chips];
-    if (cUse && /확인 필요|열기 실패/.test(c.status)) return ['chk', c.status === '확인 필요' ? '구매 버튼은 있는데 품절 옵션이 보임' : 'PC 크롬이 상품 페이지를 못 엶', chips];
+    // '확인 필요' = 구매 버튼은 있는데 옵션 중 일부가 품절 — 색·크기 하나만 품절이어도 걸려 정상인 경우가 많음 → 정상으로 (사용자 261130 '느슨하게 하자')
+    if (cUse && c.status === '확인 필요') return ['ok', '판매 중 (일부 옵션 품절일 수 있음)', chips];
+    if (cUse && c.status === '열기 실패') return ['chk', 'PC 크롬이 상품 페이지를 못 엶', chips];
     if (cUse && c.status === '정상') return ['ok', '판매 중 (PC 크롬)', chips];
     if (aUse && a.api === 'found') return ['ok', '판매 중 (쿠팡 검색)', chips];
     if (aUse) return ['unk', '쿠팡 검색에 안 나옴 → PC 크롬 점검을 아직 못 함', chips];
