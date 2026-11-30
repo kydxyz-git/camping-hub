@@ -1992,6 +1992,7 @@
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
 <script src="lib/nav.js?v=261126u"></script>
+<script src="lib/report-popup.js?v=261130a"></script>
 </head>
 <body>
 
@@ -9730,6 +9731,9 @@ function showApp() {
   loginScreen.style.display = 'none';
   app.classList.add('is-active');
   router();
+  // 안 본 주간 리포트 팝업 (사용자 261130 — 대시보드에서만, 확인 완료 누르면 다시 안 뜸)
+  if (!(location.hash || '').replace(/^#/, '') && !/embed=1/.test(location.search))
+    setTimeout(() => { if (window.kydzReports) kydzReports.popup().catch(() => {}); }, 1500);
 }
 
 // 상단바 액션

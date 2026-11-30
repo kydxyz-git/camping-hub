@@ -1,0 +1,169 @@
+/* 주간 리포트 팝업 + '확인함' 기록 (사용자 261130 '팝업창으로 띄워주면 어때? 확인완료 누르면 안나오게')
+ * - 리포트: 비공개 cupas reports/{instagram,youtube,tiktok,threads,deals}.json (성과 분석과 같은 파일)
+ * - 확인함: 비공개 cupas state/report_seen.json {ids:[], updated_at} — PC에서 확인하면 폰에서도 안 뜸
+ * - 팝업은 주 1회 카드(badgeType weekly)만, 14일 안 것만. 숫자는 이 공개 저장소에 두지 않음.
+ */
+(function () {
+  const REPO = 'kydxyz-git/cupas';
+  const CHANNELS = [
+    { key: 'instagram', label: '인스타' }, { key: 'youtube', label: '유튜브' },
+    { key: 'tiktok', label: '틱톡' }, { key: 'threads', label: '쓰레드' }, { key: 'deals', label: '딜 보드' },
+  ];
+  const CH_LABEL = Object.fromEntries(CHANNELS.map(c => [c.key, c.label]));
+  const SEEN_PATH = 'state/report_seen.json';
+  const LS_SEEN = 'kydz_report_seen';
+  const SS_LATER = 'kydz_report_later';
+
+  function token() { try { return localStorage.getItem('kydz_cupas_gh_token') || localStorage.getItem('kydz_admin_gh_token') || ''; } catch (e) { return ''; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function hdr(raw) {
+    return { Authorization: `Bearer ${token()}`, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  }
+  function lsSeen() { try { return JSON.parse(localStorage.getItem(LS_SEEN) || '[]'); } catch (e) { return []; } }
+  function lsSave(ids) { try { localStorage.setItem(LS_SEEN, JSON.stringify(ids)); } catch (e) {} }
+
+  async function loadReports() {
+    if (!token()) return [];
+    const all = await Promise.all(CHANNELS.map(async c => {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/reports/${c.key}.json?ref=main&t=${Date.now()}`, { headers: hdr(true), cache: 'no-store' });
+        if (!r.ok) return [];
+        const j = await r.json();
+        return (j.reports || []).map(x => ({ ...x, channel: x.channel || c.key }));
+      } catch (e) { return []; }
+    }));
+    return all.flat();
+  }
+
+  // 확인함 목록 — 저장소 + 이 브라우저 기록을 합침
+  async function readSeen() {
+    const local = lsSeen();
+    if (!token()) return { ids: new Set(local), sha: null };
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${SEEN_PATH}?ref=main&t=${Date.now()}`, { headers: hdr(false), cache: 'no-store' });
+      if (r.status === 404) return { ids: new Set(local), sha: null };
+      if (!r.ok) return { ids: new Set(local), sha: undefined };
+      const j = await r.json();
+      const txt = decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))));
+      const ids = new Set([...(JSON.parse(txt).ids || []), ...local]);
+      return { ids, sha: j.sha };
+    } catch (e) { return { ids: new Set(local), sha: undefined }; }
+  }
+  async function seenSet() { return (await readSeen()).ids; }
+
+  // 확인함 저장 (겹치면 최신본 다시 받아 3번까지)
+  async function markSeen(newIds) {
+    newIds = (newIds || []).filter(Boolean);
+    if (!newIds.length) return;
+    lsSave([...new Set([...lsSeen(), ...newIds])].slice(-300));
+    if (!token()) return;
+    for (let i = 0; i < 3; i++) {
+      const cur = await readSeen();
+      if (cur.sha === undefined) return;   // 읽기 실패 — 이 브라우저 기록만 남김
+      const ids = [...new Set([...cur.ids, ...newIds])].slice(-300);
+      const body = JSON.stringify({ ids, updated_at: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 19) + '+09:00' }, null, 2) + '\n';
+      const put = await fetch(`https://api.github.com/repos/${REPO}/contents/${SEEN_PATH}`, {
+        method: 'PUT', headers: { ...hdr(false), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'chore(board): 주간 리포트 확인함', content: btoa(unescape(encodeURIComponent(body))), ...(cur.sha ? { sha: cur.sha } : {}) }),
+      });
+      if (put.ok) return;
+      if (put.status !== 409 && put.status !== 422) return;
+      await new Promise(r => setTimeout(r, 600 + i * 800));
+    }
+  }
+
+  function isWeekly(r) { return r.badgeType === 'weekly'; }
+  function recent(r, days) {
+    const cut = new Date(Date.now() + 9 * 3600e3 - days * 86400e3).toISOString().slice(0, 10);
+    return (r.analyzedAt || '') >= cut;
+  }
+
+  function css() {
+    if (document.getElementById('krp-style')) return;
+    const st = document.createElement('style');
+    st.id = 'krp-style';
+    st.textContent = `
+.krp-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px}
+.krp{background:var(--card,#fff);color:var(--text,#1a1a1a);border-radius:16px;width:100%;max-width:460px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden}
+.krp-top{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;font-size:12px;color:var(--muted,#888)}
+.krp-top b{color:var(--text,#1a1a1a);font-size:13px}
+.krp-ch{padding:3px 9px;border-radius:999px;background:var(--soft,#f2f2f2);font-weight:700;color:var(--text,#1a1a1a)}
+.krp-cnt{margin-left:auto}
+.krp-body{padding:4px 16px 12px;overflow:auto}
+.krp-title{font-size:17px;font-weight:800;line-height:1.35;margin:4px 0 6px}
+.krp-period{font-size:12px;color:var(--muted,#888);margin-bottom:10px}
+.krp-one{font-size:14px;line-height:1.55;background:var(--soft,#f6f6f6);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.krp-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.krp-kpi{border:1px solid var(--line,#eee);border-radius:10px;padding:8px 10px}
+.krp-kpi .l{font-size:11px;color:var(--muted,#888)}.krp-kpi .v{font-size:16px;font-weight:800}.krp-kpi .s{font-size:11px;color:var(--muted,#888)}
+.krp-sec{margin:8px 0 0}.krp-sec h4{margin:0 0 4px;font-size:13px}
+.krp-sec p{margin:0 0 4px;font-size:13px;line-height:1.5}
+.krp-sec .act{font-size:12px;color:var(--info,#2563eb);margin-top:2px}
+.krp-foot{display:flex;gap:6px;padding:10px 12px 12px;border-top:1px solid var(--line,#eee)}
+.krp-foot button,.krp-foot a{flex:1;white-space:nowrap;border:1px solid var(--line,#ddd);background:var(--bg,#fff);color:var(--text,#1a1a1a);border-radius:10px;padding:10px 6px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
+.krp-foot .ok{background:var(--pri-bg,#1a1a1a);color:var(--pri-fg,#fff);border-color:var(--pri-bg,#1a1a1a)}
+.krp-nav{flex:0 0 36px!important;padding:10px 0!important}
+`;
+    document.head.appendChild(st);
+  }
+
+  function cardHtml(r, i, n) {
+    // 추천 > 바꾼 것 > 잘된·안된 > 규칙 순으로 두 칸만
+    const pri = t => { const k = ['추천', '바꾼', '잘된', '규칙'].findIndex(w => (t || '').includes(w)); return k < 0 ? 9 : k; };
+    const secs = (r.sections || []).filter(s => pri(s.title) < 9).sort((a, b) => pri(a.title) - pri(b.title)).slice(0, 2);
+    const secsUse = secs.length ? secs : (r.sections || []).slice(0, 1);
+    return `
+      <div class="krp-top"><span class="krp-ch">${esc(CH_LABEL[r.channel] || r.channel)}</span><b>주간 리포트</b> · ${esc(r.analyzedAt)}<span class="krp-cnt">${i + 1} / ${n}</span></div>
+      <div class="krp-body">
+        <div class="krp-title">${esc(r.title)}</div>
+        <div class="krp-period">${esc(r.period || '')}</div>
+        <div class="krp-one">${esc(r.oneLiner || '')}</div>
+        ${(r.kpis || []).length ? `<div class="krp-kpis">${r.kpis.slice(0, 4).map(k => `<div class="krp-kpi"><div class="l">${esc(k.label)}</div><div class="v">${esc(k.value)}</div>${k.sub ? `<div class="s">${esc(k.sub)}</div>` : ''}</div>`).join('')}</div>` : ''}
+        ${secsUse.map(s => `<div class="krp-sec"><h4>${esc(s.title)}</h4>${(s.body || []).slice(0, 4).map(p => `<p>· ${esc(p)}</p>`).join('')}${s.action ? `<div class="act">→ ${esc(s.action)}</div>` : ''}</div>`).join('')}
+      </div>`;
+  }
+
+  // 대시보드에서 부름: 안 본 주간 카드가 있으면 팝업
+  async function popup(opts) {
+    opts = opts || {};
+    try { if (sessionStorage.getItem(SS_LATER) === '1') return; } catch (e) {}
+    if (document.querySelector('.krp-back')) return;
+    if (!token()) return;
+    const [reports, seen] = await Promise.all([loadReports(), seenSet()]);
+    const list = reports.filter(r => isWeekly(r) && recent(r, 14) && !seen.has(r.id))
+      .sort((a, b) => (b.analyzedAt || '').localeCompare(a.analyzedAt || ''));
+    if (!list.length) return;
+    css();
+    let i = 0;
+    const back = document.createElement('div');
+    back.className = 'krp-back';
+    back.innerHTML = '<div class="krp" role="dialog" aria-label="주간 리포트"><div class="krp-main"></div><div class="krp-foot"></div></div>';
+    document.body.appendChild(back);
+    const main = back.querySelector('.krp-main'), foot = back.querySelector('.krp-foot');
+    const close = () => back.remove();
+    const draw = () => {
+      if (!list.length) { close(); return; }
+      if (i >= list.length) i = list.length - 1;
+      main.innerHTML = cardHtml(list[i], i, list.length);
+      foot.innerHTML = `
+        ${list.length > 1 ? '<button class="krp-nav" data-a="prev" aria-label="이전">‹</button>' : ''}
+        <button data-a="later">나중에</button>
+        <a href="${opts.insightsHref || 'insights.html'}#${encodeURIComponent(list[i].id)}" data-a="all">자세히</a>
+        <button class="ok" data-a="ok">확인 완료</button>
+        ${list.length > 1 ? '<button class="krp-nav" data-a="next" aria-label="다음">›</button>' : ''}`;
+    };
+    foot.addEventListener('click', e => {
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      const act = a.dataset.a;
+      if (act === 'prev') { i = (i - 1 + list.length) % list.length; draw(); }
+      else if (act === 'next') { i = (i + 1) % list.length; draw(); }
+      else if (act === 'later') { try { sessionStorage.setItem(SS_LATER, '1'); } catch (er) {} close(); }
+      else if (act === 'ok') { const r = list.splice(i, 1)[0]; markSeen([r.id]); draw(); }
+      else if (act === 'all') { markSeen([list[i].id]); }
+    });
+    back.addEventListener('click', e => { if (e.target === back) { try { sessionStorage.setItem(SS_LATER, '1'); } catch (er) {} close(); } });
+    draw();
+  }
+
+  window.kydzReports = { popup, seenSet, markSeen, loadReports };
+})();

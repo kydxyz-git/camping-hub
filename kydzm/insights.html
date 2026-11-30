@@ -57,6 +57,7 @@
   /* ── 채널 칩 (261124) ── */
   .ch-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
   .ch-chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .new-badge { background: var(--danger, #e53935); color: #fff; }
   .ch-chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   .badge.ch-badge { background: var(--accent-soft); color: var(--text); }
   .badge.badge-daily { background: var(--info-soft); color: var(--info); }
@@ -194,6 +195,7 @@
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
 <script src="lib/nav.js?v=261126u"></script>
+<script src="lib/report-popup.js?v=261130a"></script>
 </head>
 <body>
 
@@ -266,10 +268,17 @@ async function loadData() {
     return (j.reports || []).map(x => ({ ...x, channel: x.channel || c.key }));
   }));
   DATA = { reports: all.flat() };
+  try { SEEN = window.kydzReports ? await kydzReports.seenSet() : new Set(); } catch (e) { SEEN = new Set(); }
   return DATA;
 }
 let FILTER = (() => { try { return localStorage.getItem('kydz_insights_ch') || ''; } catch (e) { return ''; } })();
 let SHOW_OLD = false;
+let SEEN = new Set();
+// 안 본 주간 카드 = NEW (팝업과 같은 기준: 주 1회 카드·14일 안·확인 완료 안 누름)
+function isNew(r) {
+  const cut = new Date(Date.now() + 9 * 3600e3 - 14 * 86400e3).toISOString().slice(0, 10);
+  return r.badgeType === 'weekly' && (r.analyzedAt || '') >= cut && !SEEN.has(r.id);
+}
 
 // ── 목록 ──
 function renderList() {
@@ -302,6 +311,7 @@ function renderList() {
           <span class="badge ch-badge">${escapeHtml(CH_LABEL[r.channel] || r.channel || '')}</span>
           <span class="badge ${badgeClass(r.badgeType)}">${escapeHtml(r.badge)}</span>
           <span class="report-date">${r.badgeType === 'strategy' ? '수립일' : '분석일'} ${fmtDate(r.analyzedAt)} · ${dday(r.analyzedAt)}</span>
+          ${isNew(r) ? '<span class="badge new-badge">NEW</span>' : ''}
         </div>
         <div class="report-title">${escapeHtml(r.title)}</div>
         <div class="report-period">대상 기간 ${escapeHtml(r.period)}</div>
@@ -325,6 +335,7 @@ function bindChips() {
 // ── 상세 ──
 function renderDetail(report) {
   const main = document.getElementById('main');
+  if (isNew(report) && window.kydzReports) { SEEN.add(report.id); kydzReports.markSeen([report.id]); }
   const maxBar = Math.max(...(report.trend?.bars || [{value:1}]).map(b => b.value), 1);
 
   const kpiHtml = (report.kpis || []).map(k => `
