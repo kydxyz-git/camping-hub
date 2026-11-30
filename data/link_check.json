@@ -1,21 +1,11 @@
 {
-  "checked_at": "2026-11-23T16:35:10+09:00",
+  "checked_at": "2026-11-30T17:14:40+09:00",
   "main_af": "AF7202884",
   "counts": {
-    "unknown": 99,
+    "unknown": 98,
     "ok": 7
   },
   "results": {
-    "item_a4b57441e0": {
-      "type": "items",
-      "name": "헬스포츠 발할",
-      "url": "https://link.coupang.com/a/h2JTQaCDuu",
-      "shop": "coupang",
-      "status": "unknown",
-      "af": "AF7202884",
-      "product_id": "9355265730",
-      "detail": "상품 페이지 확인 불가 (응답 403)"
-    },
     "item_b8ba2f7683": {
       "type": "items",
       "name": "폴러투맨 퓨리카모4P",
@@ -125,16 +115,6 @@
       "status": "unknown",
       "af": "AF7202884",
       "product_id": "9173822810",
-      "detail": "상품 페이지 확인 불가 (응답 403)"
-    },
-    "item_9f08f89de4": {
-      "type": "items",
-      "name": "스노우피크 스텐마이테이블",
-      "url": "https://link.coupang.com/a/h2KtRZrBVQ",
-      "shop": "coupang",
-      "status": "unknown",
-      "af": "AF7202884",
-      "product_id": "9307218791",
       "detail": "상품 페이지 확인 불가 (응답 403)"
     },
     "item_b2011a57b1": {
@@ -593,11 +573,11 @@
     "item_f774bcc7bd": {
       "type": "items",
       "name": "씨투써밋 엑스 세트",
-      "url": "https://link.coupang.com/a/hFNKF6u1Bc",
+      "url": "https://link.coupang.com/a/iVEMuY6DzU",
       "shop": "coupang",
       "status": "unknown",
       "af": "AF7202884",
-      "product_id": "6403166332",
+      "product_id": "9034033267",
       "detail": "상품 페이지 확인 불가 (응답 403)"
     },
     "item_2d86924f44": {
@@ -861,11 +841,11 @@
     "item_1d58600a26": {
       "type": "items",
       "name": "지닉스 CD-S200",
-      "url": "https://link.coupang.com/a/hV62rHsoTc",
+      "url": "https://link.coupang.com/a/iVEQbxU6Kb",
       "shop": "coupang",
       "status": "unknown",
       "af": "AF7202884",
-      "product_id": "6160100266",
+      "product_id": "6202415193",
       "detail": "상품 페이지 확인 불가 (응답 403)"
     },
     "item_f392bfd1b3": {
@@ -1112,11 +1092,11 @@
     "food_ad685c6af0": {
       "type": "foods",
       "name": "소팔소곱창 260g 디핑소스 50g",
-      "url": "https://link.coupang.com/a/iiFlUzPUZM",
+      "url": "https://link.coupang.com/a/iVE0jWj3Js",
       "shop": "coupang",
       "status": "unknown",
       "af": "AF7202884",
-      "product_id": "9775397712",
+      "product_id": "9743196762",
       "detail": "상품 페이지 확인 불가 (응답 403)"
     },
     "food_4b26940fcc": {
@@ -1158,6 +1138,19 @@
       "af": "AF7202884",
       "product_id": "8582607379",
       "detail": "상품 페이지 확인 불가 (응답 403)"
+    },
+    "food_2a219d95c5": {
+      "type": "foods",
+      "name": "한돈 족구이",
+      "url": "https://naver.me/FQucpI9N",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "12868512933",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1021091208960960?channelProductNo=12868512933"
+      ]
     }
   },
   "sample_html": "",
