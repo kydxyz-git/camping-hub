@@ -204,8 +204,12 @@
   #qpop .qpt { font-size:12.5px; font-weight:700; line-height:1.4; }
   #qpop .qpr { font-size:12px; color:var(--muted); line-height:1.4; margin-top:3px; }
   .tc .often { color:var(--warning); font-weight:700; }
-  .tgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:8px; margin-top:8px; }
-  @media (max-width:760px) { .tgrid { grid-template-columns:repeat(4, 1fr); gap:5px; } }
+  /* 옆으로 넘기기 (사용자 261130 '옆으로 드래그·휠 돌리면 넘어가게') — 마우스로 끌기·휠, 폰은 손가락으로 */
+  .tgrid { display:grid; grid-auto-flow:column; grid-auto-columns:120px; gap:8px; margin-top:8px; overflow-x:auto; overscroll-behavior-x:contain; cursor:grab; padding-bottom:6px; scrollbar-width:thin; }
+  .tgrid.drag { cursor:grabbing; user-select:none; }
+  .tgrid.drag a { pointer-events:none; }
+  .tgrid img { -webkit-user-drag:none; user-select:none; }
+  @media (max-width:760px) { .tgrid { grid-template-rows:auto auto; grid-auto-columns:calc((100% - 15px) / 4.3); gap:5px; } }
   .qline { display:flex; align-items:center; gap:8px; margin:2px 0 12px; padding:6px 8px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
   .qline .qh { flex:none; font-weight:800; font-size:13px; white-space:nowrap; }
   .qline .qh small { font-weight:700; color:var(--muted); font-size:11.5px; }
@@ -444,13 +448,40 @@ function renderQueue() {
   // 가로 한 줄을 꽉 채움 (사용자 261126 '진행 중 밑에 · 가로줄 맞춰 꽉 채워서'): 알약을 다 넣고 fitQline()이 넘치는 것만 숨기고 +N을 맞춤
   return `<div class="qline" title="하나씩 3~9분 간격(평균 6분)(무작위), 9~22시만 — 시각은 대략"><span class="qh">⏳ 다음 답글 <small>${L.length}</small></span><div class="qps">${L.slice(0, 20).map(pill).join('')}</div><button class="qmore" data-qmore data-n="${L.length}">${S.openQueue ? '접기 ▴' : '전체 ▸'}</button></div>${more}`;
 }
-// 오늘 다녀올 맞팔: 가로 한 줄(폰은 두 줄)을 꽉 채우는 만큼만 — 사용자 261126 '오른쪽 꽉 채울 만큼'
+// 오늘 다녀올 맞팔: 옆으로 넘기는 한 줄(폰은 두 줄) — 사용자 261130 '옆으로 드래그할 수 있으면·휠 돌리면 넘어가면'
+// 마우스로 끌면 넘어가고(끈 뒤엔 카드가 안 열림), 위에 마우스 올리고 휠을 돌리면 옆으로. 끝에 닿으면 휠은 다시 페이지를 내림
 function fitToday() {
   const g = document.querySelector('.tgrid'); if (!g) return;
-  const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length, rows = innerWidth < 760 ? 2 : 1;
-  const n = +g.dataset.n, shown = Math.min(n, cols * rows, g.children.length);
-  [...g.children].forEach((c, i) => { c.style.display = i < shown ? '' : 'none'; });
-  const t = document.querySelector('.tmore'); if (t) t.textContent = n > shown ? `외 ${n - shown}명` : '';
+  if (S.todayX) g.scrollLeft = S.todayX;   // 3분마다 새로 그려도 보던 자리 그대로
+  const t = document.querySelector('.tmore');
+  if (t) t.textContent = g.scrollWidth > g.clientWidth + 4 ? `${g.dataset.n}명 · 옆으로 끌거나 휠로 넘기기` : '';
+  if (g.dataset.bound) return;
+  g.dataset.bound = '1';
+  g.addEventListener('scroll', () => { S.todayX = g.scrollLeft; }, { passive: true });
+  g.addEventListener('wheel', e => {
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : 0;
+    if (!d) return;   // 가로 휠·트랙패드 가로 밀기는 그대로
+    const max = g.scrollWidth - g.clientWidth;
+    if ((d < 0 && g.scrollLeft <= 0) || (d > 0 && g.scrollLeft >= max - 1)) return;   // 끝이면 페이지 스크롤
+    e.preventDefault();
+    g.scrollLeft += d * (e.deltaMode === 1 ? 40 : 1);
+  }, { passive: false });
+  let down = null, moved = false;
+  g.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('[data-done]')) return;
+    down = { x: e.clientX, left: g.scrollLeft, id: e.pointerId }; moved = false;
+  });
+  g.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.x;
+    if (!moved && Math.abs(dx) < 6) return;
+    if (!moved) { moved = true; g.classList.add('drag'); try { g.setPointerCapture(down.id); } catch (er) {} }
+    g.scrollLeft = down.left - dx;
+  });
+  const up = () => { if (!down) return; down = null; setTimeout(() => g.classList.remove('drag'), 0); };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  g.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);   // 끈 뒤 클릭은 열지 않음
+  g.addEventListener('dragstart', e => e.preventDefault());
 }
 addEventListener('resize', () => fitToday());
 function fitQline() {
@@ -584,9 +615,9 @@ function renderToday() {
   const doneN = all.length - todo.length;
   const n1 = Object.keys(m3).length, n2 = Object.values(m30).filter(u => u.posts.size >= half).length;
   return `<div class="card"><div class="row" style="justify-content:space-between"><b>🚶 오늘 다녀올 맞팔</b><span class="muted m-hide">① 3일 안 나한테 댓글 단 맞팔 → ② 자주 오는 맞팔(30일 내 게시물 ${n30}개 중 ${half}개+) · 새 글 올리고 아직 안 연 사람</span></div>
-    ${todo.length ? `<div class="tgrid" data-n="${todo.length}">${todo.slice(0, 24).map(u => { const x = lt[u.user]; return `<a class="pcard tc" href="${esc(x.permalink)}" target="_blank" rel="noopener" data-open="${esc(u.user)}">
+    ${todo.length ? `<div class="tgrid" data-n="${todo.length}">${todo.slice(0, 60).map(u => { const x = lt[u.user]; return `<a class="pcard tc" href="${esc(x.permalink)}" target="_blank" rel="noopener" data-open="${esc(u.user)}">
       <button class="tdone" data-done="${esc(u.user)}" title="이미 다녀옴 — 열지 않고 목록에서 빼기">✓</button>
-      ${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<div class="ph"></div>'}
+      ${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<div class="ph"></div>'}
       <div class="pu">@${esc(u.user)}</div><div class="pn"><span>${hoursAgo(x.at)} 새 글</span><span>${u.tier === 2 ? '<b class="often">자주 옴</b> ' : ''}30일 ${u.often}개에 옴</span></div>${noteMini(u.user)}</a>`; }).join('')}</div>`
       : `<div class="muted" style="padding:6px 0">${doneN ? `오늘 다 다녀왔어요 ✅ (${doneN}명)` : '최근 3일 새 글 올린 맞팔이 아직 없어요'}</div>`}
     <div class="muted" style="margin-top:6px"><span class="tmore"></span><span class="m-hide"> · 대상 ① ${n1}명 · ② ${n2}명 중 새 글 올리고 아직 안 연 사람 · 새 글은 4시간마다 확인(개인 계정은 안 보임) · 인스타 앱에서 먼저 다녀왔으면 사진 위 ✓로 바로 빼기</span></div></div>`;
