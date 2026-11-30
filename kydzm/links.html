@@ -173,7 +173,7 @@ function judge(x, lc, api, chrome, mainAf) {
   if (shop === 'coupang') {
     const a = api && api.results && api.results[x.id];
     const c = chrome && chrome.results && chrome.results[x.id];
-    const aUse = a && !changedAfter(api.checked_at), cUse = c && !changedAfter(chrome.checked_at);
+    const aUse = a && !changedAfter(api.checked_at), cUse = c && !changedAfter(c.checked_at || chrome.checked_at);   // 261130~ 상품마다 checked_at(이어서 점검)
     if (aUse) chips.push(`쿠팡 검색 ${a.api === 'found' ? '판매 중' : '검색에 없음'}`);
     if (cUse) chips.push(`PC 크롬 ${c.status}`);
     if (rOk && r.af) chips.push(r.af === mainAf ? '파트너스 코드 맞음' : `파트너스 코드 다름 ${r.af}`);
