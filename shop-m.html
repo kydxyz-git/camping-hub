@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠핑용품 모음</title>
+<!-- 검색에 걸리지 않게 하는 설정 -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="naverbot" content="noindex,nofollow">
+<meta name="yeti" content="noindex,nofollow">
+<meta name="theme-color" content="#5E6C4F">
+<style>
+:root { --bg:#FAFAFA; --surface:#FFFFFF; --text:#111111; --text-sub:#666666; --line:rgba(0,0,0,0.08); --accent-soft:#EEEEEE; --point:#5E6C4F; }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { font-family:'SUIT Variable','SUIT',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; background:var(--bg); color:var(--text); max-width:420px; margin:0 auto; min-height:100vh; }
+a { color:inherit; text-decoration:none; }
+button { font-family:inherit; }
+
+/* 수수료 고지 (지금 캠핑용품 탭과 같은 모양) */
+.partners-notice { margin:16px 20px 0; padding:10px 16px; background:#F5F5F5; border-radius:8px; font-size:11.5px; color:var(--text-sub); line-height:1.6; letter-spacing:-0.02em; text-align:center; word-break:keep-all; }
+.partners-notice span { display:block; }
+
+/* 분류 버튼 줄: 내려도 화면 위에 붙어 있음 */
+.bar { position:sticky; top:0; z-index:10; background:var(--bg); margin-top:12px; padding:10px 0 9px; border-bottom:1px solid var(--line); }
+.chips { position:relative; display:flex; gap:6px; overflow-x:auto; padding:0 16px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.chips::-webkit-scrollbar { display:none; }
+.chip { flex:0 0 auto; white-space:nowrap; padding:8px 14px; background:transparent; border:1px solid var(--line); border-radius:100px; font-size:13px; font-weight:500; color:var(--text); cursor:pointer; }
+.chip.active { background:var(--text); color:var(--bg); border-color:var(--text); }
+
+.count { padding:12px 20px 8px; font-size:12px; color:var(--text-sub); }
+
+/* 상품 칸 (한 줄에 3개) */
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; padding:0 16px; }
+.card { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; cursor:pointer; }
+.thumb { width:100%; aspect-ratio:1/1; background:var(--accent-soft); position:relative; overflow:hidden; }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb.ph { display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--text-sub); }
+.pick { position:absolute; top:5px; left:6px; display:flex; gap:1px; z-index:2; }
+.pick svg { width:14px; height:14px; }
+.listonly { position:absolute; right:5px; bottom:5px; z-index:2; padding:2px 6px; border-radius:100px; background:rgba(34,34,34,.9); color:#fff; font-size:8px; font-weight:800; letter-spacing:-0.01em; }
+.info { padding:7px 8px 9px; }
+.name { font-size:11px; font-weight:700; line-height:1.3; letter-spacing:-0.02em; word-break:keep-all; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.msg { grid-column:1/-1; padding:40px 0; text-align:center; font-size:13px; color:var(--text-sub); }
+
+.more { display:block; margin:18px auto 32px; padding:12px 28px; background:var(--surface); border:1px solid var(--line); border-radius:100px; font-size:13px; font-weight:700; color:var(--text); cursor:pointer; }
+.more[hidden] { display:none; }
+.bottom-space { height:24px; }
+
+/* 구매 링크 없는 제품 안내 */
+.nolink-overlay { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.45); padding:24px; }
+.nolink-overlay[hidden] { display:none; }
+.nolink-box { width:100%; max-width:300px; background:#fff; border-radius:14px; padding:22px 20px 16px; text-align:center; }
+.nolink-name { font-size:14px; font-weight:800; margin-bottom:8px; word-break:keep-all; }
+.nolink-msg { font-size:13px; color:var(--text-sub); line-height:1.6; }
+.nolink-close { margin-top:16px; width:100%; padding:11px; border:0; border-radius:10px; background:var(--text); color:#fff; font-size:13px; font-weight:700; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<!-- 수수료 고지: 불러오기가 안 돼도 보이도록 기본 문구를 넣어 둠 (config.json 값이 있으면 그 값으로 바뀜) -->
+<div class="partners-notice">
+  <span id="notice1">쿠팡 파트너스 및 컬리 큐레이터, 네이버 쇼핑 커넥트 등</span>
+  <span id="notice2"> 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 제공받습니다.</span>
+</div>
+
+<div class="bar" id="bar">
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="count" id="count"></div>
+<div class="grid" id="grid"><div class="msg">불러오는 중…</div></div>
+<button type="button" class="more" id="more" hidden></button>
+<div class="bottom-space"></div>
+
+<div class="nolink-overlay" id="nolink" hidden>
+  <div class="nolink-box" role="dialog" aria-modal="true">
+    <div class="nolink-name" id="nolink-name"></div>
+    <p class="nolink-msg">이 제품은 단종되었거나<br>구매 링크가 연결되어 있지 않습니다.</p>
+    <button type="button" class="nolink-close" id="nolink-close">닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PAGE = 12; // 처음 보이는 개수, '더 보기'를 누를 때마다 늘어나는 개수
+  var DEFAULT_CATS = [{ key: 'camp', label: '캠핑용품' }];
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95Z" fill="#FFC93C" stroke="#1a1a1a" stroke-width="0.45" stroke-linejoin="round"/></svg>';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var chipsEl = $('chips'), gridEl = $('grid'), countEl = $('count'), moreEl = $('more'), barEl = $('bar');
+
+  var items = [], cats = DEFAULT_CATS, keys = ['camp'];
+  var filter = 'all', shown = PAGE, list = [];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  function catKey(x) { return keys.indexOf(x.cat) > -1 ? x.cat : keys[0]; }
+
+  /* 폰에서는 작은 사진을 먼저 받고, 없으면 원본으로 바꿈 (지금 홈페이지와 같은 방식) */
+  function mobileSrc(s) {
+    return String(s).replace(/(^|\/)images\/(products)\/([^\/?#]+?)\.(?:jpe?g|png|webp)(?=[?#]|$)/i, '$1images/m/$2/$3.jpg');
+  }
+  function ver(x) {
+    var t = x.updated_at ? Date.parse(x.updated_at) : 0;
+    return t ? '?v=' + t : '';
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  /* 섞어서 보여 주되, 최근 7일 안에 등록한 것을 먼저, 구매 링크 없는 것은 맨 뒤로 */
+  function order(arr) {
+    var cutoff = Date.now() - 7 * 86400000, recent = [], older = [];
+    arr.forEach(function (x) {
+      var t = x.created_at ? Date.parse(x.created_at) : 0;
+      (t && t >= cutoff ? recent : older).push(x);
+    });
+    var all = shuffle(recent).concat(shuffle(older));
+    var withLink = all.filter(function (x) { return safeUrl(x.url); });
+    var noLink = all.filter(function (x) { return !safeUrl(x.url); });
+    return withLink.concat(noLink);
+  }
+
+  function card(x) {
+    var url = safeUrl(x.url), name = esc(x.name);
+    var stars = '';
+    if (x.pick) {
+      var n = Math.min(3, Math.max(1, Number(x.pick) || 1));
+      for (var i = 0; i < n; i++) stars += STAR;
+      stars = '<span class="pick" title="공대남자 PICK">' + stars + '</span>';
+    }
+    var thumb;
+    if (x.thumb) {
+      var v = ver(x);
+      thumb = '<div class="thumb"><img loading="lazy" decoding="async" alt="' + name + '"' +
+        ' data-o="' + esc(x.thumb + v) + '" src="' + esc(mobileSrc(x.thumb) + v) + '">';
+    } else {
+      thumb = '<div class="thumb ph"><span>이미지</span>';
+    }
+    thumb += (url ? '' : '<span class="listonly">List only</span>') + stars + '</div>';
+    var inner = thumb + '<div class="info"><div class="name">' + name + '</div></div>';
+    return url
+      ? '<a class="card" href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+      : '<div class="card" role="button" tabindex="0" data-nolink="' + name + '">' + inner + '</div>';
+  }
+
+  function updateMore() {
+    var rest = list.length - shown;
+    if (rest > 0) { moreEl.hidden = false; moreEl.textContent = '더 보기 (' + rest + '개 남음)'; }
+    else { moreEl.hidden = true; }
+  }
+
+  function render() {
+    list = filter === 'all' ? items : items.filter(function (x) { return catKey(x) === filter; });
+    countEl.textContent = list.length + '개';
+    if (!list.length) {
+      gridEl.innerHTML = '<div class="msg">아직 등록된 항목이 없어요</div>';
+      moreEl.hidden = true;
+      return;
+    }
+    gridEl.innerHTML = list.slice(0, shown).map(card).join('');
+    updateMore();
+  }
+
+  function renderChips() {
+    var used = cats.filter(function (c) {
+      return items.some(function (x) { return catKey(x) === c.key; });
+    });
+    var opts = [{ key: 'all', label: '전체' }].concat(used);
+    chipsEl.innerHTML = opts.map(function (o) {
+      return '<button type="button" class="chip' + (o.key === filter ? ' active' : '') +
+        '" data-k="' + esc(o.key) + '" aria-pressed="' + (o.key === filter) + '">' + esc(o.label) + '</button>';
+    }).join('');
+  }
+
+  function setFilter(k, btn) {
+    if (k === filter) return;
+    filter = k;
+    shown = PAGE;
+    Array.prototype.forEach.call(chipsEl.children, function (b) {
+      var on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    chipsEl.scrollTo({ left: btn.offsetLeft - (chipsEl.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
+    render();
+    // 아래로 많이 내려온 상태에서 분류를 바꾸면 새 목록의 처음으로 올려 줌
+    var target = countEl.getBoundingClientRect().top + window.pageYOffset - barEl.offsetHeight;
+    if (window.pageYOffset > target) window.scrollTo(0, Math.max(0, target));
+  }
+
+  chipsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (b) setFilter(b.getAttribute('data-k'), b);
+  });
+
+  moreEl.addEventListener('click', function () {
+    var prev = shown;
+    shown += PAGE;
+    gridEl.insertAdjacentHTML('beforeend', list.slice(prev, shown).map(card).join(''));
+    updateMore();
+  });
+
+  /* 작은 사진이 없으면 원본으로 한 번만 바꿈 */
+  gridEl.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img && img.tagName === 'IMG' && !img.dataset.f && img.src.indexOf('/images/m/') > -1) {
+      img.dataset.f = '1';
+      img.src = img.getAttribute('data-o');
+    }
+  }, true);
+
+  /* 구매 링크 없는 제품 안내 */
+  var pop = $('nolink');
+  function openPop(name) { $('nolink-name').textContent = name; pop.hidden = false; }
+  function closePop() { pop.hidden = true; }
+  gridEl.addEventListener('click', function (e) {
+    var c = e.target.closest ? e.target.closest('[data-nolink]') : null;
+    if (c) openPop(c.getAttribute('data-nolink'));
+  });
+  gridEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var c = e.target.closest ? e.target.closest('[data-nolink]') : null;
+    if (c) { e.preventDefault(); openPop(c.getAttribute('data-nolink')); }
+  });
+  $('nolink-close').addEventListener('click', closePop);
+  pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+
+  function getJSON(u) {
+    return fetch(u, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  Promise.all([
+    getJSON('./data/items.json'),
+    getJSON('./data/config.json').catch(function () { return null; })
+  ]).then(function (res) {
+    var data = res[0], cfg = res[1] || {};
+    // 수수료 고지: 지금 캠핑용품 탭과 같은 설정값 (없으면 위에 적어 둔 기본 문구 그대로)
+    if (cfg.itemPartnersLine1) $('notice1').textContent = cfg.itemPartnersLine1;
+    if (cfg.itemPartnersLine2) $('notice2').textContent = cfg.itemPartnersLine2;
+    cats = (Array.isArray(cfg.itemCats) && cfg.itemCats.length) ? cfg.itemCats : DEFAULT_CATS;
+    keys = cats.map(function (c) { return c.key; });
+    items = order((Array.isArray(data) ? data : []).filter(function (x) { return x && x.published !== false; }));
+    renderChips();
+    render();
+  }).catch(function () {
+    gridEl.innerHTML = '<div class="msg">상품 목록을 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</div>';
+  });
+})();
+</script>
+</body>
+</html>
