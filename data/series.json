@@ -358,6 +358,140 @@
     "updated_at": "2026-05-21T02:53:18.159759+00:00"
   },
   {
+    "name": "또 해먹고 싶은 캠핑 음식",
+    "emoji": "🍖",
+    "color": "#C94A4A",
+    "published": true,
+    "sort": "random",
+    "eps": [
+      {
+        "id": "ep_50ef68e449",
+        "ep": 0,
+        "title": "토리야 꼬치, 소바, 커리",
+        "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
+        "thumb": "./images/series/foods-muzifqxh.jpg",
+        "published": true,
+        "created_at": "2026-10-08T12:26:04.181Z",
+        "updated_at": "2026-10-08T12:26:04.181Z"
+      },
+      {
+        "id": "ep_095af5c90f",
+        "ep": 0,
+        "title": "토리야 꼬치구이, 쇼가야끼",
+        "url": "https://www.instagram.com/p/DdmpsAAEyUT/?stkn=MXJyM2U5ZmZrdWJiYQ==",
+        "thumb": "./images/series/foods-mudkuyev.jpg",
+        "published": true,
+        "created_at": "2026-09-23T04:01:19.632Z",
+        "updated_at": "2026-09-23T04:02:57.079Z"
+      },
+      {
+        "id": "ep_03369b1ee7",
+        "ep": 0,
+        "title": "무화과 오픈샌드, 아귀 꼬리 불고기",
+        "url": "https://www.instagram.com/p/DckMURmEyRI/?igsi=MWlmOTJwMG1neWhkaw==",
+        "thumb": "./images/series/foods-mtcfwjot.jpg",
+        "published": true,
+        "created_at": "2026-08-28T02:05:22.214Z",
+        "updated_at": "2026-08-28T04:16:44.717Z"
+      },
+      {
+        "id": "ep_67c3e626c9",
+        "ep": 0,
+        "title": "캠핑장에서 멜론아이스크림 만들기",
+        "url": "https://www.instagram.com/reel/Dbae7XSTvxx/?igsh=MTB0dHE0YmNtbGV5Yw==",
+        "thumb": "./images/series/foods-ms7jbgbe.jpg",
+        "published": true,
+        "created_at": "2026-07-30T13:13:45.818Z",
+        "updated_at": "2026-07-30T13:13:45.818Z"
+      },
+      {
+        "id": "ep_1a9dc5534b",
+        "ep": 8,
+        "title": "술이 술술 들어가는 술안주편",
+        "url": "https://www.instagram.com/p/DfLXUm3E4CM/?dlrf=bHp5aGlrMW90ZW53",
+        "thumb": "./images/series/foods-ep08.jpg",
+        "published": true,
+        "created_at": "2026-11-02T00:14:13.924Z",
+        "updated_at": "2026-11-02T00:14:13.924Z"
+      },
+      {
+        "id": "ep_6204817193",
+        "ep": 7,
+        "title": "간단한 밥도둑보다 제철 해산물까지",
+        "url": "https://www.instagram.com/p/Dd4xAclE245/?stkn=Y3F6bHB4YzIwbG00",
+        "thumb": "./images/series/foods-ep07.jpg",
+        "published": true,
+        "created_at": "2026-09-29T22:04:05.124Z",
+        "updated_at": "2026-09-29T22:04:05.124Z"
+      },
+      {
+        "id": "ep_2e981e7834",
+        "ep": 6,
+        "title": "무침회+납작만두, 대패비빔면 양파쌈 등",
+        "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+        "thumb": "./images/series/foods-ep06.jpg",
+        "published": true,
+        "created_at": "2026-08-22T00:11:11.079Z",
+        "updated_at": "2026-08-22T00:11:11.079Z"
+      },
+      {
+        "id": "ep_9032e63bcd",
+        "ep": 5,
+        "title": "불닭냉면, 오징어감자전, 염통꼬치 등",
+        "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
+        "thumb": "./images/series/foods-ep05.jpg",
+        "published": true,
+        "created_at": "2026-07-08T07:07:07.574Z",
+        "updated_at": "2026-07-08T21:19:32.073Z"
+      },
+      {
+        "id": "ep_17f905660e",
+        "ep": 4,
+        "title": "토마토콩피 샌드위치, 아롱사태 수육 등",
+        "url": "https://www.instagram.com/p/DZa-Rr4k8JH/?igsh=b2d4eGxxNjc4eWd1",
+        "thumb": "./images/series/foods-ep04.jpg",
+        "published": true,
+        "created_at": "2026-06-10T22:09:42.925Z",
+        "updated_at": "2026-06-10T22:09:42.925Z"
+      },
+      {
+        "id": "ep_d7955f38a0",
+        "ep": 3,
+        "title": "양갈비 구이, 조조칼국수, 참외샐러드 등",
+        "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
+        "thumb": "./images/series/foods-ep03.jpg",
+        "published": true,
+        "created_at": "2026-05-21T21:25:18.850Z",
+        "updated_at": "2026-05-21T21:25:18.850Z"
+      },
+      {
+        "ep": 2,
+        "title": "두릅 튀김, 등갈비 구이 등",
+        "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
+        "thumb": "./images/series/food-ep02.jpg",
+        "page_id": "35502bbd-cd95-8014-8b29-fbe8aa605599",
+        "published": true,
+        "id": "ep_c2e684a351",
+        "created_at": "2026-05-21T02:53:18.159759+00:00",
+        "updated_at": "2026-05-21T02:53:18.159759+00:00"
+      },
+      {
+        "ep": 1,
+        "title": "야키토리 토리야 등",
+        "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+        "thumb": "./images/series/food-ep01.jpg",
+        "page_id": "34a02bbd-cd95-80a2-9894-c9bdb1d19f73",
+        "published": true,
+        "id": "ep_a8b40077ca",
+        "created_at": "2026-05-21T02:53:18.159759+00:00",
+        "updated_at": "2026-05-21T02:53:18.159759+00:00"
+      }
+    ],
+    "id": "series_304565fb77",
+    "created_at": "2026-05-21T02:53:18.159759+00:00",
+    "updated_at": "2026-05-21T02:53:18.159759+00:00"
+  },
+  {
     "id": "series_6be4d2f72e",
     "name": "가을 캠핑 체크리스트",
     "emoji": "🍁",
@@ -591,140 +725,6 @@
       }
     ],
     "id": "series_c0b82ea145",
-    "created_at": "2026-05-21T02:53:18.159759+00:00",
-    "updated_at": "2026-05-21T02:53:18.159759+00:00"
-  },
-  {
-    "name": "또 해먹고 싶은 캠핑 음식",
-    "emoji": "🍖",
-    "color": "#C94A4A",
-    "published": true,
-    "sort": "random",
-    "eps": [
-      {
-        "id": "ep_50ef68e449",
-        "ep": 0,
-        "title": "토리야 꼬치, 소바, 커리",
-        "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
-        "thumb": "./images/series/foods-muzifqxh.jpg",
-        "published": true,
-        "created_at": "2026-10-08T12:26:04.181Z",
-        "updated_at": "2026-10-08T12:26:04.181Z"
-      },
-      {
-        "id": "ep_095af5c90f",
-        "ep": 0,
-        "title": "토리야 꼬치구이, 쇼가야끼",
-        "url": "https://www.instagram.com/p/DdmpsAAEyUT/?stkn=MXJyM2U5ZmZrdWJiYQ==",
-        "thumb": "./images/series/foods-mudkuyev.jpg",
-        "published": true,
-        "created_at": "2026-09-23T04:01:19.632Z",
-        "updated_at": "2026-09-23T04:02:57.079Z"
-      },
-      {
-        "id": "ep_03369b1ee7",
-        "ep": 0,
-        "title": "무화과 오픈샌드, 아귀 꼬리 불고기",
-        "url": "https://www.instagram.com/p/DckMURmEyRI/?igsi=MWlmOTJwMG1neWhkaw==",
-        "thumb": "./images/series/foods-mtcfwjot.jpg",
-        "published": true,
-        "created_at": "2026-08-28T02:05:22.214Z",
-        "updated_at": "2026-08-28T04:16:44.717Z"
-      },
-      {
-        "id": "ep_67c3e626c9",
-        "ep": 0,
-        "title": "캠핑장에서 멜론아이스크림 만들기",
-        "url": "https://www.instagram.com/reel/Dbae7XSTvxx/?igsh=MTB0dHE0YmNtbGV5Yw==",
-        "thumb": "./images/series/foods-ms7jbgbe.jpg",
-        "published": true,
-        "created_at": "2026-07-30T13:13:45.818Z",
-        "updated_at": "2026-07-30T13:13:45.818Z"
-      },
-      {
-        "id": "ep_1a9dc5534b",
-        "ep": 8,
-        "title": "술이 술술 들어가는 술안주편",
-        "url": "https://www.instagram.com/p/DfLXUm3E4CM/?dlrf=bHp5aGlrMW90ZW53",
-        "thumb": "./images/series/foods-ep08.jpg",
-        "published": true,
-        "created_at": "2026-11-02T00:14:13.924Z",
-        "updated_at": "2026-11-02T00:14:13.924Z"
-      },
-      {
-        "id": "ep_6204817193",
-        "ep": 7,
-        "title": "간단한 밥도둑보다 제철 해산물까지",
-        "url": "https://www.instagram.com/p/Dd4xAclE245/?stkn=Y3F6bHB4YzIwbG00",
-        "thumb": "./images/series/foods-ep07.jpg",
-        "published": true,
-        "created_at": "2026-09-29T22:04:05.124Z",
-        "updated_at": "2026-09-29T22:04:05.124Z"
-      },
-      {
-        "id": "ep_2e981e7834",
-        "ep": 6,
-        "title": "무침회+납작만두, 대패비빔면 양파쌈 등",
-        "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
-        "thumb": "./images/series/foods-ep06.jpg",
-        "published": true,
-        "created_at": "2026-08-22T00:11:11.079Z",
-        "updated_at": "2026-08-22T00:11:11.079Z"
-      },
-      {
-        "id": "ep_9032e63bcd",
-        "ep": 5,
-        "title": "불닭냉면, 오징어감자전, 염통꼬치 등",
-        "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
-        "thumb": "./images/series/foods-ep05.jpg",
-        "published": true,
-        "created_at": "2026-07-08T07:07:07.574Z",
-        "updated_at": "2026-07-08T21:19:32.073Z"
-      },
-      {
-        "id": "ep_17f905660e",
-        "ep": 4,
-        "title": "토마토콩피 샌드위치, 아롱사태 수육 등",
-        "url": "https://www.instagram.com/p/DZa-Rr4k8JH/?igsh=b2d4eGxxNjc4eWd1",
-        "thumb": "./images/series/foods-ep04.jpg",
-        "published": true,
-        "created_at": "2026-06-10T22:09:42.925Z",
-        "updated_at": "2026-06-10T22:09:42.925Z"
-      },
-      {
-        "id": "ep_d7955f38a0",
-        "ep": 3,
-        "title": "양갈비 구이, 조조칼국수, 참외샐러드 등",
-        "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
-        "thumb": "./images/series/foods-ep03.jpg",
-        "published": true,
-        "created_at": "2026-05-21T21:25:18.850Z",
-        "updated_at": "2026-05-21T21:25:18.850Z"
-      },
-      {
-        "ep": 2,
-        "title": "두릅 튀김, 등갈비 구이 등",
-        "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
-        "thumb": "./images/series/food-ep02.jpg",
-        "page_id": "35502bbd-cd95-8014-8b29-fbe8aa605599",
-        "published": true,
-        "id": "ep_c2e684a351",
-        "created_at": "2026-05-21T02:53:18.159759+00:00",
-        "updated_at": "2026-05-21T02:53:18.159759+00:00"
-      },
-      {
-        "ep": 1,
-        "title": "야키토리 토리야 등",
-        "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
-        "thumb": "./images/series/food-ep01.jpg",
-        "page_id": "34a02bbd-cd95-80a2-9894-c9bdb1d19f73",
-        "published": true,
-        "id": "ep_a8b40077ca",
-        "created_at": "2026-05-21T02:53:18.159759+00:00",
-        "updated_at": "2026-05-21T02:53:18.159759+00:00"
-      }
-    ],
-    "id": "series_304565fb77",
     "created_at": "2026-05-21T02:53:18.159759+00:00",
     "updated_at": "2026-05-21T02:53:18.159759+00:00"
   },
