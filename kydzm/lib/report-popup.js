@@ -10,6 +10,7 @@
     { key: 'tiktok', label: '틱톡' }, { key: 'threads', label: '쓰레드' }, { key: 'deals', label: '딜 보드' },
   ];
   const CH_LABEL = Object.fromEntries(CHANNELS.map(c => [c.key, c.label]));
+  const CH_COLOR = { youtube: '#e5322d', instagram: '#d6327a', tiktok: '#17b5b0', threads: '#6b6b6b', deals: '#2f9e5b' };
   const SEEN_PATH = 'state/report_seen.json';
   const LS_SEEN = 'kydz_report_seen';
   const SS_LATER = 'kydz_report_later';
@@ -103,6 +104,10 @@
 .krp-foot button,.krp-foot a{flex:1;white-space:nowrap;border:1px solid var(--line,#ddd);background:var(--bg,#fff);color:var(--text,#1a1a1a);border-radius:10px;padding:10px 6px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
 .krp-foot .ok{background:var(--pri-bg,#1a1a1a);color:var(--pri-fg,#fff);border-color:var(--pri-bg,#1a1a1a)}
 .krp-nav{flex:0 0 36px!important;padding:10px 0!important}
+/* 채널 색 (사용자 261130 '유튜브인지 인스타인지 팝업창 색으로 구분') — 위 띠·채널 칩·한 줄 요약 왼쪽 줄 */
+.krp{border-top:6px solid var(--krp-c,#888)}
+.krp-ch{background:var(--krp-c,#888)!important;color:#fff!important}
+.krp-one{border-left:4px solid var(--krp-c,#888)}
 `;
     document.head.appendChild(st);
   }
@@ -145,6 +150,7 @@
       if (!list.length) { close(); return; }
       if (i >= list.length) i = list.length - 1;
       main.innerHTML = cardHtml(list[i], i, list.length);
+      back.querySelector('.krp').style.setProperty('--krp-c', CH_COLOR[list[i].channel] || '#888');
       foot.innerHTML = `
         ${list.length > 1 ? '<button class="krp-nav" data-a="prev" aria-label="이전">‹</button>' : ''}
         <button data-a="later">나중에</button>
