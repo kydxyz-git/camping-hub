@@ -53,6 +53,9 @@
   .nb { color:var(--muted); padding:0 3px; cursor:pointer; }
   .g2 { grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); margin-top:8px; }
   .tc .pn { flex-direction:column; }
+  .tc { position:relative; }
+  .tdone { position:absolute; top:10px; right:11px; z-index:2; width:26px; height:26px; border-radius:50%; border:0; background:rgba(0,0,0,.55); color:#fff; font-size:14px; font-weight:800; line-height:26px; padding:0; cursor:pointer; font-family:inherit; }
+  .tdone:hover { background:var(--success, #2e7d32); }
   .tc img, .tc .ph { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; background:var(--soft); display:block; margin-bottom:4px; }
   .pcard.ty, .lg.y { background:rgba(250,204,21,.16); border-color:rgba(250,204,21,.55); }
   .pcard.to, .lg.o { background:rgba(249,115,22,.16); border-color:rgba(249,115,22,.55); }
@@ -582,10 +585,11 @@ function renderToday() {
   const n1 = Object.keys(m3).length, n2 = Object.values(m30).filter(u => u.posts.size >= half).length;
   return `<div class="card"><div class="row" style="justify-content:space-between"><b>🚶 오늘 다녀올 맞팔</b><span class="muted m-hide">① 3일 안 나한테 댓글 단 맞팔 → ② 자주 오는 맞팔(30일 내 게시물 ${n30}개 중 ${half}개+) · 새 글 올리고 아직 안 연 사람</span></div>
     ${todo.length ? `<div class="tgrid" data-n="${todo.length}">${todo.slice(0, 24).map(u => { const x = lt[u.user]; return `<a class="pcard tc" href="${esc(x.permalink)}" target="_blank" rel="noopener" data-open="${esc(u.user)}">
+      <button class="tdone" data-done="${esc(u.user)}" title="이미 다녀옴 — 열지 않고 목록에서 빼기">✓</button>
       ${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<div class="ph"></div>'}
       <div class="pu">@${esc(u.user)}</div><div class="pn"><span>${hoursAgo(x.at)} 새 글</span><span>${u.tier === 2 ? '<b class="often">자주 옴</b> ' : ''}30일 ${u.often}개에 옴</span></div>${noteMini(u.user)}</a>`; }).join('')}</div>`
       : `<div class="muted" style="padding:6px 0">${doneN ? `오늘 다 다녀왔어요 ✅ (${doneN}명)` : '최근 3일 새 글 올린 맞팔이 아직 없어요'}</div>`}
-    <div class="muted" style="margin-top:6px"><span class="tmore"></span><span class="m-hide"> · 대상 ① ${n1}명 · ② ${n2}명 중 새 글 올리고 아직 안 연 사람 · 새 글은 4시간마다 확인(개인 계정은 안 보임) · 인스타 앱에서 직접 다녀온 건 몰라서 또 뜰 수 있어요 — 'N시간 전 새 글'로 확인</span></div></div>`;
+    <div class="muted" style="margin-top:6px"><span class="tmore"></span><span class="m-hide"> · 대상 ① ${n1}명 · ② ${n2}명 중 새 글 올리고 아직 안 연 사람 · 새 글은 4시간마다 확인(개인 계정은 안 보임) · 인스타 앱에서 먼저 다녀왔으면 사진 위 ✓로 바로 빼기</span></div></div>`;
 }
 
 // ── 맞팔 후보 (사용자 261126 '4번 좋아'): 맞팔 아닌데 내 게시물에 자주 오는 사람 ──
@@ -753,7 +757,9 @@ function render() {
   $('#main').querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.statsAll = !S.statsAll; render(); });
   $('#main').querySelectorAll('[data-note]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); noteEdit(b, b.dataset.note); });
   $('#main').querySelectorAll('[data-undo]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); mark(b.dataset.undo, ''); });
-  $('#main').querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { if (e.target.dataset.undo || e.target.dataset.note) return; mark(a.dataset.open, kstNow()); }));
+  // 인스타 앱에서 먼저 다녀온 사람 — 열지 않고 바로 확인 (사용자 261130 '내가 먼저 다녀온 것들 바로 확인 누를 수 있는 버튼')
+  $('#main').querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); mark(b.dataset.done, kstNow()); toast('다녀옴으로 표시'); }));
+  $('#main').querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { if (e.target.dataset.done || e.target.dataset.undo || e.target.dataset.note) return; mark(a.dataset.open, kstNow()); }));
   $('#main').querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
     const id = b.dataset.save, t = $(`[data-edit="${id}"]`).value.trim(); if (!t) return;
     b.disabled = true;
