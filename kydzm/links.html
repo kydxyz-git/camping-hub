@@ -77,6 +77,9 @@
   .chips span { background:var(--soft); border-radius:8px; padding:1px 7px; }
   .acts { display:flex; gap:6px; margin-top:6px; }
   .acts a { font-size:12px; font-weight:700; text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:3px 10px; }
+  .okb { margin-left:auto; font:inherit; font-size:12px; font-weight:700; border:1px solid var(--success, #2e7d32); color:var(--success, #2e7d32); background:transparent; border-radius:8px; padding:3px 10px; cursor:pointer; }
+  .okb.undo { border-color:var(--line); color:var(--muted); }
+  .okb + span.muted { margin-left:8px !important; }
   .shop { font-size:11px; font-weight:700; padding:1px 6px; border-radius:6px; color:#fff; margin-right:4px; }
   details.grp > summary { cursor:pointer; font-weight:700; margin:18px 2px 8px; list-style:none; }
   details.grp > summary::-webkit-details-marker { display:none; }
@@ -118,6 +121,28 @@ async function gh(path) {
   const r = await fetch(`${RP}/contents/${path}?ref=main&t=${Date.now()}`, { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github.raw' } });
   if (!r.ok) return null;
   return JSON.parse(await r.text());
+}
+// 내가 직접 확인함 (사용자 261130 '버튼 만들어'): 비공개 cupas state/link_confirmed.json {items: {콘텐츠 id: {at, url}}, updated_at}
+// 같은 링크인 동안 🟠 확인 필요·⚪ 미확인을 🟢로. 링크를 바꾸면 없어지고, 점검이 🔴(깨짐·판매 종료·품절)를 내면 그대로 🔴
+const CONF_PATH = 'state/link_confirmed.json';
+const nowKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 19) + '+09:00';
+async function saveConfirm(id, val) {
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(`${RP}/contents/${CONF_PATH}?ref=main&t=${Date.now()}`, { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json' } });
+    let cur = { items: {} }, sha;
+    if (r.ok) { const j = await r.json(); sha = j.sha; cur = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))))); }
+    else if (r.status !== 404) throw new Error(`깃허브 오류 ${r.status}`);
+    cur.items = cur.items || {};
+    if (val) cur.items[id] = val; else delete cur.items[id];
+    cur.updated_at = nowKst();
+    const body = JSON.stringify(cur, null, 2) + '\n';
+    const put = await fetch(`${RP}/contents/${CONF_PATH}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `chore(links): 링크 ${val ? '정상 확인' : '확인 취소'}`, content: btoa(unescape(encodeURIComponent(body))), ...(sha ? { sha } : {}) }) });
+    if (put.ok) return cur;
+    if (put.status !== 409 && put.status !== 422) throw new Error(`저장 실패 ${put.status}`);
+    await new Promise(res => setTimeout(res, 600 + i * 800));
+  }
+  throw new Error('저장이 겹쳐 실패 — 다시 눌러 주세요');
 }
 const pub = f => fetch(`../data/${f}.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 const when = s => s ? `${+s.slice(5, 7)}/${+s.slice(8, 10)} ${s.slice(11, 16)}` : '-';
@@ -180,7 +205,7 @@ function card(e) {
     <div class="b"><div class="nm"><span class="shop" style="background:${col}">${nm}</span>${esc(e.x.name)}</div>
       <div class="why ${e.lv}">${esc(e.why)}</div>
       ${e.chips.length ? `<div class="chips">${e.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
-      <div class="acts"><a href="${esc(e.x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><a href="./#${e.type}/${e.idx}">수정</a><span class="muted" style="margin-left:auto;align-self:center">${e.type === 'items' ? '장비' : '먹거리'}</span></div>
+      <div class="acts"><a href="${esc(e.x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><a href="./#${e.type}/${e.idx}">수정</a>${e.lv === 'chk' || e.lv === 'unk' ? `<button class="okb" data-ok="${esc(e.x.id)}" title="직접 열어 봤더니 정상 — 링크를 바꾸기 전까지 정상으로">✓ 정상 확인</button>` : ''}${e.mine ? `<button class="okb undo" data-undo="${esc(e.x.id)}" title="내 확인 취소 — 점검 결과대로">확인 취소</button>` : ''}<span class="muted" style="margin-left:auto;align-self:center">${e.type === 'items' ? '장비' : '먹거리'}</span></div>
     </div></div>`;
 }
 
@@ -191,8 +216,12 @@ function render(d) {
   for (const [type, arr] of [['items', items || []], ['foods', foods || []]])
     arr.forEach((x, idx) => {
       if (!String(x.url || '').trim()) return;   // 링크 없는 카드(List only)는 점검 대상 아님
-      const [lv, why, chips] = judge(x, lc, api, chrome, mainAf);
-      all.push({ x, type, idx, lv, why, chips, shop: shopOf(x.url) });
+      let [lv, why, chips] = judge(x, lc, api, chrome, mainAf), mine = false;
+      const cf = ((d.conf || {}).items || {})[x.id];
+      if (cf && cf.url === String(x.url || '').trim() && (lv === 'chk' || lv === 'unk')) {
+        chips = [`점검: ${why}`, ...chips]; lv = 'ok'; why = `내가 직접 확인함 ${when(cf.at).split(' ')[0]}`; mine = true;
+      }
+      all.push({ x, type, idx, lv, why, chips, mine, shop: shopOf(x.url) });
     });
   const by = Object.fromEntries(LEVELS.map(([k]) => [k, all.filter(e => e.lv === k)]));
   const show = S.filter === 'all' ? all : all.filter(e => e.shop === S.filter);
@@ -214,13 +243,21 @@ function render(d) {
       return `<details class="grp" ${k === 'bad' || k === 'chk' ? 'open' : ''}><summary>${esc(l)} <span class="muted">${xs.length}</span></summary><div class="lgrid">${xs.map(card).join('')}</div></details>`; }).join('')}
   `;
   $('#main').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; render(d); });
+  const act = async (b, id, val) => {
+    b.disabled = true; b.textContent = '저장 중…';
+    try { d.conf = await saveConfirm(id, val); render(d); }
+    catch (er) { b.disabled = false; b.textContent = '다시 시도'; alert(er.message); }
+  };
+  const byId = Object.fromEntries(all.map(e => [e.x.id, e]));
+  $('#main').querySelectorAll('[data-ok]').forEach(b => b.onclick = () => act(b, b.dataset.ok, { at: nowKst(), url: String(byId[b.dataset.ok].x.url || '').trim(), name: byId[b.dataset.ok].x.name }));
+  $('#main').querySelectorAll('[data-undo]').forEach(b => b.onclick = () => act(b, b.dataset.undo, null));
 }
 
 async function start() {
   $('#app').style.display = 'block';
   try {
-    const [items, foods, lc, api, chrome] = await Promise.all([pub('items'), pub('foods'), pub('link_check'), gh('state/coupang_check.json'), gh('state/coupang_chrome_check.json')]);
-    render({ items, foods, lc, api, chrome });
+    const [items, foods, lc, api, chrome, conf] = await Promise.all([pub('items'), pub('foods'), pub('link_check'), gh('state/coupang_check.json'), gh('state/coupang_chrome_check.json'), gh(CONF_PATH)]);
+    render({ items, foods, lc, api, chrome, conf });
     if (!tok()) $('#main').insertAdjacentHTML('afterbegin', '<div class="banner err">cupas 토큰이 없어 쿠팡 결과를 못 읽어요 — <a href="threads.html">스레드 관리</a>에서 넣어 주세요</div>');
   } catch (e) { $('#main').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
 }
