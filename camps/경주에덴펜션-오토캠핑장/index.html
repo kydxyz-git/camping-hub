@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,6 +94,12 @@ li{margin:3px 0}
 <p class="hook">몇 걸음 나가면 동해 일출, 감포 바닷가 캠핑</p>
 <h2>다녀온 이야기</h2><div class="story"><p>경주에덴펜션&amp;오토캠핑장은 경주 감포읍 동해안로에 붙어 있는 펜션 겸 오토캠핑장이에요. 하룻밤 묵은 건 2023년 8월, 휴가철 한복판이었어요.</p><p>사이트는 뒤편 숲을 등진 자갈 바닥이고, 차를 텐트 바로 옆에 세울 수 있어 짐 옮기기가 수월해요. 해수욕장까지는 걸어서 10분쯤이에요.</p><p>가까운 갯바위 해변은 물이 투명해서 여름이면 물놀이객이 많고, 방파제 끝엔 하얀 등대가 서 있어요. 새벽에 바다로 나가면 수평선에서 해가 붉게 솟는 장면을 볼 수 있어요. 동쪽 바다라 일출이 이곳의 하이라이트예요.</p><p>단지 안에 수영장도 있는데, 한여름엔 대형 에어 슬라이드까지 설치돼 아이들이 좋아할 만해요.</p><p>#경주에덴펜션오토캠핑장 #경주캠핑장 #감포캠핑장 #동해캠핑장 #일출캠핑장 #수영장캠핑장 #여름캠핑</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>경북</dd><dt>주소</dt><dd>경북 경주시 감포읍 동해안로 2507-2</dd><dt>입실 · 퇴실</dt><dd>14:00 / 11:00</dd><dt>편의시설</dt><dd>수영장 · 펜션</dd><dt>안내</dt><dd>해수욕장까지 도보 10분 · 일출 명소</dd><dt>방문 횟수</dt><dd>1회</dd><dt>예약</dt><dd>예약 사이트</dd></dl><p class="tags" style="margin-top:12px"><span>수영장</span><span>펜션</span><span>일출</span></p>
+<h2>위치</h2><div id="map" class="map" data-lat="35.8262521" data-lng="129.5093942" data-name="경주에덴펜션&amp;오토캠핑장"></div><p class="src">경북 경주시 감포읍 동해안로 2507-2</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 <h2>예약·링크</h2><div class="btns"><a class="btn" href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=4593" rel="nofollow noopener" target="_blank">예약 페이지 열기 →</a></div>
 <h2>다녀와서 남긴 메모</h2><ul><li>해수욕장에서 걸어서 10분 거리</li></ul>
 <div class="foot">

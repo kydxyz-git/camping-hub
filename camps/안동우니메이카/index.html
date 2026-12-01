@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,7 +94,13 @@ li{margin:3px 0}
 <p class="hook">강물에 비친 절벽, 겨울엔 화목난로 피우기 좋은 아담한 곳</p>
 <h2>다녀온 이야기</h2><div class="story"><p>안동우니메이카는 안동 남후면 무릉리 강가에 있는 아담한 캠핑장으로, 2024년 2월 한겨울에 하룻밤 머물렀어요.</p><p>여기서 제일 볼만한 건 절벽이에요. 강변으로 나가면 바위 벼랑이 길게 서 있고, 바람 없는 날엔 수면에 그 모습이 거꾸로 담겨요. 민물고기를 낚으러 오는 사람도 있다고 들었어요.</p><p>바닥은 파쇄석이고 칸마다 흰 선이 그어져 있어 넉넉하게 쓸 수 있어요. 한편엔 A자 지붕을 올린 알록달록한 캐빈이 늘어서 있고, 빈티지 카라반도 운영해요. 저희는 코오롱스포츠 텐트를 치고 그 앞에 미니맥스302를 세웠는데, 해 질 녘 분홍 하늘 아래 연통 연기가 오르는 풍경이 좋았어요. 밤엔 미니맥스 타닥까지 하나 더 피웠어요.</p><p>관리동이 자리 바로 곁에 있고, 화장실과 샤워 공간을 한 칸에 넣은 샤워실이 새것처럼 깨끗했어요. 반려견은 받지 않아 분위기가 차분한 편이에요.</p><p>#안동우니메이카 #안동캠핑장 #경북캠핑장 #절벽뷰 #강캠핑장 #카라반캠핑장 #겨울캠핑 #화목난로</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>경북</dd><dt>주소</dt><dd>경북 안동시 남후면 무릉1길 20-46</dd><dt>입실 · 퇴실</dt><dd>14:00 / 12:00</dd><dt>반려동물</dt><dd>불가</dd><dt>편의시설</dt><dd>관리동 · 화장실·샤워실 · 빈티지 카라반 · 캐빈</dd><dt>방문 횟수</dt><dd>1회</dd><dt>예약</dt><dd>네이버</dd></dl><p class="tags" style="margin-top:12px"><span>펜션</span></p>
-<h2>예약·링크</h2><div class="btns"><a class="btn" href="https://m.place.naver.com/accommodation/1995779427/home?businessCategory=camping" rel="nofollow noopener" target="_blank" style="background:#03C75A">예약 페이지 열기 →</a></div>
+<h2>위치</h2><div id="map" class="map" data-lat="36.5204534" data-lng="128.6760835" data-name="안동우니메이카"></div><p class="src">경북 안동시 남후면 무릉1길 20-46</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
+<h2>예약·링크</h2><div class="btns"><a class="btn" href="https://m.place.naver.com/accommodation/1995779427/home?businessCategory=camping" rel="nofollow noopener" target="_blank" style="background:#03C75A">예약 페이지 열기 →</a><a class="btn sub" href="https://blog.naver.com/kydz/224493454632" rel="nofollow noopener" target="_blank">네이버 블로그 후기 (사진 많음) →</a></div>
 <h2>다녀와서 남긴 메모</h2><ul><li>절벽뷰, 빈티지 카라반 운영</li></ul>
 <div class="foot">
 <a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a>

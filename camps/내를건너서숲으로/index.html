@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,7 +94,13 @@ li{margin:3px 0}
 <p class="hook">소나무 산자락 계곡 앞, 한낮부터 즐긴 불멍</p>
 <h2>다녀온 이야기</h2><div class="story"><p>내를건너서숲으로는 청도 매전면에서 계곡과 숲 사이에 들어앉은 오토캠핑장이에요. 2022년 4월 초에 2박을 했고, 청도IC에서 10분이라 대구에서 오가기 편해요.</p><p>텐트는 하얀 코오롱스포츠 터널형으로, 파쇄석 바닥 위에 세웠어요. 사이트 앞으로 계곡 바위와 소나무 비탈이 펼쳐지고, 일반 사이트가 8×10m 이상이라 터널 텐트를 길게 쳐도 마당이 남았어요.</p><p>4월 초 산은 아직 마른 빛이었지만 볕은 포근했어요. 계곡 쪽에 화로대를 두고 커피를 마시며 해가 높을 때부터 장작을 태웠어요. 계곡과 바로 이어지는 사이트도 있어 여름엔 물놀이와 다슬기 잡기를 하기 좋다고 해요. 밤엔 산바람이 차니 이불을 넉넉히 챙기세요.</p><p>유리창이 큰 관리동을 비롯해 화장실, 샤워실, 세척실이 깔끔해요. 가족 위주로 운영해 분위기가 차분하고, 매너타임은 사장님이 직접 챙기세요. 반려견도 함께할 수 있어요. 패밀리 사이트와 카라반, 펜션도 있지만 400급 이상 카라반은 들어오지 못해요.</p><p>#내를건너서숲으로 #청도캠핑장 #경북캠핑장 #대구근교캠핑장 #계곡캠핑장 #애견동반캠핑장 #봄캠핑 #불멍</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>경북</dd><dt>주소</dt><dd>경북 청도군 매전면 청려로 3470</dd><dt>입실 · 퇴실</dt><dd>14:00 / 12:00</dd><dt>매너타임</dt><dd>22:00~08:00</dd><dt>반려동물</dt><dd>가능</dd><dt>편의시설</dt><dd>화장실·샤워실 · 세척실 · 매점(장작 판매) · 카라반 · 펜션</dd><dt>안내</dt><dd>400급 이상 카라반 진입 불가 · 청도IC 10분</dd><dt>방문 횟수</dt><dd>1회</dd><dt>예약</dt><dd>캠핏</dd></dl><p class="tags" style="margin-top:12px"><span>애견동반</span></p>
-<h2>예약·링크</h2><div class="btns"><a class="btn" href="https://camfit.co.kr/camp/62f60d2d97e0c9001efe40b1" rel="nofollow noopener" target="_blank" style="background:#2D8F4C">예약 페이지 열기 →</a></div>
+<h2>위치</h2><div id="map" class="map" data-lat="35.6790046" data-lng="128.8408234" data-name="내를건너서숲으로"></div><p class="src">경북 청도군 매전면 청려로 3470</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
+<h2>예약·링크</h2><div class="btns"><a class="btn" href="https://camfit.co.kr/camp/62f60d2d97e0c9001efe40b1" rel="nofollow noopener" target="_blank" style="background:#2D8F4C">예약 페이지 열기 →</a><a class="btn sub" href="https://blog.naver.com/kydz/224473803793" rel="nofollow noopener" target="_blank">네이버 블로그 후기 (사진 많음) →</a></div>
 <h2>다녀와서 남긴 메모</h2><ul><li>대구 인근, 깔끔한 시설</li></ul>
 <div class="foot">
 <a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a>

@@ -172,6 +172,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -284,6 +285,14 @@ def product_card(p, hub, slugs):
     if p.get('source') and p.get('url'):
         img += f'<span class="badge" style="background:{SELLER_COLOR.get(p["source"], "#9e9e9e")}">{e(p["source"])}</span>'
     return f'<a href="{url_of(hub, slugs[p["id"]])}"><span class="th">{img}</span><b>{e(p["name"])}</b></a>'
+
+
+MAP_JS = """<script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>"""
 
 
 def camp_page(c, slug, by_region, slugs, eps_by_camp, products):
@@ -417,6 +426,10 @@ def camp_page(c, slug, by_region, slugs, eps_by_camp, products):
         if extras:
             h += '<p class="tags" style="margin-top:12px">' + ''.join(f'<span>{e(t)}</span>' for t in extras) + '</p>'
         body.append(h)
+    # 5-1) 지도 — camp.html과 같은 Leaflet+OSM, 페이지를 다 읽은 뒤 불러옴 (261202 사용자 "지도위치도 넣고")
+    if c.get('lat') and c.get('lng'):
+        body.append(f'<h2>위치</h2><div id="map" class="map" data-lat="{e(c["lat"])}" data-lng="{e(c["lng"])}" data-name="{e(name)}"></div>'
+                    + (f'<p class="src">{e(addr)}</p>' if addr else '') + MAP_JS)
 
     # 6) 링크 · 이때 쓴 장비 · 먹은 것
     if links:

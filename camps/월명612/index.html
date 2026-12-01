@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,6 +94,12 @@ li{margin:3px 0}
 <p class="lead">월명612는 경북 김천시 남면 운봉1길 11-39에 있는 캠핑장입니다. 공대남자가 직접 1번 다녀온 곳입니다.</p>
 <h2>다녀온 이야기</h2><div class="story"><p>월명612는 경북 김천시 남면 운봉1길에 있는 캠핑장으로, 수영장과 펜션을 함께 운영하는 곳입니다. 한 번 다녀왔습니다.</p><p>캠핑장 근처에 있던 개농장은 문을 닫았다고 해요. 방문 전에 운영 중인 시설과 수영장 이용 기간은 한 번 확인하고 가시면 좋겠습니다.</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>경북</dd><dt>주소</dt><dd>경북 김천시 남면 운봉1길 11-39</dd><dt>입실 · 퇴실</dt><dd>14:00 / 12:00</dd><dt>방문 횟수</dt><dd>1회</dd><dt>예약</dt><dd>캠핏</dd></dl><p class="tags" style="margin-top:12px"><span>수영장</span><span>펜션</span></p>
+<h2>위치</h2><div id="map" class="map" data-lat="36.0553978" data-lng="128.253794" data-name="월명612"></div><p class="src">경북 김천시 남면 운봉1길 11-39</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 <h2>예약·링크</h2><div class="btns"><a class="btn" href="https://camfit.co.kr/camp/62de520b8a560c001e6053b2" rel="nofollow noopener" target="_blank" style="background:#2D8F4C">예약 페이지 열기 →</a></div>
 <h2>다녀와서 남긴 메모</h2><ul><li>최근 캠핑장 근처 개농장 폐쇄</li></ul>
 <div class="foot">

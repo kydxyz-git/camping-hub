@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,6 +94,12 @@ li{margin:3px 0}
 <p class="lead">경산갓바위캠핑장은 경북 경산시 와촌면 갓바위로 596에 있는 캠핑장입니다. 공대남자가 직접 1번 다녀온 곳입니다.</p>
 <h2>다녀온 이야기</h2><div class="story"><p>경산갓바위캠핑장은 경산 와촌면, 팔공산 갓바위로 이어지는 길목에 자리한 캠핑장입니다. 한 번 다녀왔습니다.</p><p>갓바위 쪽 산자락에 있어 캠핑과 함께 팔공산 나들이를 묶어 가기 좋은 위치예요.</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>경북</dd><dt>주소</dt><dd>경북 경산시 와촌면 갓바위로 596</dd><dt>방문 횟수</dt><dd>1회</dd><dt>예약</dt><dd>예약 사이트</dd></dl>
+<h2>위치</h2><div id="map" class="map" data-lat="35.9857799" data-lng="128.7487941" data-name="경산갓바위캠핑장"></div><p class="src">경북 경산시 와촌면 갓바위로 596</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 <h2>예약·링크</h2><div class="btns"><a class="btn" href="http://www.gatbawi-camp.co.kr/" rel="nofollow noopener" target="_blank">예약 페이지 열기 →</a></div>
 <div class="foot">
 <a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a>

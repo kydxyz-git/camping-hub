@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,6 +94,12 @@ li{margin:3px 0}
 <p class="hook">우리 부부가 첫 캠핑을 시작한 폐교 캠핑장</p>
 <h2>다녀온 이야기</h2><div class="story"><p>상주우산오토캠핑장은 저희 부부가 처음으로 캠핑을 시작한 곳이에요. 2022년 1월에 처음 갔고, 한 달 뒤와 다음 해 1월까지 세 번 모두 겨울에 다녀왔어요.</p><p>폐교를 활용한 캠핑장이라 옛 학교 건물 앞 운동장이 사이트예요. 운동장 자리에 큰 나무를 심어서 그늘 사이트가 많아요. 겨울엔 잎이 다 떨어져 있었지만, 여름에 가도 좋을 것 같아요.</p><p>자갈 바닥 사이트가 52면 있고, 한 면이 8×8m쯤이라 큰 터널형 텐트도 넉넉하고 카라반·트레일러도 들어가요. 두 번째 방문 땐 오후 두 시 반에 도착해 그라운드시트를 깔고 코오롱스포츠 텐트를 하나하나 쳐서 저녁 6시 전에 마쳤어요.</p><p>모래 놀이터와 흔들 그네가 있는데, 밤엔 그네마다 보라색·주황색 불이 들어와요. 아침 일곱 시 전엔 산 능선이 어스름하게 드러나고, 조금 지나면 소나무 사이로 햇살이 텐트까지 들어와요.</p><p>샤워장, 매점, 와이파이, 산책로가 있고, 시설은 조금 오래됐지만 깔끔해요. 사장님 내외분이 정말 친절하세요. 성주봉 자연휴양림, 쌍룡계곡, 장각폭포가 가까워요.</p><p>#상주우산오토캠핑장 #상주캠핑장 #경북캠핑장 #폐교캠핑장 #겨울캠핑 #첫캠핑 #카라반캠핑</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>경북</dd><dt>주소</dt><dd>경북 상주시 외서면 채릉산로 752</dd><dt>입실 · 퇴실</dt><dd>14:00 / 13:00</dd><dt>매너타임</dt><dd>23:00~08:00</dd><dt>편의시설</dt><dd>화장실 · 샤워실 · 개수대 · 매점 · 와이파이 · 놀이터 · 산책로</dd><dt>안내</dt><dd>자동차 사이트 52면, 자갈 바닥 8×8m · 개인 카라반·트레일러 입차 가능</dd><dt>방문 횟수</dt><dd>3회</dd><dt>예약</dt><dd>땡큐캠핑</dd></dl>
+<h2>위치</h2><div id="map" class="map" data-lat="36.47203" data-lng="128.0656693" data-name="상주우산오토캠핑장"></div><p class="src">경북 상주시 외서면 채릉산로 752</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 <h2>예약·링크</h2><div class="btns"><a class="btn" href="https://m.thankqcamping.com/resv/view.hbb?cseq=1596" rel="nofollow noopener" target="_blank" style="background:#FF6B2C">예약 페이지 열기 →</a></div>
 <h2>다녀와서 남긴 메모</h2><ul><li>그늘 많음, 사장님 친절</li></ul>
 <div class="foot">

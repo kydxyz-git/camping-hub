@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,6 +94,12 @@ li{margin:3px 0}
 <p class="hook">큰 나무 그늘이 드리운 마을 운영 잔디 캠핑장</p>
 <h2>다녀온 이야기</h2><div class="story"><p>너와두리농촌캠핑장은 옥천 청성면 한두레마을이 2013년부터 꾸려 온 농촌 캠핑장이에요. 저는 2025년 9월 초, 여러 캠퍼가 모인 행사 날 하룻밤을 묵었어요.</p><p>넓은 잔디 마당 군데군데 큰 나무가 서 있고, 사이트 바닥도 잔디블럭이라 온통 초록이에요. 나무 그늘이 자리까지 내려와 있었어요. 이때는 하임플래닛 백도어에 노스페이스 스타프5를 조합했어요.</p><p>오랜만에 만난 분들, 처음 인사한 분들과 함께한 행사였는데, 9월 초인데도 타프 아래가 34도까지 올라 사진을 많이 남기지 못했어요. 늦더위가 남은 때라면 나무 그늘 아래 자리를 먼저 노리세요. 저녁엔 넓은 팬에 계란찜을 만들었고, 밤엔 구름 사이로 달이 떴어요.</p><p>들어서면 바로 보이는 도농교류센터 건물에 세미나실과 쉼터, 궂은 날씨에 몸을 피할 공간이 있어요. 물놀이장, 놀이터, 트램펄린이 있고 화로대와 릴선도 빌릴 수 있어요. 마을에서 짚풀공예, 인절미 만들기 같은 체험도 열어요.</p><p>#너와두리농촌캠핑장 #옥천캠핑장 #충북캠핑장 #한두레마을 #농촌캠핑 #잔디캠핑장 #가족캠핑장 #물놀이장</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>충북</dd><dt>주소</dt><dd>충북 옥천군 청성면 한두레로 387</dd><dt>입실 · 퇴실</dt><dd>14:00 / 12:00</dd><dt>매너타임</dt><dd>23:00~</dd><dt>편의시설</dt><dd>샤워실 · 개수대 · 물놀이장 · 놀이터 · 트램펄린 · 매점 · 장비 대여(화로대·릴선)</dd><dt>안내</dt><dd>카라반·방갈로·펜션형 숙소 함께 운영 · 마을 농촌체험 프로그램</dd><dt>방문 횟수</dt><dd>1회</dd><dt>예약</dt><dd>캠핏</dd></dl>
+<h2>위치</h2><div id="map" class="map" data-lat="36.3252631" data-lng="127.7288705" data-name="너와두리농촌캠핑장"></div><p class="src">충북 옥천군 청성면 한두레로 387</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 <h2>예약·링크</h2><div class="btns"><a class="btn" href="https://camfit.co.kr/camp/66d9442b02315e001e8ccfdc" rel="nofollow noopener" target="_blank" style="background:#2D8F4C">예약 페이지 열기 →</a></div>
 <h2>이때 쓴 장비</h2><div class="cards"><a href="https://kydz.kr/gear/%ED%95%98%EC%9E%84%ED%94%8C%EB%9E%98%EB%8B%9B-%EB%B0%B1%EB%8F%84%EC%96%B4-4%EC%8B%9C%EC%A6%8C/"><span class="th"><img src="https://kydz.kr/images/products/c697f29fe99d.jpg" alt="" loading="lazy"></span><b>하임플래닛 백도어 4시즌</b></a><a href="https://kydz.kr/gear/%EB%85%B8%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4-%EC%8A%A4%ED%83%80%ED%94%845/"><span class="th"><img src="https://kydz.kr/images/products/07204a9df7e1.jpg" alt="" loading="lazy"><span class="badge" style="background:#ee2c4d">쿠팡</span></span><b>노스페이스 스타프5</b></a></div>
 <div class="foot">

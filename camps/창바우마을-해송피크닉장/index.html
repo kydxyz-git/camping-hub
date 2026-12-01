@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,7 +94,13 @@ li{margin:3px 0}
 <p class="hook">텐트 앞이 바로 동해, 일출까지 보는 마을 캠핑장</p>
 <h2>다녀온 이야기</h2><div class="story"><p>창바우마을 해송피크닉장은 포항 장기면 어촌마을 주민들이 직접 운영하는 캠핑장이에요. 계절을 바꿔 4번 다녀왔고, 바다뷰로는 제 기준 동해에서 첫손에 꼽아요.</p><p>파쇄석 사이트 끝이 그대로 바닷가로 이어져서, 의자에 앉으면 테이블 너머가 전부 바다예요. 동쪽 바다라 텐트 앞에서 해 뜨는 걸 볼 수 있어요. 구름 낀 날은 구름 사이로, 맑은 날은 바다 위로 해 길이 길게 생겨요.</p><p>달 밝은 밤엔 바다에 달빛이 길게 비치는 걸 보며 불멍을 했고, 겨울엔 텐트 안에 화목난로를 피우고 2박을 했어요.</p><p>바다 바로 앞이라 바람도 그대로 맞아요. 5월에 갔을 땐 바람이 세서 타프를 버티기 어려워 일찍 철수했어요. 출발 전에 바람 예보를 꼭 확인하세요.</p><p>감포항과 구룡포항 사이 양포항 근처 마을이라, 펜션·카페·해양생태놀이터도 있고 어촌체험과 향토음식도 즐길 수 있어요.</p><p>#창바우마을해송피크닉장 #포항캠핑장 #경북캠핑장 #바다캠핑장 #동해캠핑 #일출캠핑 #마을캠핑장</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>경북</dd><dt>주소</dt><dd>경북 포항시 남구 장기면 신창리 304-6</dd><dt>입실 · 퇴실</dt><dd>14:00 / 12:00</dd><dt>안내</dt><dd>창바우마을 주민 운영 · 바닷바람이 강한 날은 타프 설치가 어려움 · 마을 홈페이지에서 예약</dd><dt>방문 횟수</dt><dd>4회</dd><dt>예약</dt><dd>예약 사이트</dd></dl><p class="tags" style="margin-top:12px"><span>일출</span><span>펜션</span></p>
-<h2>예약·링크</h2><div class="btns"><a class="btn" href="https://www.xn--9g3b27q0ne.kr/site/main" rel="nofollow noopener" target="_blank">예약 페이지 열기 →</a></div>
+<h2>위치</h2><div id="map" class="map" data-lat="35.887785" data-lng="129.525219" data-name="창바우마을 해송피크닉장"></div><p class="src">경북 포항시 남구 장기면 신창리 304-6</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
+<h2>예약·링크</h2><div class="btns"><a class="btn" href="https://www.xn--9g3b27q0ne.kr/site/main" rel="nofollow noopener" target="_blank">예약 페이지 열기 →</a><a class="btn sub" href="https://blog.naver.com/kydz/224465600527" rel="nofollow noopener" target="_blank">네이버 블로그 후기 (사진 많음) →</a></div>
 <h2>다녀와서 남긴 메모</h2><ul><li>찐 바다뷰, 펜션 운영, 마을에서 운영</li></ul>
 <div class="foot">
 <a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a>

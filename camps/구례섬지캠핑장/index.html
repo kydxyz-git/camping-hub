@@ -69,6 +69,7 @@ li{margin:3px 0}
 .guide li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .guide li.pick{border-color:#E8CF3A;background:#FFFBE3}
 .guide b{display:block;font-size:15px}
+.map{height:280px;border-radius:10px;border:1px solid var(--line);background:#EDEDE7;z-index:0}
 .layout{display:block;width:100%;height:auto;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--stone);margin-top:6px}
 .btns{display:grid;gap:8px}
@@ -93,6 +94,12 @@ li{margin:3px 0}
 <p class="hook">섬진강 산책로와 지리산 능선, 아담한 17면</p>
 <h2>다녀온 이야기</h2><div class="story"><p>구례섬지캠핑장은 구례 토지면, 섬진강과 지리산이 맞닿은 곳에 있는 캠핑장이에요. 2023년 1월 한겨울에 2박을 했어요.</p><p>일반 야영장은 17면으로 크지 않고, 소나무와 종려나무가 자갈 사이트를 감싸 포근한 느낌이에요. 코오롱 오두막SP 앞에 연통 달린 화로를 두고 장작을 넉넉히 쌓아 겨울밤 불멍을 했어요.</p><p>근처 강변엔 산책길이 나 있어 겨울 섬진강을 따라 걷기 좋고, 강 너머로 지리산 자락이 겹겹이 이어져요. 해가 기울면 능선 위 하늘에 분홍빛이 번져요.</p><p>관리동엔 카페와 쉼터, 인조잔디 마당이 있고 여름엔 물놀이장도 열려요. 반려동물과 함께 갈 수 있어요.</p><p>#구례섬지캠핑장 #구례캠핑장 #전남캠핑장 #섬진강캠핑장 #지리산캠핑장 #애견동반캠핑장 #겨울캠핑</p></div>
 <h2>정보</h2><dl><dt>지역</dt><dd>전남</dd><dt>주소</dt><dd>전남 구례군 토지면 하리길 5</dd><dt>반려동물</dt><dd>가능</dd><dt>편의시설</dt><dd>전기 · 온수 · 물놀이장(여름) · 놀이터 · 카페</dd><dt>안내</dt><dd>일반 야영장 17면 · 자갈 사이트</dd><dt>방문 횟수</dt><dd>1회</dd><dt>예약</dt><dd>네이버</dd></dl>
+<h2>위치</h2><div id="map" class="map" data-lat="35.2041457" data-lng="127.5894247" data-name="구례섬지캠핑장"></div><p class="src">전남 구례군 토지면 하리길 5</p><script>(function(){var m=document.getElementById('map');if(!m)return;var done=0;function go(){if(done)return;done=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){var a=+m.dataset.lat,b=+m.dataset.lng;
+var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 <h2>예약·링크</h2><div class="btns"><a class="btn" href="https://booking.naver.com/booking/3/bizes/81832" rel="nofollow noopener" target="_blank" style="background:#03C75A">예약 페이지 열기 →</a></div>
 <h2>이때 쓴 장비</h2><div class="cards"><a href="https://kydz.kr/gear/%EC%BD%94%EC%98%A4%EB%A1%B1-%EC%98%A4%EB%91%90%EB%A7%89SP/"><span class="th"><img src="https://kydz.kr/images/products/9370154ef88f.jpg" alt="" loading="lazy"></span><b>코오롱 오두막SP</b></a></div>
 <div class="foot">
