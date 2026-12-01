@@ -83,7 +83,11 @@ def abs_img(p):
         return ''
     if p.startswith('http'):
         return p
-    return SITE + '/' + p.lstrip('./')
+    rel = p.lstrip('./')
+    # 사진 바꾸거나 새로 올릴 때 CDN에 남은 옛 응답(404 등)을 피하려고 파일 크기로 버전 표시
+    fp = os.path.join(ROOT, rel)
+    v = f'?v={os.path.getsize(fp):x}' if os.path.isfile(fp) else ''
+    return SITE + '/' + rel + v
 
 
 def kst_date(iso):
