@@ -75,11 +75,11 @@
   .lc .why.bad { color:var(--danger); font-weight:700; } .lc .why.chk { color:var(--warn); font-weight:700; }
   .chips { display:flex; flex-wrap:wrap; gap:4px; font-size:11px; color:var(--muted); }
   .chips span { background:var(--soft); border-radius:8px; padding:1px 7px; }
-  .acts { display:flex; gap:6px; margin-top:6px; }
+  .acts { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; }
+  .acts a, .acts button, .acts span { white-space:nowrap; flex:none; }   /* 버튼 글자 줄 깨짐 막기(261201) — 칸이 모자라면 버튼째 다음 줄로 */
   .acts a { font-size:12px; font-weight:700; text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:3px 10px; }
-  .okb { margin-left:auto; font:inherit; font-size:12px; font-weight:700; border:1px solid var(--success, #2e7d32); color:var(--success, #2e7d32); background:transparent; border-radius:8px; padding:3px 10px; cursor:pointer; }
+  .okb { font:inherit; font-size:12px; font-weight:700; border:1px solid var(--success, #2e7d32); color:var(--success, #2e7d32); background:transparent; border-radius:8px; padding:3px 10px; cursor:pointer; }
   .okb.undo { border-color:var(--line); color:var(--muted); }
-  .okb + span.muted { margin-left:8px !important; }
   .shop { font-size:11px; font-weight:700; padding:1px 6px; border-radius:6px; color:#fff; margin-right:4px; }
   details.grp > summary { cursor:pointer; font-weight:700; margin:18px 2px 8px; list-style:none; }
   details.grp > summary::-webkit-details-marker { display:none; }
