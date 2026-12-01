@@ -238,126 +238,6 @@
     "updated_at": "2026-05-21T02:53:18.159759+00:00"
   },
   {
-    "id": "series_0483aa8888",
-    "name": "특별한 캠핑 사이트",
-    "emoji": "⛺",
-    "color": "#2D6A4F",
-    "published": true,
-    "sort": "ep_desc",
-    "eps": [
-      {
-        "id": "ep_6a1c2f9e47",
-        "ep": 2,
-        "title": "사이트 안에 전용 자쿠지까지",
-        "url": "https://www.instagram.com/reel/DgGYuXRhlBN/?hvrq=MWl2NWk4Nnlsc2d2ZQ==",
-        "thumb": "./images/series/special-site-ep02.jpg",
-        "published": true,
-        "created_at": "2026-11-23T22:21:35.000Z",
-        "updated_at": "2026-11-23T22:33:17.000Z",
-        "camp_id": "camp_b8d29b3f00"
-      },
-      {
-        "id": "ep_db21235f21",
-        "ep": 1,
-        "title": "한 사이트에 세 가족까지, 매너타임도 없음",
-        "url": "https://www.instagram.com/reel/Df0RZ5Yhw-J/",
-        "thumb": "./images/series/special-site-ep01.jpg",
-        "published": true,
-        "created_at": "2026-11-17T08:06:00.000Z",
-        "updated_at": "2026-11-17T08:15:00.000Z",
-        "camp_id": "camp_b8d29b3f00"
-      }
-    ],
-    "created_at": "2026-11-17T08:06:00.000Z",
-    "updated_at": "2026-11-23T22:21:35.000Z"
-  },
-  {
-    "name": "캠핑꿀팁",
-    "emoji": "💡",
-    "color": "#4A90E2",
-    "published": true,
-    "sort": "random",
-    "eps": [
-      {
-        "id": "ep_cc31e4d1de",
-        "ep": 0,
-        "title": "캠핑하다가 집에서 쫓겨나게 생겼어요",
-        "url": "https://www.instagram.com/reel/DfDcAePBgT1/",
-        "thumb": "./images/series/tips-mvt5l6c7.jpg",
-        "published": true,
-        "created_at": "2026-10-29T06:19:27.826Z",
-        "updated_at": "2026-10-29T06:19:27.826Z"
-      },
-      {
-        "id": "ep_e066db020c",
-        "ep": 0,
-        "title": "5년차 캠퍼의 캠핑용품 수납법📦",
-        "url": "https://www.instagram.com/reel/DeNtghNzbi7/?stkn=MTAzdTdhamIxdmZjaA==",
-        "thumb": "./images/series/tips-muzi9h95.jpg",
-        "published": true,
-        "created_at": "2026-10-08T01:11:53.195Z",
-        "updated_at": "2026-10-08T12:21:11.706Z"
-      },
-      {
-        "id": "ep_7a004a6412",
-        "ep": 0,
-        "title": "🔥장박캠핑 필수 조합 템!🔥",
-        "url": "https://www.instagram.com/p/DRrFQDzEwOt/",
-        "thumb": "./images/series/tips-mq0k344g.jpg",
-        "published": true,
-        "created_at": "2026-06-05T06:41:28.480Z",
-        "updated_at": "2026-06-05T06:41:28.480Z"
-      },
-      {
-        "ep": 0,
-        "title": "캠핑고수처럼 타프 치는 방법",
-        "url": "https://www.instagram.com/p/DJ1XyvPT5rq/",
-        "thumb": "./images/series/tips-01.jpg",
-        "page_id": "34a02bbd-cd95-80e7-8c62-dd7ae01d8737",
-        "published": true,
-        "id": "ep_ff868ac30c",
-        "created_at": "2026-05-21T02:53:18.159759+00:00",
-        "updated_at": "2026-05-21T02:53:18.159759+00:00"
-      },
-      {
-        "ep": 0,
-        "title": "일산화탄소 경보기 테스트",
-        "url": "https://www.instagram.com/p/DSQvxXlkx5E/",
-        "thumb": "./images/series/tips-02.jpg",
-        "page_id": "34a02bbd-cd95-8010-a774-fa35c5bb8ce2",
-        "published": true,
-        "id": "ep_7a390bade9",
-        "created_at": "2026-05-21T02:53:18.159759+00:00",
-        "updated_at": "2026-05-21T02:53:18.159759+00:00"
-      },
-      {
-        "ep": 0,
-        "title": "캠핑박스 수납법",
-        "url": "https://www.instagram.com/p/DKcA-brzRLN/",
-        "thumb": "./images/series/tips-03.jpg",
-        "page_id": "34a02bbd-cd95-80ce-9989-debe96852e1f",
-        "published": true,
-        "id": "ep_e383972ec6",
-        "created_at": "2026-05-21T02:53:18.159759+00:00",
-        "updated_at": "2026-05-21T02:53:18.159759+00:00"
-      },
-      {
-        "ep": 0,
-        "title": "우중철수 꿀팁",
-        "url": "https://www.instagram.com/reel/DXxYOT1TeAz/?igsh=OXN2ajlyMmF5d2lj",
-        "thumb": "./images/series/tips-04.jpg",
-        "page_id": "34a02bbd-cd95-8096-9f3e-cb89f0a3e768",
-        "published": true,
-        "id": "ep_e46450a717",
-        "created_at": "2026-05-21T02:53:18.159759+00:00",
-        "updated_at": "2026-05-21T02:53:18.159759+00:00"
-      }
-    ],
-    "id": "series_e8c17ad5da",
-    "created_at": "2026-05-21T02:53:18.159759+00:00",
-    "updated_at": "2026-05-21T02:53:18.159759+00:00"
-  },
-  {
     "name": "또 해먹고 싶은 캠핑 음식",
     "emoji": "🍖",
     "color": "#C94A4A",
@@ -498,6 +378,126 @@
       }
     ],
     "id": "series_304565fb77",
+    "created_at": "2026-05-21T02:53:18.159759+00:00",
+    "updated_at": "2026-05-21T02:53:18.159759+00:00"
+  },
+  {
+    "id": "series_0483aa8888",
+    "name": "특별한 캠핑 사이트",
+    "emoji": "⛺",
+    "color": "#2D6A4F",
+    "published": true,
+    "sort": "ep_desc",
+    "eps": [
+      {
+        "id": "ep_6a1c2f9e47",
+        "ep": 2,
+        "title": "사이트 안에 전용 자쿠지까지",
+        "url": "https://www.instagram.com/reel/DgGYuXRhlBN/?hvrq=MWl2NWk4Nnlsc2d2ZQ==",
+        "thumb": "./images/series/special-site-ep02.jpg",
+        "published": true,
+        "created_at": "2026-11-23T22:21:35.000Z",
+        "updated_at": "2026-11-23T22:33:17.000Z",
+        "camp_id": "camp_b8d29b3f00"
+      },
+      {
+        "id": "ep_db21235f21",
+        "ep": 1,
+        "title": "한 사이트에 세 가족까지, 매너타임도 없음",
+        "url": "https://www.instagram.com/reel/Df0RZ5Yhw-J/",
+        "thumb": "./images/series/special-site-ep01.jpg",
+        "published": true,
+        "created_at": "2026-11-17T08:06:00.000Z",
+        "updated_at": "2026-11-17T08:15:00.000Z",
+        "camp_id": "camp_b8d29b3f00"
+      }
+    ],
+    "created_at": "2026-11-17T08:06:00.000Z",
+    "updated_at": "2026-11-23T22:21:35.000Z"
+  },
+  {
+    "name": "캠핑꿀팁",
+    "emoji": "💡",
+    "color": "#4A90E2",
+    "published": true,
+    "sort": "random",
+    "eps": [
+      {
+        "id": "ep_cc31e4d1de",
+        "ep": 0,
+        "title": "캠핑하다가 집에서 쫓겨나게 생겼어요",
+        "url": "https://www.instagram.com/reel/DfDcAePBgT1/",
+        "thumb": "./images/series/tips-mvt5l6c7.jpg",
+        "published": true,
+        "created_at": "2026-10-29T06:19:27.826Z",
+        "updated_at": "2026-10-29T06:19:27.826Z"
+      },
+      {
+        "id": "ep_e066db020c",
+        "ep": 0,
+        "title": "5년차 캠퍼의 캠핑용품 수납법📦",
+        "url": "https://www.instagram.com/reel/DeNtghNzbi7/?stkn=MTAzdTdhamIxdmZjaA==",
+        "thumb": "./images/series/tips-muzi9h95.jpg",
+        "published": true,
+        "created_at": "2026-10-08T01:11:53.195Z",
+        "updated_at": "2026-10-08T12:21:11.706Z"
+      },
+      {
+        "id": "ep_7a004a6412",
+        "ep": 0,
+        "title": "🔥장박캠핑 필수 조합 템!🔥",
+        "url": "https://www.instagram.com/p/DRrFQDzEwOt/",
+        "thumb": "./images/series/tips-mq0k344g.jpg",
+        "published": true,
+        "created_at": "2026-06-05T06:41:28.480Z",
+        "updated_at": "2026-06-05T06:41:28.480Z"
+      },
+      {
+        "ep": 0,
+        "title": "캠핑고수처럼 타프 치는 방법",
+        "url": "https://www.instagram.com/p/DJ1XyvPT5rq/",
+        "thumb": "./images/series/tips-01.jpg",
+        "page_id": "34a02bbd-cd95-80e7-8c62-dd7ae01d8737",
+        "published": true,
+        "id": "ep_ff868ac30c",
+        "created_at": "2026-05-21T02:53:18.159759+00:00",
+        "updated_at": "2026-05-21T02:53:18.159759+00:00"
+      },
+      {
+        "ep": 0,
+        "title": "일산화탄소 경보기 테스트",
+        "url": "https://www.instagram.com/p/DSQvxXlkx5E/",
+        "thumb": "./images/series/tips-02.jpg",
+        "page_id": "34a02bbd-cd95-8010-a774-fa35c5bb8ce2",
+        "published": true,
+        "id": "ep_7a390bade9",
+        "created_at": "2026-05-21T02:53:18.159759+00:00",
+        "updated_at": "2026-05-21T02:53:18.159759+00:00"
+      },
+      {
+        "ep": 0,
+        "title": "캠핑박스 수납법",
+        "url": "https://www.instagram.com/p/DKcA-brzRLN/",
+        "thumb": "./images/series/tips-03.jpg",
+        "page_id": "34a02bbd-cd95-80ce-9989-debe96852e1f",
+        "published": true,
+        "id": "ep_e383972ec6",
+        "created_at": "2026-05-21T02:53:18.159759+00:00",
+        "updated_at": "2026-05-21T02:53:18.159759+00:00"
+      },
+      {
+        "ep": 0,
+        "title": "우중철수 꿀팁",
+        "url": "https://www.instagram.com/reel/DXxYOT1TeAz/?igsh=OXN2ajlyMmF5d2lj",
+        "thumb": "./images/series/tips-04.jpg",
+        "page_id": "34a02bbd-cd95-8096-9f3e-cb89f0a3e768",
+        "published": true,
+        "id": "ep_e46450a717",
+        "created_at": "2026-05-21T02:53:18.159759+00:00",
+        "updated_at": "2026-05-21T02:53:18.159759+00:00"
+      }
+    ],
+    "id": "series_e8c17ad5da",
     "created_at": "2026-05-21T02:53:18.159759+00:00",
     "updated_at": "2026-05-21T02:53:18.159759+00:00"
   },
