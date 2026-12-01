@@ -179,7 +179,7 @@ function judge(x, lc, api, chrome, mainAf) {
     if (rOk && r.af) chips.push(r.af === mainAf ? '파트너스 코드 맞음' : `파트너스 코드 다름 ${r.af}`);
     if (rOk && r.status === 'broken') return ['bad', r.detail || '링크 깨짐', chips];
     if (rOk && r.af && mainAf && r.af !== mainAf) return ['bad', `파트너스 코드가 내 코드(${mainAf})가 아님 — 수익이 안 잡힘`, chips];
-    if (cUse && /판매 종료|품절/.test(c.status)) return ['bad', `${c.status}${c.title ? ' — ' + c.title : ''}`, chips];
+    if (cUse && /판매 종료|품절/.test(c.status)) return ['bad', `${c.status}${c.title ? ' — ' + c.title : ''}`, chips, true];   // 4번째 true = 열어 보고 '정상 확인' 가능(261201)
     // '확인 필요' = 구매 버튼은 있는데 옵션 중 일부가 품절 — 색·크기 하나만 품절이어도 걸려 정상인 경우가 많음 → 정상으로 (사용자 261130 '느슨하게 하자')
     if (cUse && c.status === '확인 필요') return ['ok', '판매 중 (일부 옵션 품절일 수 있음)', chips];
     if (cUse && c.status === '열기 실패') return ['chk', 'PC 크롬이 상품 페이지를 못 엶', chips];
@@ -191,7 +191,7 @@ function judge(x, lc, api, chrome, mainAf) {
   if (!rOk) return ['unk', r ? '점검 뒤에 링크가 바뀜 — 다음 점검 때' : '아직 점검 안 됨', chips];
   chips.push(`서버 점검 ${when(lc.checked_at)}`);
   if (r.status === 'broken') return ['bad', r.detail || '링크 깨짐', chips];
-  if (r.status === 'soldout') return ['bad', r.detail || '품절', chips];
+  if (r.status === 'soldout') return ['bad', r.detail || '품절', chips, true];
   if (r.status === 'ok') return ['ok', '판매 중', chips];
   if (shop === 'naver' && /살아 있음/.test(r.detail || '')) return ['ok', '링크 살아 있음 (판매 여부는 네이버가 막아 못 봄)', chips];
   return ['unk', r.detail || '확인 불가', chips];
@@ -205,7 +205,7 @@ function card(e) {
     <div class="b"><div class="nm"><span class="shop" style="background:${col}">${nm}</span>${esc(e.x.name)}</div>
       <div class="why ${e.lv}">${esc(e.why)}</div>
       ${e.chips.length ? `<div class="chips">${e.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
-      <div class="acts"><a href="${esc(e.x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><a href="./#${e.type}/${e.idx}">수정</a>${e.lv === 'chk' || e.lv === 'unk' ? `<button class="okb" data-ok="${esc(e.x.id)}" title="직접 열어 봤더니 정상 — 링크를 바꾸기 전까지 정상으로">✓ 정상 확인</button>` : ''}${e.mine ? `<button class="okb undo" data-undo="${esc(e.x.id)}" title="내 확인 취소 — 점검 결과대로">확인 취소</button>` : ''}<span class="muted" style="margin-left:auto;align-self:center">${e.type === 'items' ? '장비' : '먹거리'}</span></div>
+      <div class="acts"><a href="${esc(e.x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><a href="./#${e.type}/${e.idx}">수정</a>${e.canOk && !e.mine ? `<button class="okb" data-ok="${esc(e.x.id)}" title="직접 열어 봤더니 정상 — 링크를 바꾸기 전까지 정상으로">✓ 정상 확인</button>` : ''}${e.mine ? `<button class="okb undo" data-undo="${esc(e.x.id)}" title="내 확인 취소 — 점검 결과대로">확인 취소</button>` : ''}<span class="muted" style="margin-left:auto;align-self:center">${e.type === 'items' ? '장비' : '먹거리'}</span></div>
     </div></div>`;
 }
 
@@ -216,12 +216,13 @@ function render(d) {
   for (const [type, arr] of [['items', items || []], ['foods', foods || []]])
     arr.forEach((x, idx) => {
       if (!String(x.url || '').trim()) return;   // 링크 없는 카드(List only)는 점검 대상 아님
-      let [lv, why, chips] = judge(x, lc, api, chrome, mainAf), mine = false;
+      let [lv, why, chips, sold] = judge(x, lc, api, chrome, mainAf), mine = false;
+      const canOk = lv === 'chk' || lv === 'unk' || (lv === 'bad' && sold);   // 문제 칸은 판매 종료·품절 판정만(깨짐·코드 다름 X) — 사용자 261201 '해'
       const cf = ((d.conf || {}).items || {})[x.id];
-      if (cf && cf.url === String(x.url || '').trim() && (lv === 'chk' || lv === 'unk')) {
+      if (cf && cf.url === String(x.url || '').trim() && canOk) {
         chips = [`점검: ${why}`, ...chips]; lv = 'ok'; why = `내가 직접 확인함 ${when(cf.at).split(' ')[0]}`; mine = true;
       }
-      all.push({ x, type, idx, lv, why, chips, mine, shop: shopOf(x.url) });
+      all.push({ x, type, idx, lv, why, chips, mine, canOk, shop: shopOf(x.url) });
     });
   const by = Object.fromEntries(LEVELS.map(([k]) => [k, all.filter(e => e.lv === k)]));
   const show = S.filter === 'all' ? all : all.filter(e => e.shop === S.filter);
