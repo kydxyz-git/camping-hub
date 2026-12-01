@@ -3181,10 +3181,82 @@ function renderStatsPage() {
   const c = document.getElementById('app-content');
   c.innerHTML = `<div class="page-header"><button class="page-back" id="back-btn">← 대시보드</button>
     <button class="btn-tiny" id="stats-refresh" title="새로고침">↻</button></div>
-    <div id="stats-container"><div class="stats-loading">통계 불러오는 중...</div></div>`;
+    <div id="stats-container"><div class="stats-loading">통계 불러오는 중...</div></div>
+    <div id="gsc-container" style="margin-top:12px"><div class="stats-loading">구글 검색 숫자 불러오는 중...</div></div>`;
   document.getElementById('back-btn').onclick = () => location.hash = '';
-  document.getElementById('stats-refresh').onclick = e => { e.preventDefault(); loadAndRenderStats(true); };
+  document.getElementById('stats-refresh').onclick = e => { e.preventDefault(); loadAndRenderStats(true); loadGsc(true); };
   loadAndRenderStats();
+  loadGsc();
+}
+// ── 🌐 구글 검색 (서치 콘솔) — 사용자 261201. 데이터: 비공개 cupas state/gsc_stats.json (gsc-report.yml, 집 PC 러너, 하루 한 번)
+// 검색어가 공개 저장소에 안 올라가게 cupas에만 둠 → 깃허브 토큰으로 읽음. 서치 콘솔 숫자는 2~3일 늦게 채워짐.
+let _gsc = null, _gscRange = '28d', _gscTab = 'queries', _gscMore = false;
+async function loadGsc(force = false) {
+  const box = document.getElementById('gsc-container');
+  if (!box) return;
+  if (!_gsc || force) {
+    try {
+      const r = await ghFetchRaw(`/repos/kydxyz-git/cupas/contents/state/gsc_stats.json?ref=main&t=${Date.now()}`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+      _gsc = await r.json();
+    } catch (e) {
+      box.innerHTML = `<div class="card"><div class="stats-section-title">🌐 구글 검색 (서치 콘솔)</div><div class="stats-empty">못 불러왔어요 — ${escapeHtml(e.message)}</div></div>`;
+      return;
+    }
+  }
+  renderGsc(box);
+}
+function renderGsc(box) {
+  const g = _gsc, R = g.ranges[_gscRange] || {}, t = R.total || { c: 0, i: 0, p: 0 };
+  const days = _gscRange === '28d' ? 28 : 90;
+  const endD = kstDateFromStr(g.end);
+  const dates = [], clicks = [], imps = [];
+  const byDay = Object.fromEntries((g.daily || []).map(r => [r.d, r]));
+  for (let k = days - 1; k >= 0; k--) {
+    const d = new Date(endD); d.setDate(d.getDate() - k);
+    const s = kstDateStr(d); dates.push(s);
+    clicks.push((byDay[s] || {}).c || 0); imps.push((byDay[s] || {}).i || 0);
+  }
+  const ctr = t.i ? (t.c / t.i * 100).toFixed(1) + '%' : '-';
+  const rows = (_gscTab === 'queries' ? R.queries : R.pages) || [];
+  const shown = _gscMore ? rows : rows.slice(0, 15);
+  const label = k => { if (_gscTab !== 'pages') return k; const p = k.replace(/^https?:\/\/(www\.)?kydz\.kr/, '') || '/'; try { return decodeURIComponent(p); } catch (e) { return p; } };
+  const upd = g.updated_at ? new Date(g.updated_at).toLocaleString('ko-KR', { hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  box.innerHTML = `<div class="card">
+    <div class="stats-section-title">🌐 구글 검색 (서치 콘솔) <span style="font-size:11px;font-weight:400;color:var(--muted);">${R.start ? md2(R.start) : ''}~${md2(g.end)} · ${upd} 받음 · 숫자는 2~3일 늦게 채워져요</span></div>
+    <div class="ca-toggle" id="gsc-range">
+      <button class="ca-toggle-btn ${_gscRange === '28d' ? 'is-active' : ''}" data-r="28d">최근 28일</button>
+      <button class="ca-toggle-btn ${_gscRange === '90d' ? 'is-active' : ''}" data-r="90d">최근 90일</button>
+    </div>
+    <div class="stats-summary">
+      <div class="stats-card"><div class="stats-card-label">클릭</div><div class="stats-card-value">${t.c.toLocaleString()}</div></div>
+      <div class="stats-card"><div class="stats-card-label">노출</div><div class="stats-card-value">${t.i.toLocaleString()}</div></div>
+      <div class="stats-card"><div class="stats-card-label">클릭률</div><div class="stats-card-value">${ctr}</div></div>
+      <div class="stats-card"><div class="stats-card-label">평균 순위</div><div class="stats-card-value">${t.p ? t.p.toFixed(1) : '-'}</div></div>
+    </div>
+    <div class="stats-section-title" style="font-size:13px">날짜별 노출</div>
+    ${renderBarChart(dates, imps, Math.max(1, ...imps))}
+    <div class="stats-section-title" style="font-size:13px;margin-top:10px">날짜별 클릭</div>
+    ${renderBarChart(dates, clicks, Math.max(1, ...clicks))}
+    <div class="ca-toggle" id="gsc-tab" style="margin-top:12px">
+      <button class="ca-toggle-btn ${_gscTab === 'queries' ? 'is-active' : ''}" data-t="queries">검색어 (${(R.queries || []).length})</button>
+      <button class="ca-toggle-btn ${_gscTab === 'pages' ? 'is-active' : ''}" data-t="pages">페이지 (${(R.pages || []).length})</button>
+    </div>
+    ${rows.length === 0 ? '<div class="stats-empty">이 기간엔 아직 데이터가 없어요</div>' : `
+    <div class="stats-row" style="font-size:11px;color:var(--muted)">
+      <span style="width:18px"></span><span style="flex:1">${_gscTab === 'queries' ? '검색어' : '페이지'}</span><span style="width:40px;text-align:right">클릭</span><span style="width:52px;text-align:right">노출</span><span style="width:40px;text-align:right">순위</span></div>
+    <div class="stats-list">${shown.map((r, i) => `
+      <div class="stats-row">
+        <span class="stats-row-rank">${i + 1}</span>
+        <span class="stats-row-label" title="${escapeHtml(label(r.k))}">${escapeHtml(label(r.k))}</span>
+        <span style="width:40px;text-align:right;font-weight:700">${r.c}</span>
+        <span style="width:52px;text-align:right;color:var(--muted)">${r.i.toLocaleString()}</span>
+        <span style="width:40px;text-align:right;color:var(--muted)">${r.p.toFixed(1)}</span>
+      </div>`).join('')}</div>
+    ${rows.length > 15 ? `<button class="btn-tiny" id="gsc-more" style="margin:8px 0 0">${_gscMore ? '접기' : `더 보기 (${rows.length - 15})`}</button>` : ''}`}
+  </div>`;
+  box.querySelectorAll('#gsc-range [data-r]').forEach(b => b.onclick = () => { _gscRange = b.dataset.r; _gscMore = false; renderGsc(box); });
+  box.querySelectorAll('#gsc-tab [data-t]').forEach(b => b.onclick = () => { _gscTab = b.dataset.t; _gscMore = false; renderGsc(box); });
+  const m = box.querySelector('#gsc-more'); if (m) m.onclick = () => { _gscMore = !_gscMore; renderGsc(box); };
 }
 // ── 🟢 네이버 실적 (사용자 261126 '쿠팡 실적처럼, API가 없어 금액은 모르니 홈페이지의 네이버 브랜드 커넥트 링크가 얼마나 눌렸는지 · 일·주 단위 · 어제 오늘')
 // 데이터: 통계 Worker의 날짜별 클릭(daily[날짜].clicks '경로::라벨') 중 홈페이지 장비·먹거리 카드의 네이버 링크(naver.me·브랜드 커넥트·스마트스토어). 수익·주문은 없음(네이버 API 없음)
