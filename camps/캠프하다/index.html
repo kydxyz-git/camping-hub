@@ -56,7 +56,11 @@ li{margin:3px 0}
 .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--stone)}
 .foot a{margin-right:12px}
 .hook{font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.01em;margin-bottom:16px}
-.story p{font-size:16px;margin:0 0 14px}
+.story p{font-size:16.5px;line-height:1.85;margin:0 0 16px;text-align:left;letter-spacing:-.005em}
+.story b{font-weight:800;background:linear-gradient(transparent 62%,#FFE98A 62%)}
+.story h3.sub{font-size:18px;font-weight:800;margin:28px 0 10px;padding-left:10px;border-left:4px solid #2E9150;line-height:1.4}
+.story .hashtags{font-size:13px;color:var(--stone);line-height:1.7}
+body{word-break:keep-all;overflow-wrap:break-word}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .vids figure{margin:0}.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#111}
 .vids figcaption{font-size:13px;line-height:1.5;margin-top:6px}.vids figcaption a{color:#888;font-size:12px}
@@ -100,7 +104,8 @@ var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/di
 var map=L.map(m,{scrollWheelZoom:false}).setView([a,b],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
 L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild(s);}
 if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
-<h2>예약·링크</h2><div class="btns"><a class="btn" href="https://camfit.co.kr/camp/627b4fbb005e18001ec1ed20" rel="nofollow noopener" target="_blank" style="background:#2D8F4C">예약 페이지 열기 →</a></div>
+<a class="go" href="https://kydz.kr/#camps">공대남자 홈페이지에서 다른 캠핑장 보기 →</a>
+<h2>예약·링크</h2><div class="btns"><a class="btn sub" href="https://camfit.co.kr/camp/627b4fbb005e18001ec1ed20" rel="nofollow noopener" target="_blank">예약 페이지 열기 →</a></div>
 <div class="foot">
 <a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>

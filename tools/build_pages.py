@@ -159,7 +159,11 @@ li{margin:3px 0}
 .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--stone)}
 .foot a{margin-right:12px}
 .hook{font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.01em;margin-bottom:16px}
-.story p{font-size:16px;margin:0 0 14px}
+.story p{font-size:16.5px;line-height:1.85;margin:0 0 16px;text-align:left;letter-spacing:-.005em}
+.story b{font-weight:800;background:linear-gradient(transparent 62%,#FFE98A 62%)}
+.story h3.sub{font-size:18px;font-weight:800;margin:28px 0 10px;padding-left:10px;border-left:4px solid #2E9150;line-height:1.4}
+.story .hashtags{font-size:13px;color:var(--stone);line-height:1.7}
+body{word-break:keep-all;overflow-wrap:break-word}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .vids figure{margin:0}.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#111}
 .vids figcaption{font-size:13px;line-height:1.5;margin-top:6px}.vids figcaption a{color:#888;font-size:12px}
@@ -256,6 +260,17 @@ def breadcrumb(items):
 LINK_TYPES = ['reserve', 'discount', 'event', 'homepage', 'naver_blog', 'etc']
 LINK_LABEL = {'reserve': '예약하기', 'discount': '할인 받기', 'event': '이벤트', 'homepage': '캠핑장 홈페이지',
               'naver_blog': '네이버 블로그 후기', 'etc': '링크'}
+
+
+def story_html(p):
+    """본문 한 단락 → HTML. '■ '로 시작하면 소제목, **굵게**, #해시태그 줄은 작게 (261202 사용자 '글자 문단정렬·서식')"""
+    if p.startswith('■'):
+        return f'<h3 class="sub">{e(p.lstrip("■ ").strip())}</h3>'
+    if p.startswith('#'):
+        return f'<p class="hashtags">{e(p)}</p>'
+    h = '<br>'.join(e(l) for l in p.split('\n'))
+    h = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', h)
+    return f'<p>{h}</p>'
 
 
 def story_paras(story):
@@ -364,7 +379,8 @@ def camp_page(c, slug, by_region, slugs, eps_by_camp, products):
     hook = (c.get('hook') or '').strip()
     paras = story_paras(c.get('story'))
     if paras:
-        desc = re.sub(r'\s+', ' ', paras[0])[:120]
+        body_paras = [x for x in paras if not x.startswith(('■', '#'))] or paras
+        desc = re.sub(r'\s+', ' ', body_paras[0].replace('**', ''))[:120]
 
     # 1) 히어로 + 제목 + 배지 + 훅
     body = [f'<p class="crumb"><a href="{SITE}/camps/">다녀온 캠핑장</a> · {e(region)}</p>']
@@ -400,8 +416,7 @@ def camp_page(c, slug, by_region, slugs, eps_by_camp, products):
 
     # 3) 본문 (빈 줄 = 단락, 마크다운 처리 없음)
     if paras:
-        body.append('<h2>다녀온 이야기</h2><div class="story">' + ''.join(
-            '<p>' + '<br>'.join(e(l) for l in p.split('\n')) + '</p>' for p in paras) + '</div>')
+        body.append('<h2>다녀온 이야기</h2><div class="story">' + ''.join(story_html(p) for p in paras) + '</div>')
 
     # 4) 존별 가이드 + 배치도 (pick 먼저)
     guide = [g for g in (c.get('guide') or []) if isinstance(g, dict) and (g.get('zone') or g.get('text'))]
@@ -432,10 +447,12 @@ def camp_page(c, slug, by_region, slugs, eps_by_camp, products):
                     + (f'<p class="src">{e(addr)}</p>' if addr else '') + MAP_JS)
 
     # 6) 링크 · 이때 쓴 장비 · 먹은 것
+    # 주 버튼은 공대남자 홈페이지 — 예약·링크는 작은 버튼으로 (261202 사용자 "예약페이지 열기보다 공대남자 홈페이지 보기가 주야")
+    body.append(f'<a class="go" href="{e(SITE)}/#camps">공대남자 홈페이지에서 다른 캠핑장 보기 →</a>')
     if links:
         body.append('<h2>예약·링크</h2><div class="btns">' + ''.join(
-            f'<a class="btn{"" if t in ("reserve", "discount", "event") else " sub"}" href="{e(u)}" rel="nofollow noopener" target="_blank"'
-            + (f' style="background:{color}"' if color else '') + f'>{e(lb)} →</a>' for t, lb, u, color in links) + '</div>')
+            f'<a class="btn sub" href="{e(u)}" rel="nofollow noopener" target="_blank">{e(lb)} →</a>'
+            for t, lb, u, color in links) + '</div>')
     for head, ids, rows, hub in (('이때 쓴 장비', c.get('gear'), products['items'], 'gear'),
                                  ('이때 먹은 것', c.get('foods'), products['foods'], 'foods')):
         cards = [rows[i] for i in (ids or []) if i in rows]

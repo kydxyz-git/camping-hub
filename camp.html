@@ -339,7 +339,8 @@ function orderedImgs(c){
 
       ${paras.length?`<div class="block story">
         <h2>STORY</h2>
-        ${paras.map(p=>`<p>${p.split('\n').map(esc).join('<br>')}</p>`).join('')}
+        ${paras.map(p=>p.startsWith('■')?`<h3 style="font-size:16px;margin:22px 0 8px;padding-left:8px;border-left:4px solid #2E9150">${esc(p.replace(/^■\s*/,''))}</h3>`
+          :`<p>${p.split('\n').map(esc).join('<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')}
       </div>`:''}
 
       ${(guide.length||layouts.length)?`<div class="block">
