@@ -7,7 +7,7 @@
   const REPO = 'kydxyz-git/cupas';
   const CHANNELS = [
     { key: 'instagram', label: '인스타' }, { key: 'youtube', label: '유튜브' },
-    { key: 'tiktok', label: '틱톡' }, { key: 'threads', label: '쓰레드' }, { key: 'deals', label: '딜 보드' },
+    { key: 'tiktok', label: '틱톡' }, { key: 'threads', label: '쓰레드' }, { key: 'deals', label: '딜 보드' }, { key: 'search', label: '구글 검색' },
   ];
   const CH_LABEL = Object.fromEntries(CHANNELS.map(c => [c.key, c.label]));
   const CH_COLOR = { youtube: '#e5322d', instagram: '#d6327a', tiktok: '#17b5b0', threads: '#6b6b6b', deals: '#2f9e5b' };
