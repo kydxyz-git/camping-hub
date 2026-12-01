@@ -1991,7 +1991,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
-<script src="lib/nav.js?v=261130a"></script>
+<script src="lib/nav.js?v=261202a"></script>
 <script src="lib/report-popup.js?v=261130c"></script>
 </head>
 <body>
@@ -2900,6 +2900,8 @@ async function router() {
     renderNaverReport();
   } else if (parts[0] === 'stats') {
     renderStatsPage();
+  } else if (parts[0] === 'gsc') {
+    renderGscPage();
   } else {
     renderDashboard();
   }
@@ -3181,11 +3183,21 @@ function renderStatsPage() {
   const c = document.getElementById('app-content');
   c.innerHTML = `<div class="page-header"><button class="page-back" id="back-btn">← 대시보드</button>
     <button class="btn-tiny" id="stats-refresh" title="새로고침">↻</button></div>
-    <div id="stats-container"><div class="stats-loading">통계 불러오는 중...</div></div>
-    <div id="gsc-container" style="margin-top:12px"><div class="stats-loading">구글 검색 숫자 불러오는 중...</div></div>`;
+    <div id="stats-container"><div class="stats-loading">통계 불러오는 중...</div></div>`;
   document.getElementById('back-btn').onclick = () => location.hash = '';
-  document.getElementById('stats-refresh').onclick = e => { e.preventDefault(); loadAndRenderStats(true); loadGsc(true); };
+  document.getElementById('stats-refresh').onclick = e => { e.preventDefault(); loadAndRenderStats(true); };
   loadAndRenderStats();
+}
+// 🌐 구글 검색 — 따로 메뉴(사용자 261202 '이거 메뉴 따로 빼', 성과 분석 > 홈페이지 통계 아래)
+function renderGscPage() {
+  hideContentTabs();
+  document.getElementById('topbar-title').innerHTML = '🌐 구글 검색';
+  const c = document.getElementById('app-content');
+  c.innerHTML = `<div class="page-header"><button class="page-back" id="back-btn">← 대시보드</button>
+    <button class="btn-tiny" id="gsc-refresh" title="새로고침">↻</button></div>
+    <div id="gsc-container"><div class="stats-loading">구글 검색 숫자 불러오는 중...</div></div>`;
+  document.getElementById('back-btn').onclick = () => location.hash = '';
+  document.getElementById('gsc-refresh').onclick = e => { e.preventDefault(); loadGsc(true); };
   loadGsc();
 }
 // ── 🌐 구글 검색 (서치 콘솔) — 사용자 261201. 데이터: 비공개 cupas state/gsc_stats.json (gsc-report.yml, 집 PC 러너, 하루 한 번)
