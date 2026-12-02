@@ -73,9 +73,10 @@
     "discount_rate": null,
     "published": true,
     "created_at": "2026-05-21T02:53:18.159759+00:00",
-    "updated_at": "2026-07-09T23:51:58.911Z",
+    "updated_at": "2026-12-02T09:06:57.309Z",
     "pick": 1,
-    "is_new": true
+    "is_new": true,
+    "video": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx"
   },
   {
     "id": "food_592752e317",
@@ -374,9 +375,10 @@
     "discount_rate": null,
     "published": true,
     "created_at": "2026-12-01T16:25:43.586927Z",
-    "updated_at": "2026-12-01T16:25:43.586927Z",
+    "updated_at": "2026-12-02T09:06:57.309Z",
     "is_new": true,
-    "pick": 1
+    "pick": 1,
+    "video": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx"
   },
   {
     "id": "food_30c65e28ab",
@@ -391,8 +393,9 @@
     "discount_rate": 5,
     "published": true,
     "created_at": "2026-12-01T16:25:43.586927Z",
-    "updated_at": "2026-12-01T16:25:43.586927Z",
-    "is_new": true
+    "updated_at": "2026-12-02T09:06:57.309Z",
+    "is_new": true,
+    "video": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx"
   },
   {
     "id": "food_927c63b0c2",
@@ -423,9 +426,10 @@
     "discount_rate": null,
     "published": true,
     "created_at": "2026-12-01T16:25:43.586927Z",
-    "updated_at": "2026-12-01T16:25:43.586927Z",
+    "updated_at": "2026-12-02T09:06:57.309Z",
     "is_new": true,
-    "pick": 1
+    "pick": 1,
+    "video": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx"
   },
   {
     "id": "food_a813a8fbb1",
