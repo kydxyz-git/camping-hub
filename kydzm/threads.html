@@ -144,6 +144,13 @@
   .done-row { background: var(--bg); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-size: 13.5px; }
   /* 게시 완료 목록은 촘촘하게 한 덩어리 (사용자 261126 '줄간격 공백 왜 이래 많아') */
   .best { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .thbars { display:flex; gap:4px; align-items:flex-end; height:150px; margin:10px 0 4px; }
+  .thb { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
+  .thb-v { font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; margin-bottom:2px; }
+  .thb-s { font-size:11px; font-weight:700; white-space:nowrap; } .thb-s.up { color:var(--ok,#2e7d32); } .thb-s.dn { color:#d33; }
+  .thb-col { width:100%; background:var(--ok,#2e7d32); opacity:.85; border-radius:3px 3px 1px 1px; min-height:2px; }
+  .thb-d { font-size:11px; color:var(--muted); height:14px; margin-top:4px; white-space:nowrap; }
+  @media (max-width:600px) { .thbars { gap:2px; } .thb-v, .thb-s { font-size:8.5px; } }
   @media (max-width: 759px) { .best { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .best::-webkit-scrollbar { display: none; } .best .best-c { flex: 0 0 72%; scroll-snap-align: start; } .home-day [data-repost] { display: none; } }   /* 폰: 잘된 글은 옆으로 넘김, 요약 탭에선 '다시 올리기' 숨김(글 목록 탭에 있음) */
   .best-c { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .best-r { font-size: 16px; line-height: 1; }
@@ -974,13 +981,28 @@ function followersHtml() {
   if (!days.length) return '';
   const last = days[days.length - 1], prev = days[days.length - 2];
   const diff = prev ? f[last] - f[prev] : 0;
-  const recent = days.slice(-14);
-  const max = Math.max(1, ...recent.map(d => f[d]));
-  const bars = recent.map(d => `<span title="${esc(d.slice(5))} ${f[d]}명" style="display:inline-block;width:10px;margin-right:3px;vertical-align:bottom;background:var(--ok,#2e7d32);opacity:.75;border-radius:2px;height:${Math.max(2, Math.round(f[d] / max * 28))}px"></span>`).join('');
-  return `<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+  return `<div style="margin-bottom:8px">
     <div><b>팔로워 ${f[last].toLocaleString()}명</b>${prev ? ` <span class="small ${diff > 0 ? '' : 'muted'}">(${diff >= 0 ? '+' : ''}${diff} · ${esc(prev.slice(5))} 대비)</span>` : ''}
-      <div class="small muted">${esc(fmtDT(f._at))} 기준 · 날짜별 막대는 최근 14일</div></div><div>${bars}</div></div>`;
+      <div class="small muted">${esc(fmtDT(f._at))} 기준</div></div>${thChart(f)}</div>`;
 }
+// 📊 날짜별 그래프 (사용자 261202 '스레드도 그래프 넣어줘') — 유튜브 탭과 같은 모양, 칸 꽉 채움
+// 하루 조회 기록은 없어서 막대 = 그날 올린 글들의 지금까지 조회 합, 위 숫자 = 그날 팔로워 변화
+function thChart(f) {
+  const ins = S.insights || {}, views = {}, cnt = {};
+  (S.posts || []).forEach(p => { if (!p.posted_at || !ins[p.id]) return; const d = kstYmd(p.posted_at); views[d] = (views[d] || 0) + (ins[p.id].views || 0); cnt[d] = (cnt[d] || 0) + 1; });
+  const fd = Object.keys(f).filter(k => /^\d{4}-\d\d-\d\d$/.test(k)).sort();
+  const end = fd[fd.length - 1] || kstYmd(new Date().toISOString()), ds = [];
+  for (let k = 20; k >= 0; k--) ds.push(new Date(Date.parse(end + 'T00:00:00Z') - k * 864e5).toISOString().slice(0, 10));
+  const mx = Math.max(1, ...ds.map(d => views[d] || 0)), step = Math.ceil(ds.length / 7);
+  const cols = ds.map((d, i) => { const pd = new Date(Date.parse(d + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+    const ch = f[d] != null && f[pd] != null ? f[d] - f[pd] : 0, v = views[d] || 0;
+    return `<div class="thb" title="${d.slice(5)} · 글 ${cnt[d] || 0}개 조회 ${v.toLocaleString()} · 팔로워 ${ch >= 0 ? '+' : ''}${ch}">
+      ${ch ? `<span class="thb-s ${ch > 0 ? 'up' : 'dn'}">${ch > 0 ? '+' : ''}${ch}</span>` : ''}<span class="thb-v">${v ? v.toLocaleString() : ''}</span>
+      <div class="thb-col" style="height:${Math.round(v / mx * 100)}%"></div>
+      <span class="thb-d">${i % step === 0 || i === ds.length - 1 ? d.slice(5).replace('-', '/') : ''}</span></div>`; }).join('');
+  return `<div class="thbars">${cols}</div><div class="small muted">막대 = 그날 올린 글들의 지금까지 조회 합 · 위 숫자 = 그날 팔로워 변화 · 최근 21일</div>`;
+}
+function kstYmd(iso) { return new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 10); }
 // 쿠팡: 스레드 글 링크 몫만 한 줄 (사용자 261126 — 홈페이지·그 외까지 나눈 표는 관리 화면 🛒 쿠팡 실적으로 옮김)
 function cpThreadsHtml() {
   const rows = (S.linkReport || {}).rows;

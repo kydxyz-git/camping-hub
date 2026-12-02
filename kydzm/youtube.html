@@ -66,7 +66,7 @@
   .hb { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
   .hb-v { font-size:10.5px; color:var(--muted); white-space:nowrap; margin-bottom:3px; font-variant-numeric:tabular-nums; }
   .hb-s { font-size:10.5px; font-weight:700; white-space:nowrap; } .hb-s.up { color:var(--ok); } .hb-s.dn { color:var(--danger); }
-  .hb-col { width:100%; max-width:48px; background:var(--ok); opacity:.85; border-radius:3px 3px 1px 1px; min-height:2px; }
+  .hb-col { width:100%; background:var(--ok); opacity:.85;  /* 막대 폭 제한 없앰 — 칸을 꽉 채움 (사용자 261202 '굳이 왜 이렇게 간격을 띄워') */ border-radius:3px 3px 1px 1px; min-height:2px; }
   .hb-d { font-size:10.5px; color:var(--muted); height:15px; margin-top:4px; white-space:nowrap; }
   @media (max-width:600px) { .hbars { gap:2px; height:140px; } .hb-v, .hb-s { font-size:8.5px; } .hb-d { font-size:9px; } }
 </style>

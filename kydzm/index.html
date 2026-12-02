@@ -384,11 +384,22 @@
   .stale-tag::before, .stale-bar::before { content: '⟳ '; }
   .money-msg { font-size: 13px; color: var(--muted); line-height: 1.6; }
   .stats-bar {
-    width: 100%; max-width: 14px;
+    width: 100%;   /* 폭 제한 없앰 — 칸을 꽉 채움 (사용자 261202 '굳이 왜 이렇게 간격을 띄워') */
     background: linear-gradient(to top, #2d8f4c, #5fb87a);   /* 초록: 브라우저 강제 다크 모드에서도 보이게 (261103) */
     border-radius: 2px 2px 0 0;
     min-height: 1px;
   }
+  /* 구글 검색 노출·클릭 한 그래프 (261202) */
+  .gsc-chart { display: flex; align-items: flex-end; gap: 4px; height: 170px; padding: 0 2px; margin-bottom: 6px; }
+  .gsc-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .gsc-bar { width: 100%; min-height: 2px; background: #4e9a66; border-radius: 4px 4px 0 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .gsc-click { background: #f0a030; display: flex; align-items: center; justify-content: center; min-height: 16px; }
+  .gsc-click b { font-size: 12px; color: #1a1a1a; font-weight: 800; }
+  .gsc-v { font-size: 12px; font-weight: 700; color: var(--text, #ddd); height: 16px; line-height: 16px; }
+  .gsc-l { font-size: 11px; color: var(--muted); margin-top: 4px; height: 14px; line-height: 14px; white-space: nowrap; }
+  .gsc-legend { font-size: 11px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .gsc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 8px; vertical-align: -1px; }
+  .gsc-legend .gi { background: #4e9a66; } .gsc-legend .gc { background: #f0a030; }
   .stats-bar-value {
     font-size: 9px; color: var(--muted);
     height: 12px; line-height: 12px;
@@ -3217,6 +3228,21 @@ async function loadGsc(force = false) {
   }
   renderGsc(box);
 }
+// 노출 막대 하나에 클릭만큼 아래를 다른 색으로 칠하고 클릭 수 표시 — 굵고 크게 (사용자 261202 '노출에 다른색으로 칠해서 클릭수 표기', '좀더 굵게 가독성 좋게')
+function gscChart(dates, imps, clicks) {
+  const n = dates.length, max = Math.max(1, ...imps, ...clicks);
+  const step = n <= 30 ? Math.ceil(n / 7) : Math.ceil(n / 8);
+  const cols = dates.map((d, i) => {
+    const iv = imps[i], cv = clicks[i];
+    const h = Math.round(Math.max(iv, cv) / max * 100), ch = Math.max(iv, cv) ? Math.round(cv / Math.max(iv, cv) * 100) : 0;
+    const lab = (i % step === 0 || i === n - 1) ? d.slice(5).replace('-', '/') : '';
+    return `<div class="gsc-col" title="${d}: 노출 ${iv} · 클릭 ${cv}">
+      <div class="gsc-v">${iv || ''}</div>
+      <div class="gsc-bar" style="height:${h}%">${cv ? `<div class="gsc-click" style="height:${Math.max(ch, 18)}%"><b>${cv}</b></div>` : ''}</div>
+      <div class="gsc-l">${lab}</div></div>`;
+  }).join('');
+  return `<div class="gsc-chart">${cols}</div>`;
+}
 function renderGsc(box) {
   const g = _gsc, R = g.ranges[_gscRange] || {}, t = R.total || { c: 0, i: 0, p: 0 };
   const days = _gscRange === '28d' ? 28 : 90;
@@ -3245,10 +3271,8 @@ function renderGsc(box) {
       <div class="stats-card"><div class="stats-card-label">클릭률</div><div class="stats-card-value">${ctr}</div></div>
       <div class="stats-card"><div class="stats-card-label">평균 순위</div><div class="stats-card-value">${t.p ? t.p.toFixed(1) : '-'}</div></div>
     </div>
-    <div class="stats-section-title" style="font-size:13px">날짜별 노출</div>
-    ${renderBarChart(dates, imps, Math.max(1, ...imps))}
-    <div class="stats-section-title" style="font-size:13px;margin-top:10px">날짜별 클릭</div>
-    ${renderBarChart(dates, clicks, Math.max(1, ...clicks))}
+    <div class="stats-section-title" style="font-size:13px">날짜별 노출·클릭 <span class="gsc-legend"><i class="gi"></i>노출 <i class="gc"></i>클릭</span></div>
+    ${gscChart(dates, imps, clicks)}
     <div class="ca-toggle" id="gsc-tab" style="margin-top:12px">
       <button class="ca-toggle-btn ${_gscTab === 'queries' ? 'is-active' : ''}" data-t="queries">검색어 (${(R.queries || []).length})</button>
       <button class="ca-toggle-btn ${_gscTab === 'pages' ? 'is-active' : ''}" data-t="pages">페이지 (${(R.pages || []).length})</button>
