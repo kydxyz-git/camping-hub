@@ -1294,9 +1294,11 @@ async function loadAutos() {
 }
 function kstHM(iso) { const p = kstParts(new Date(iso)); return p.iso.slice(11, 16); }
 function runMark(r) { return !r ? '' : r.st !== 'completed' ? '⏳' : r.ok === 'success' ? '✅' : r.ok === 'skipped' || r.ok === 'cancelled' ? '⏭' : '❌'; }
+// 1회 예약 시각 — at 칸이 기본, times에 '2026-12-01 00:05'로 잘못 적어도 화면이 멈추지 않게 (261202 자동화 탭 오류)
+function onceAt(a) { return String(a.at || (a.times || [])[0] || '').replace(' ', 'T'); }
 function autoWhen(a) {
   const wd = (a.wd || []).map(d => WD[d]).join('·');
-  if (a.freq === 'once') return `${md(a.at.slice(0, 10))} ${a.at.slice(11, 16)} 1회`;
+  if (a.freq === 'once') { const at = onceAt(a); return `${md(at.slice(0, 10))} ${at.slice(11, 16)} 1회`; }
   if (a.freq === 'hourly') return '매시';
   return (a.freq === 'weekly' ? `매주 ${wd} ` : a.freq === 'every3' ? '3일마다(1·4·7…일) ' : '') + a.times.join(' · ');
 }
@@ -1310,7 +1312,7 @@ function lastDue(a, graceMin = 60) {
     if (a.freq === 'every3' && (+ymd.slice(8, 10) - 1) % 3) continue;   // cron */3 = 1·4·7…일 (261125)
     (a.times || []).forEach(t => { if (/^\d\d:\d\d$/.test(t)) cands.push(kst(ymd, t)); });
   }
-  if (a.freq === 'once') cands.push(new Date(a.at + ':00+09:00').getTime());
+  if (a.freq === 'once' && onceAt(a)) cands.push(new Date(onceAt(a) + ':00+09:00').getTime());
   const due = cands.filter(t => t + graceMin * 60e3 < now).sort((x, y) => y - x)[0];
   return due || 0;
 }
@@ -1454,7 +1456,7 @@ function autosHtml() {
   const list = S.autos.filter(a => !fq || (fq === 'bad' ? isBad(a) : fq === 'unk' ? states[a.id].kind === 'unk' : a.freq === fq))
     .sort((x, y) => (order[x.freq] - order[y.freq]) || (x.freq === 'multi' ? (y.times || []).length - (x.times || []).length : 0) || (x.freq === 'weekly' ? ((x.wd || [9])[0] - (y.wd || [9])[0]) : 0) || (t0(x) < t0(y) ? -1 : t0(x) > t0(y) ? 1 : 0));
   const timeOf = a => {
-    if (a.freq === 'once') return `${md(a.at.slice(0, 10))} ${a.at.slice(11, 16)}`;
+    if (a.freq === 'once') { const at = onceAt(a); return `${md(at.slice(0, 10))} ${at.slice(11, 16)}`; }
     if (a.freq === 'hourly') return '';
     const t = a.times || [], wd = (a.wd || []).map(d => WD[d]).join('');
     return (a.freq === 'weekly' ? `${wd} ` : '') + (t.length > 3 ? `${t[0]}~${t[t.length - 1]}` : t.join('·'));
