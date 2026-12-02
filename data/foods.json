@@ -324,7 +324,7 @@
     "price_original": 19030,
     "price_sale": null,
     "discount_rate": null,
-    "published": true,
+    "published": false,
     "created_at": "2026-10-31T14:18:26.876Z",
     "updated_at": "2026-11-15T22:15:37.000Z",
     "is_new": false
