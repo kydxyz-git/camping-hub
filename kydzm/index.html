@@ -2002,7 +2002,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
-<script src="lib/nav.js?v=261202a"></script>
+<script src="lib/nav.js?v=261203a"></script>
 <script src="lib/report-popup.js?v=261130c"></script>
 </head>
 <body>
@@ -9836,6 +9836,9 @@ function showLogin() {
   kydzPasskey.mountLogin(showApp);
 }
 function showApp() {
+  // 잠금 화면에서 보내진 경우(?next=콘티 등) 로그인하면 그 화면으로 돌아감 (261203) — 같은 폴더 파일만
+  const nx = new URLSearchParams(location.search).get('next');
+  if (nx && /^[\w.-]+\.html([?#].*)?$/.test(nx)) { location.replace(nx); return; }
   loginScreen.style.display = 'none';
   app.classList.add('is-active');
   router();

@@ -67,6 +67,15 @@
     };
   })();
   if (window.top !== window || /[?&]embed=1/.test(location.search)) return;
+  // 로그인 전엔 메뉴를 안 그림 + 잠금 없는 화면은 로그인 화면으로 (사용자 261203 '비밀번호 넣기 전까지는 왼쪽 메뉴도 안보여야', '콘티는 그냥 열리고')
+  //  - 로그인 표시는 관리자 로그인 하나(sessionStorage kydz_admin_authed) — 대시보드·캠핑사이트 어디서 넣든 같이 열림
+  //  - 자기 로그인 화면이 있는 곳(대시보드·캠핑사이트)만 그 자리에서 묻고, 나머지는 대시보드 로그인으로 보냈다가 로그인하면 돌아옴(?next=)
+  const isAuthed = () => { try { return sessionStorage.getItem('kydz_admin_authed') === '1'; } catch (e) { return false; } };
+  const pageName = location.pathname.split('/').pop();
+  if (!isAuthed() && !['', 'index.html', 'camp-live.html'].includes(pageName)) {
+    location.replace('./?next=' + encodeURIComponent(pageName + location.search + location.hash));
+    return;
+  }
   (function () {
     const stack = []; let seq = 0, skip = 0, viewFn = null;
     let pend = null;   // 닫고 바로 다른 창을 여는 경우(닫기→열기)엔 기록 한 칸을 그대로 다시 씀
@@ -118,7 +127,7 @@
   /* 틀 (사용자 261126 '화면에 따라 메뉴가 왼쪽에 붙어 불편'): 메뉴+내용을 한 덩어리(최대 1440px)로 창 가운데 */
   :root{--kn-shell:1680px;--kn-gut:0px}   /* 261126 사용자 "모든 페이지 가로폭 넓게" — 1440 → 1680 */
   @media (min-width:760px){:root{--kn-w:200px;--kn-gut:max(0px,calc((100vw - var(--kn-shell)) / 2))}
-    body{padding-left:calc(var(--kn-gut) + var(--kn-w))!important;padding-right:var(--kn-gut)!important;box-sizing:border-box}
+    body.kn-on{padding-left:calc(var(--kn-gut) + var(--kn-w))!important;padding-right:var(--kn-gut)!important;box-sizing:border-box}
     .kn-side{left:var(--kn-gut)!important}}
   .kn-side,.kn-bar,.kn-dd{font:14px/1.3 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--kn-text)}
   .kn-side{position:fixed;top:0;bottom:0;left:0;width:200px;z-index:9100;background:var(--kn-side);border-right:1px solid var(--kn-line);overflow-y:auto;padding:10px 8px 24px;padding-top:calc(10px + env(safe-area-inset-top));box-sizing:border-box}
@@ -266,7 +275,14 @@
     document.querySelectorAll('button[onclick*="index.html"]').forEach(b => { if (/관리자|대시보드/.test(b.textContent) && b.textContent.trim().length < 12) b.classList.add('kn-hide'); });
     absorbTopbar(); placeFoot();
   };
-  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  let mounted = false;
+  const unmount = () => { bar.remove(); shade.remove(); side.remove(); document.body.classList.remove('kn-on'); mounted = false; };
+  const sync = () => {   // 로그인하면 그때 메뉴를 붙이고, 로그아웃하면 뗌
+    if (isAuthed() && !mounted) { mounted = true; document.body.classList.add('kn-on'); mount(); }
+    else if (!isAuthed() && mounted) unmount();
+  };
+  const startSync = () => { sync(); setInterval(sync, 400); };
+  if (document.body) startSync(); else document.addEventListener('DOMContentLoaded', startSync);
   // 안드로이드에서 인스타 링크는 인스타 앱으로 (사용자 261126 '링크 누르면 인스타 앱으로 연결이 안 되네') — 메인 홈페이지와 같은 intent:// 방식, 앱 없으면 웹
   if (/Android/i.test(navigator.userAgent)) document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;

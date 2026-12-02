@@ -39,7 +39,7 @@
   .foot { margin-top:26px; font-size:11px; color:var(--muted); text-align:center; }
 </style>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
-<script src="lib/nav.js?v=261202a"></script>
+<script src="lib/nav.js?v=261203a"></script>
 </head>
 <body>
 <div class="topbar">
@@ -52,52 +52,45 @@
 </div>
 
 <script>
-// ── 콘티 목록 (새 콘티 추가 시 여기에 한 줄 추가) ──
-const CONTIS = [
-  {
-    id: 'insta360-ep1',
-    icon: '📷',
-    title: 'Insta360 1편 「여름 계곡의 하루」',
-    sub: '릴스 30초 · 21컷 · 8/1–2 산청 우니메이카',
-    file: '../conti/insta360-ep1.html'
-  },
-  {
-    id: 'insta360-ep2',
-    icon: '🖨️',
-    title: 'Insta360 2편 콘티 (v5 · 브랜드 피드백 반영)',
-    sub: '릴스 30초 · 15컷 · 18컷 · 야외+집 엔딩 · 집 촬영 2컷 필요',
-    link: 'conti/insta360-ep2.html'
-  },
-];
-
+// ── 콘티 목록·파일은 비공개 저장소 cupas의 conti/에 (사용자 261203 '콘티가 오픈되어있어' — 홈페이지 저장소는 공개라 옮김)
+//    새 콘티: cupas conti/에 html 넣고 conti/list.json에 한 줄. 이 화면은 관리 화면 깃허브 토큰으로 읽어 새 탭에 띄움
+const REPO = 'kydxyz-git/cupas';
+const tok = () => { try { return localStorage.getItem('kydz_cupas_gh_token') || localStorage.getItem('kydz_admin_gh_token') || ''; } catch (e) { return ''; } };
+const getRaw = path => fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { headers: { Accept: 'application/vnd.github.raw', Authorization: 'Bearer ' + tok() } })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const list = document.getElementById('list');
-CONTIS.forEach(c => {
-  const el = document.createElement('div');
-  el.className = 'card';
-  if (c.link) {
+async function load() {
+  if (!tok()) { list.innerHTML = '<div class="card">이 브라우저에 깃허브 토큰이 없어요 — 운영판에서 토큰을 넣은 브라우저로 열어 주세요.</div>'; return; }
+  let items;
+  try { items = JSON.parse(await getRaw('conti/list.json')); }
+  catch (e) { list.innerHTML = `<div class="card">콘티 목록을 못 불러왔어요 (${esc(e.message)})</div>`; return; }
+  items.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'card';
     el.innerHTML = `
     <div class="conti-head">
-      <span class="conti-icon">${c.icon}</span>
+      <span class="conti-icon">${esc(c.icon)}</span>
       <div>
-        <div class="conti-title">${c.title}</div>
-        <div class="conti-sub">${c.sub}</div>
+        <div class="conti-title">${esc(c.title)}</div>
+        <div class="conti-sub">${esc(c.sub)}</div>
       </div>
-      <a class="btn" style="margin-left:auto; text-decoration:none;" href="${c.link}">열기</a>
+      <button class="btn" style="margin-left:auto">열기</button>
     </div>`;
+    el.querySelector('button').onclick = async e => {
+      const w = window.open('', '_blank');   // 팝업 막힘 방지: 누른 순간 창부터
+      e.target.textContent = '여는 중…';
+      try {
+        const html = await getRaw('conti/' + c.file);
+        const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+        if (w) w.location = url; else location.href = url;
+      } catch (er) { if (w) w.close(); alert('콘티를 못 불러왔어요 (' + er.message + ')'); }
+      e.target.textContent = '열기';
+    };
     list.appendChild(el);
-    return;
-  }
-  el.innerHTML = `
-    <a class="conti-head" href="${c.file}" target="_blank" rel="noopener" style="cursor:pointer;">
-      <span class="conti-icon">${c.icon}</span>
-      <div>
-        <div class="conti-title">${c.title}</div>
-        <div class="conti-sub">${c.sub}</div>
-      </div>
-      <span class="lock-tag">열기 →</span>
-    </a>`;
-  list.appendChild(el);
-});
+  });
+}
+load();
 </script>
 </body>
 </html>
