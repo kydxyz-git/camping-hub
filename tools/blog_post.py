@@ -211,6 +211,12 @@ def pieces(spec, out):
             k = g
         else:
             k += 1
+    # 홈페이지 kydz.kr 링크 바로 위엔 늘 '더 많은 정보가 궁금하시다면!?' 소제목 (261204 사장님 "기본으로 넣어")
+    for k, b in enumerate(blocks):
+        if str(b.get('link', '')).rstrip('/') == 'https://kydz.kr':
+            if not (k and str(blocks[k - 1].get('h', '')).endswith('궁금하시다면!?')):
+                blocks.insert(k, {'h': '■ 더 많은 정보가 궁금하시다면!?'})
+            break
     spec = {**spec, 'blocks': blocks}
     if spec.get('thumb'):
         res.append({'k': 'img', 'src': jpeg(make_thumb(spec['thumb'], spec.get('category', '캠핑장 후기')), out / '00_대표.jpg'), 'label': '대표 썸네일'})
