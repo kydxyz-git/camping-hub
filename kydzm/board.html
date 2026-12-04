@@ -1714,7 +1714,9 @@ function dateLabel(ymd) {
   if (ymd === today) return '오늘';
   if (ymd === addDays(today, 1)) return '내일';
   const wd = new Date(ymd + 'T00:00:00Z').getUTCDay();
-  return `${md(ymd)}(${WD[wd]})`;
+  // 올해가 아니면 연도 붙임(사용자 261204 '이건 내년껀데 8일뒤라고 표기하기엔')
+  const yy = ymd.slice(0, 4) !== today.slice(0, 4) ? ymd.slice(2, 4) + '/' : '';
+  return `${yy}${md(ymd)}(${WD[wd]})`;
 }
 function taskRowHtml(t, opts = {}) {
   const p = projOf(t.project);
@@ -1761,7 +1763,7 @@ function colHtml(view, opts = {}) {
   }
   if (opts.withAfter) {   // 30일 안 칸 없앰(사용자 261126) → 8일 뒤부터는 7일 칸 아래 접어서 (반복 빼고)
     const l = [...tasksIn('month', opts.project), ...tasksIn('later', opts.project)].filter(t => !t.repeat);
-    if (l.length) later = `<details class="later"${S.openLater ? ' open' : ''}><summary>8일 뒤 ${l.length}개</summary>${l.map(t => taskRowHtml(t, opts)).join('')}</details>`;
+    if (l.length) later = `<details class="later"${S.openLater ? ' open' : ''}><summary>나중 ${l.length}개</summary>${l.map(t => taskRowHtml(t, opts)).join('')}</details>`;
   }
   const empty = view === 'inbox' ? '던져 둔 게 없어요' : '비어 있어요';
   return `<div class="col${view === 'overdue' ? ' overdue' : ''}"${view === 'overdue' ? '' : ` data-drop="${view}"`}><div class="col-h"><h2>${VIEW_LABEL[view]}${view === 'today' ? ` <span class="ymd">(${kstToday()})</span>` : ''}${view === 'inbox' && list.length ? ` <span class="badge">${list.length}</span>` : ''} ${over}</h2><span class="n">${list.length}개</span></div>
