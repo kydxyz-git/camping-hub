@@ -364,6 +364,19 @@ mark();
 </script></body></html>'''
 
 
+def sync_nas(out):
+    src = str(out.resolve())
+    root = 'D:\\10_CONTENTS\\03_블로그\\'
+    if not src.lower().startswith(root.lower()) or not Path('Z:\\10_CONTENTS\\03_블로그').exists():
+        if src.lower().startswith(root.lower()):
+            print('NAS 복사 못 함: Z: 드라이브(NAS)가 연결돼 있지 않아요')
+        return
+    import subprocess
+    dst = 'Z:' + src[2:]
+    r = subprocess.run(['robocopy', src, dst, '/E', '/XO', '/NFL', '/NDL', '/NJH', '/NJS', '/NP'], capture_output=True)
+    print(f'NAS 반영: {dst}' if r.returncode < 8 else f'NAS 복사 실패(robocopy {r.returncode}): {dst}')
+
+
 def main():
     ap = argparse.ArgumentParser(description='네이버 블로그 원고 페이지 만들기')
     ap.add_argument('spec', help='원고 JSON (docs/blog.md 형식)')
@@ -390,6 +403,8 @@ def main():
     (out / 'post.html').write_text(page, encoding='utf-8')
     n_img = sum(p['k'] == 'img' for p in ps)
     print(f'완료: {out / "post.html"}  (조각 {len(ps)}개 · 사진 {n_img}장)')
+    # 블로그 폴더(D:\10_CONTENTS\03_블로그\…)면 같은 경로의 NAS(Z:)에도 바로 복사 — 밖에서 NAS로 열어 예약 등록함 (261206 사장님)
+    sync_nas(out)
     if a.serve:
         import functools, http.server, threading, webbrowser
         h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
