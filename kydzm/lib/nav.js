@@ -13,6 +13,12 @@
   //  iframe·?embed=1에선 기록을 안 남기고 그냥 닫기만
   const api = { setSub() {}, openLayer() {}, closeLayer() {}, pushView() {}, onView() {} };
   window.kydzNav = api;
+  // 네넵이 앱(사장님 PC 화면) 안에서 열렸을 때: ←→ 키를 바깥 네넵이 창에 알려 화면을 넘김(사용자 261206 '클릭 후에 키보드 누르면 화면 전환이 안돼'). 글 칸에선 안 보냄
+  if (window.top !== window) addEventListener('keydown', e => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    try { parent.postMessage({ nenep: 'key', key: e.key }, '*'); } catch (_) {}
+  });
   // 로딩 표시 (사용자 261126 '로딩 아이콘 — 막 빨리 누를 거 같아' → '정중앙에 눈에 잘 보이게, 로딩 중엔 다른 거 클릭 못 하게')
   //  - 버튼을 누르자마자 시작된 요청(읽고→쓰는 연달은 요청 포함)이 끝날 때까지: 화면 가운데 빙글 + 화면 전체 클릭 막음
   //  - 화면이 알아서 하는 요청(처음 불러오기·주기적 새로고침)은 막지 않음 — 맨 위 얇은 줄만

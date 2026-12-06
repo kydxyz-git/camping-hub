@@ -31,6 +31,8 @@ OG_DEFAULT = SITE + '/images/refs/og-1278df5b.jpg'
 KST = datetime.timezone(datetime.timedelta(hours=9))
 OUT_DIRS = ['camps', 'gear', 'foods']
 STATS_URL = 'https://kyd-stats.kydxyz.workers.dev/log'
+# 네넵이 앱(사장님 PC 화면) 안에서 열렸을 때만: ←→ 키를 바깥 네넵이 창에 알려 화면을 넘김(사용자 261206 '클릭 후에 키보드 누르면 화면 전환이 안돼'). 글 칸에선 안 보냄
+NENEP_KEYS = "<script>(function(){if(window.top===window)return;addEventListener('keydown',function(e){if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;try{parent.postMessage({nenep:'key',key:e.key},'*')}catch(_){}})})();</script>"
 IG = 'https://www.instagram.com/kyd_zm/'
 # '공대남자' 검색 시 한 사람으로 묶이도록 모든 정적 페이지에 같은 인물 정보(@id는 메인 index.html과 동일)
 PERSON = {'@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/#person', 'name': '공대남자',
@@ -208,7 +210,8 @@ def track_js(path, title):
             "lang:String(navigator.language||'').slice(0,2).toLowerCase()};if(s)o.referrer=s;if(q)o.context=('검색어 '+q).slice(0,100);"
             "var b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon("
             f"{json.dumps(STATS_URL)},new Blob([b],{{type:'text/plain;charset=UTF-8'}}))))fetch({json.dumps(STATS_URL)},"
-            "{method:'POST',body:b,keepalive:true,mode:'cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'}})}catch(e){}})();</script>")
+            "{method:'POST',body:b,keepalive:true,mode:'cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'}})}catch(e){}})();</script>"
+            + NENEP_KEYS)
 
 
 def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_type='article'):
