@@ -66,7 +66,10 @@
       return of.apply(this, a).then(r => { done(); return r; }, e => { done(); throw e; });
     };
   })();
-  if (window.top !== window || /[?&]embed=1/.test(location.search)) return;
+  // 메뉴 숨김은 관리 화면이 자기 안에 넣은 액자(?embed=1 또는 부모가 같은 /kydzm/ 화면)일 때만.
+  // 바깥 프로그램(홈페이지·네넵이·관리 화면 둥근 메뉴 등)이 관리 화면을 통째로 감싼 경우엔 메뉴를 그대로 보임 (사용자 261206 '왼쪽 메뉴가 안보이네')
+  const inAdminFrame = (() => { if (window.top === window) return false; try { return /\/kydzm\//.test(window.parent.location.pathname); } catch (e) { return false; } })();
+  if (inAdminFrame || /[?&]embed=1/.test(location.search)) return;
   // 로그인 전엔 메뉴를 안 그림 + 잠금 없는 화면은 로그인 화면으로 (사용자 261203 '비밀번호 넣기 전까지는 왼쪽 메뉴도 안보여야', '콘티는 그냥 열리고')
   //  - 로그인 표시는 관리자 로그인 하나(sessionStorage kydz_admin_authed) — 대시보드·캠핑사이트 어디서 넣든 같이 열림
   //  - 자기 로그인 화면이 있는 곳(대시보드·캠핑사이트)만 그 자리에서 묻고, 나머지는 대시보드 로그인으로 보냈다가 로그인하면 돌아옴(?next=)
