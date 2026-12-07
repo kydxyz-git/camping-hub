@@ -22,7 +22,7 @@ PC 코드가 관리하는 **드라이브 `☆CLAUDE/AI 공통 기억/공통기�
 
 ## 예약 결과 방 — PC 예약 작업 전용 (사용자 261207)
 
-**PC에서 도는 예약 작업**이 끝나면 마무리 보고와 같은 내용을 **'📋 예약 결과' 방**으로 보낸다(클라우드 예약은 원래 클라우드 대화에 결과가 남으니 보내지 않음 — 사용자 '클라우드는 여기서 보면 돼, PC만 따로'): `fire_trigger`(trigger_id `trig_013JZrqwDYT1M7LBC71fdPkt`, claude-code-remote 도구), text는 `[예약 결과] {작업 이름} · {MM/DD HH:MM KST} · {결과 요약 1~3줄}`(기한 3일 안·실패는 ⚠️). 이 도구가 없으면 `state/automations.json` last_run만 남긴다(지금처럼). 자비스(사용자 로컬 프로그램)는 같은 last_run 값을 읽어 말한다.
+**PC에서 도는 예약 작업**은 끝날 때 ① 원래대로 cupas `state/automations.json` last_run(note에 결과 한 줄)을 남기고 push한 뒤 ② **RemoteTrigger로 '📋 예약 결과' 방의 '예약 결과 받기'(trigger_id `trig_013JZrqwDYT1M7LBC71fdPkt`)를 부른다**(글은 안 실려도 됨 — 261207 PC 시험: 부르기는 되고 글이 실리는지는 불확실). 방이 깨어나면 automations.json에서 where 'pc'인 새 last_run을 직접 읽어 보여 준다. 클라우드 예약은 원래 클라우드 대화에 결과가 남으니 부르지 않음(사용자 '클라우드는 여기서 보면 돼, PC만 따로'). 부르기 도구가 없으면 ①만. 자비스(사용자 로컬 프로그램)는 같은 last_run 값을 읽어 말한다.
 
 ## 드라이브 Claude 폴더 — 모두 `☆CLAUDE` 안 (사용자 261118)
 
