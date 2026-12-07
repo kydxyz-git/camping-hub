@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-30T17:14:40+09:00",
+  "checked_at": "2026-12-07T17:05:11+09:00",
   "main_af": "AF7202884",
   "counts": {
     "unknown": 98,
-    "ok": 7
+    "ok": 13
   },
   "results": {
     "item_b8ba2f7683": {
@@ -1102,7 +1102,7 @@
     "food_4b26940fcc": {
       "type": "foods",
       "name": "하림 자연실록 무항생제 인증 닭윙 아랫날개 (냉장)",
-      "url": "https://link.coupang.com/a/iiFuSnhoHZ",
+      "url": "https://link.coupang.com/a/jaqDeFZOMu",
       "shop": "coupang",
       "status": "unknown",
       "af": "AF7202884",
@@ -1112,7 +1112,7 @@
     "food_1cfd7a589e": {
       "type": "foods",
       "name": "한돈 등갈비 찜용/구이용",
-      "url": "https://link.coupang.com/a/iiFOrqlmx2",
+      "url": "https://link.coupang.com/a/jaqBZNbCWO",
       "shop": "coupang",
       "status": "unknown",
       "af": "AF7202884",
@@ -1151,6 +1151,66 @@
       "chain": [
         "https://brandconnect.naver.com/affiliates/1021091208960960?channelProductNo=12868512933"
       ]
+    },
+    "food_ffc2492087": {
+      "type": "foods",
+      "name": "[미트클레버] 대구막창",
+      "url": "https://lounge.kurly.com/link/ZkAJ-GLef",
+      "shop": "kurly",
+      "status": "ok",
+      "af": "",
+      "product_id": "5025443",
+      "detail": ""
+    },
+    "food_30c65e28ab": {
+      "type": "foods",
+      "name": "[외할머니댁] 차돌 된장찌개",
+      "url": "https://lounge.kurly.com/link/PJUP-ooVh",
+      "shop": "kurly",
+      "status": "ok",
+      "af": "",
+      "product_id": "5042765",
+      "detail": ""
+    },
+    "food_927c63b0c2": {
+      "type": "foods",
+      "name": "칼집 군밤용 처음밤 400g (특대)",
+      "url": "https://lounge.kurly.com/link/KEPa-RPcf",
+      "shop": "kurly",
+      "status": "ok",
+      "af": "",
+      "product_id": "5049917",
+      "detail": ""
+    },
+    "food_46e90007f7": {
+      "type": "foods",
+      "name": "[호떡당] 꿀호떡 (70g×5개)",
+      "url": "https://lounge.kurly.com/link/vGxr-LlQZ",
+      "shop": "kurly",
+      "status": "ok",
+      "af": "",
+      "product_id": "5052324",
+      "detail": ""
+    },
+    "food_a813a8fbb1": {
+      "type": "foods",
+      "name": "[고메] 오리지널 핫도그",
+      "url": "https://lounge.kurly.com/link/xrmW-dcOL",
+      "shop": "kurly",
+      "status": "ok",
+      "af": "",
+      "product_id": "5136015",
+      "detail": ""
+    },
+    "food_7f55f23ef1": {
+      "type": "foods",
+      "name": "[달콤트리] 고당도 제주 감귤 800g",
+      "url": "https://lounge.kurly.com/link/MDWw-MFEW",
+      "shop": "kurly",
+      "status": "ok",
+      "af": "",
+      "product_id": "5155337",
+      "detail": ""
     }
   },
   "sample_html": "",
