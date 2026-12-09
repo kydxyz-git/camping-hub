@@ -1924,5 +1924,23 @@
     "created_at": "2026-12-09T14:37:56.000Z",
     "updated_at": "2026-12-09T14:37:56.000Z",
     "is_new": true
+  },
+  {
+    "id": "item_08e9eec00a",
+    "name": "핑거봇",
+    "cat": "camp",
+    "video": "",
+    "desc": "Wi-Fi·Zigbee 버전, 쓰는 환경에 맞게 골라야 해요",
+    "url": "https://naver.me/F8l2HppI",
+    "source": "네이버",
+    "thumb": "./images/products/d8ed267525f6.jpg",
+    "currency": "KRW",
+    "price_original": 0,
+    "price_sale": null,
+    "discount_rate": null,
+    "published": true,
+    "created_at": "2026-12-09T15:11:25.000Z",
+    "updated_at": "2026-12-09T15:11:25.000Z",
+    "is_new": true
   }
 ]
