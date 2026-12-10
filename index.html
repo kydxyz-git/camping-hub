@@ -199,6 +199,11 @@
       padding: 0 2px;
       background: var(--bg);
     }
+    /* 폰: 내릴 땐 숨고, 살짝 올리면 화면 맨 위에 탭 줄만 다시 나옴 (사용자 261210) */
+    html.is-mo .tab-bar { position: sticky; top: 0; z-index: 60; transition: transform .2s ease-out, box-shadow .2s; }
+    html.is-mo .tab-bar.is-stuck { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    html.is-mo .tab-bar.is-hidden:not(:focus-within) { transform: translateY(-110%); box-shadow: none; }
+    @media (prefers-reduced-motion: reduce) { html.is-mo .tab-bar { transition: none; } }
     .tab-btn {
       flex: 1; padding: 8px 4px 9px;
       font-size: 12px; font-weight: 700;
@@ -2326,8 +2331,35 @@ function activateTab(tabId, updateHash) {
   }
 }
 
+// 폰 탭 줄: 내리면 숨고 살짝 올리면 다시 나온다. 내려온 자리에서 탭을 누르면 그 탭 처음부터 보여 준다 (사용자 261210)
+const tabBarScroll = (function () {
+  const bar = document.querySelector('.tab-bar');
+  if (!bar || !document.documentElement.classList.contains('is-mo')) return { toTop() {} };
+  const STEP = 8;   // 이만큼 움직여야 방향이 바뀐 걸로 본다 (손떨림 무시)
+  const homeY = () => { const h = bar.previousElementSibling.getBoundingClientRect(); return h.bottom + window.scrollY; };
+  let last = window.scrollY, waiting = false;
+  function update() {
+    waiting = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.max(0, Math.min(window.scrollY, max));   // 아이폰에서 끝에 닿아 튕기는 움직임은 뺀다
+    const stuck = y > homeY() + 1;
+    bar.classList.toggle('is-stuck', stuck);
+    if (!stuck) { bar.classList.remove('is-hidden'); last = y; return; }
+    if (Math.abs(y - last) < STEP) return;
+    bar.classList.toggle('is-hidden', y > last);
+    last = y;
+  }
+  window.addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(update); } }, { passive: true });
+  return {
+    toTop() {
+      const y = homeY();
+      if (window.scrollY > y) window.scrollTo(0, Math.ceil(y));
+    }
+  };
+})();
+
 document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => activateTab(btn.dataset.tab, true));
+  btn.addEventListener('click', () => { activateTab(btn.dataset.tab, true); btn.blur(); tabBarScroll.toTop(); });
 });
 
 // ════════════════════════════════════════════════════════════════════
