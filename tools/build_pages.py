@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """검색엔진용 정적 페이지 생성기.
 
-data/*.json 을 읽어 캠핑장·캠핑용품·먹거리마다 내용이 들어 있는 HTML 페이지를 만든다.
+data/*.json 을 읽어 캠핑장·캠핑용품·먹거리·시리즈마다 내용이 들어 있는 HTML 페이지를 만든다.
   camps/{이름}/index.html · gear/{이름}/index.html · foods/{이름}/index.html
-  camps/index.html · gear/index.html · foods/index.html  (목록)
+  series/{시리즈}/{영상 제목}/index.html  (영상마다 한 장, 261210 사용자 '영상 마다' — 본문은 data/series_story.json, 본문이 없는 회차는 만들지 않음)
+  series/{시리즈}/index.html  (그 시리즈 영상 목록 + 나온 캠핑장)
+  camps/index.html · gear/index.html · foods/index.html · series/index.html  (목록)
   index.html 의 PRERENDER 블록 (자바스크립트 없이도 보이는 목록)
   sitemap.xml (전체 재생성)
 
 페이지는 그 자체로 보는 페이지다 (자동 이동 없음 — 261022: 구글이 자바스크립트 이동을 '리디렉션'으로 보고
 색인에서 빼서 없앰). 큰 버튼·아래 고정 버튼으로 실제 사이트 화면에 들어간다.
-  캠핑장 → /camp.html?id=…   용품 → /?ref=search#items/{id}   먹거리 → /?ref=search#foods/{id}
-방문은 통계 Worker에 /search/{camps|gear|foods}/{id} 로 기록 (어디서 왔는지 — 구글·네이버 등 — 와 함께).
+  캠핑장 → /camp.html?id=…   용품 → /?ref=search#items/{id}   먹거리 → /?ref=search#foods/{id}   시리즈 → /?ref=search#series
+방문은 통계 Worker에 /search/{camps|gear|foods|series}/{id} 로 기록 (어디서 왔는지 — 구글·네이버 등 — 와 함께).
 캠핑장 페이지는 인스타 게시물의 풀 버전(261030): 훅·릴스·본문·존별 가이드·정보·링크·장비/먹거리 (docs/camp-patch.md).
 
 GitHub Actions(.github/workflows/build-pages.yml)가 data/ 변경 시 자동 실행한다.
@@ -29,7 +31,7 @@ SITE = 'https://kydz.kr'
 BRAND = '공대남자의 캠핑이야기'
 OG_DEFAULT = SITE + '/images/refs/og-1278df5b.jpg'
 KST = datetime.timezone(datetime.timedelta(hours=9))
-OUT_DIRS = ['camps', 'gear', 'foods']
+OUT_DIRS = ['camps', 'gear', 'foods', 'series']
 STATS_URL = 'https://kyd-stats.kydxyz.workers.dev/log'
 # 네넵이 앱(사장님 PC 화면) 안에서 열렸을 때만: ←→ 키를 바깥 네넵이 창에 알려 화면을 넘김(사용자 261206 '클릭 후에 키보드 누르면 화면 전환이 안돼'). 글 칸에선 안 보냄
 NENEP_KEYS = "<script>(function(){if(window.top===window)return;addEventListener('keydown',function(e){if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;try{parent.postMessage({nenep:'key',key:e.key},'*')}catch(_){}})})();</script>"
@@ -164,6 +166,8 @@ li{margin:3px 0}
 .cols li{break-inside:avoid}
 .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--stone)}
 .foot a{margin-right:12px}
+.hero.ep{max-width:420px}.hero.ep img{aspect-ratio:4/5}
+.story.ep{margin-top:22px}
 .hook{font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.01em;margin-bottom:16px}
 .story p{font-size:16.5px;line-height:1.85;margin:0 0 16px;text-align:left;letter-spacing:-.005em}
 .story b{font-weight:800;background:linear-gradient(transparent 62%,#FFE98A 62%)}
@@ -244,7 +248,7 @@ def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_
 <div class="top"><a href="{SITE}/">← {BRAND}</a><a class="ig" href="{IG}" rel="noopener" target="_blank">@kyd_zm</a></div>
 {body}
 <div class="foot">
-<a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/foods/">먹거리</a>
+<a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/foods/">먹거리</a><a href="{SITE}/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>
@@ -580,6 +584,120 @@ def product_page(p, slug, kind, cat_label, siblings, slugs):
                 jsonld=[ld, breadcrumb([('홈', SITE + '/'), (section_name, SITE + f'/{hub}/'), (name, canonical)])])
 
 
+# ─── 시리즈 ──────────────────────────────────────────────────────────
+def series_eps(s):
+    """공개된 회차. 회차 순서로 보여 주는 시리즈는 번호 큰 순, 나머지는 최근 등록 순 (사이트의 random은 검색용 페이지에선 고정)"""
+    eps = [x for x in pub(s.get('eps') or []) if x.get('url') and x.get('title')]
+    num = lambda x: int(x.get('ep') or 0)
+    if s.get('sort') == 'ep_desc':
+        return sorted(eps, key=num, reverse=True)
+    return sorted(eps, key=lambda x: (kst_date(x['created_at']) if x.get('created_at') else '', num(x)), reverse=True)
+
+
+EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u20E3]')   # 주소에서 그림문자 빼기
+
+
+def ep_no(x):
+    n = int(x.get('ep') or 0)
+    return f'EP.{n:02d}' + (f'-{x["ep_sub"]}' if x.get('ep_sub') else '') if n else ''
+
+
+def ep_url(s_slug, e_slug):
+    return f"{SITE}/series/{quote(s_slug)}/{quote(e_slug)}/"
+
+
+def ep_card(x, href, outside=False):
+    img = f'<img src="{e(abs_img(x.get("thumb")))}" alt="{e(x["title"])}" loading="lazy">' if x.get('thumb') else ''
+    attr = ' rel="nofollow noopener" target="_blank"' if outside else ''
+    return f'<a href="{e(href)}"{attr}><span class="th">{img}</span><b>{e((ep_no(x) + " " + x["title"].strip()).strip())}</b></a>'
+
+
+def camp_rows(ids, camps_by_id, camp_slugs):
+    rows = ''
+    for cid in ids:
+        c = camps_by_id[cid]
+        bits = [c.get('region') or '', f"{int(c['visits'])}회 방문" if int(c.get('visits') or 0) else '']
+        hook = (c.get('hook') or '').strip()
+        rows += (f'<li><b><a href="{url_of("camps", camp_slugs[cid])}">{e(c["name"])}</a></b>'
+                 + e(' · '.join(b for b in bits if b)) + (f'<br>{e(hook)}' if hook else '') + '</li>')
+    return f'<ul class="guide">{rows}</ul>'
+
+
+def ep_page(s, s_slug, x, e_slug, st, eps, e_slugs, camps_by_id, camp_slugs):
+    """영상 한 편. 본문은 인스타에 올린 글(끝난 이벤트·댓글/DM 안내는 뺀 것) 그대로, 광고·협찬 표시는 배지로 항상 보이게"""
+    title, name = x['title'].strip(), s['name']
+    paras = story_paras(st['story'])
+    flat = re.sub(r'\s+', ' ', ' '.join(paras)).strip()
+    desc = flat if len(flat) <= 140 else flat[:139] + '…'
+    canonical = ep_url(s_slug, e_slug)
+    insta = clean_ig(x['url'])
+    badges = [f'<span class="badge line">{e(ep_no(x))}</span>'] if ep_no(x) else []
+    if st.get('ad'):
+        badges.insert(0, f'<span class="badge">{e(st["ad"])}</span>')
+    if st.get('day'):
+        badges.append(f'<span class="badge line">{e(st["day"].replace("-", "."))} 올림</span>')
+    body = [f'<p class="crumb"><a href="{SITE}/series/">시리즈</a> · <a href="{url_of("series", s_slug)}">{e(name)}</a></p>',
+            f'<h1>{e(title)}</h1>', f'<div class="badges">{"".join(badges)}</div>' if badges else '']
+    if x.get('thumb'):
+        body.append(f'<div class="hero ep"><a href="{e(insta)}" rel="nofollow noopener" target="_blank">'
+                    f'<img src="{e(abs_img(x["thumb"]))}" alt="{e(title)}"></a></div>')
+    body.append(f'<div class="btns"><a class="btn sub" href="{e(insta)}" rel="nofollow noopener" target="_blank">인스타그램에서 보기 →</a></div>')
+    body.append('<div class="story ep">' + ''.join(story_html(p) for p in paras)
+                + (f'<p class="hashtags">{e(st["tags"])}</p>' if st.get('tags') else '') + '</div>')
+    if x.get('camp_id') in camps_by_id:
+        body.append('<h2>여기에 나온 캠핑장</h2>' + camp_rows([x['camp_id']], camps_by_id, camp_slugs))
+    sib = [y for y in eps if y['id'] != x['id'] and y['id'] in e_slugs]
+    if sib:
+        i = [y['id'] for y in eps if y['id'] in e_slugs].index(x['id'])
+        sib = (sib[i:] + sib[:i])[:6]   # 바로 다음 편부터 이어지게
+        body.append(f'<h2>{e(name)} 다른 편</h2><div class="reels">'
+                    + ''.join(ep_card(y, ep_url(s_slug, e_slugs[y['id']])) for y in sib) + '</div>')
+    ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'url': canonical, 'description': desc,
+          'mainEntityOfPage': canonical, 'articleSection': name, 'author': {'@id': SITE + '/#person', '@type': 'Person', 'name': '공대남자'}}
+    if st.get('day'):
+        ld['datePublished'] = st['day']
+    if x.get('thumb'):
+        ld['image'] = [abs_img(x['thumb'])]
+    return page(title=f"{title} — {name} | {BRAND}", desc=desc, canonical=canonical, og_image=abs_img(x.get('thumb')) or OG_DEFAULT,
+                cta=('공대남자의 캠핑이야기에서 보기', '/?ref=search#series'), track=(f"/search/series/{x['id']}", title),
+                body='\n'.join(b for b in body if b),
+                jsonld=[ld, breadcrumb([('홈', SITE + '/'), ('시리즈', SITE + '/series/'), (name, url_of('series', s_slug)), (title, canonical)])])
+
+
+def series_page(s, slug, eps, e_slugs, camps_by_id, camp_slugs, others, slugs):
+    name = s['name']
+    titles = [x['title'].strip() for x in eps]
+    lead = f"5년차 부부캠퍼 공대남자의 '{name}' 시리즈 {len(eps)}편을 한곳에 모았습니다."
+    desc = f"{name} {len(eps)}편 — " + ' / '.join(titles)
+    desc = desc if len(desc) <= 150 else desc[:149] + '…'
+    body = [f'<p class="crumb"><a href="{SITE}/series/">시리즈</a></p>', f'<h1>{e(name)}</h1>', f'<p class="lead">{e(lead)}</p>']
+
+    def card(x):
+        if x['id'] in e_slugs:
+            return ep_card(x, ep_url(slug, e_slugs[x['id']]))
+        return ep_card(x, clean_ig(x['url']), outside=True)   # 본문이 아직 없는 회차는 원래 링크로
+    body.append(f'<h2>전체 {len(eps)}편</h2><div class="reels">' + ''.join(card(x) for x in eps) + '</div>')
+
+    # 회차에 연결된 캠핑장 → 그 캠핑장의 검색용 페이지로
+    seen = list(dict.fromkeys(x['camp_id'] for x in eps if x.get('camp_id') in camps_by_id))
+    if seen:
+        body.append(f'<h2>이 시리즈에 나온 캠핑장 {len(seen)}곳</h2>' + camp_rows(seen, camps_by_id, camp_slugs))
+    body.append(f'<a class="go" href="{SITE}/?ref=search#series">공대남자의 캠핑이야기에서 보기</a>')
+    if others:
+        body.append('<h2>다른 시리즈</h2><ul class="cols">' + ''.join(
+            f'<li><a href="{url_of("series", slugs[x["id"]])}">{e(x["name"])}</a></li>' for x in others) + '</ul>')
+
+    canonical = url_of('series', slug)
+    og = next((abs_img(x['thumb']) for x in eps if x.get('thumb')), OG_DEFAULT)
+    # 영상이 이 페이지에서 재생되지 않으므로 VideoObject는 넣지 않는다 (캠핑장 페이지와 같은 이유, 261031)
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name, 'url': canonical, 'description': desc,
+          'author': {'@id': SITE + '/#person'}}
+    return page(title=f"{name} {len(eps)}편 모음 | {BRAND}", desc=desc, canonical=canonical, og_image=og,
+                cta=('공대남자의 캠핑이야기에서 보기', '/?ref=search#series'), track=(f"/search/series/{s['id']}", name),
+                body='\n'.join(body),
+                jsonld=[ld, breadcrumb([('홈', SITE + '/'), ('시리즈', SITE + '/series/'), (name, canonical)])])
+
+
 # ─── 목록 페이지 ─────────────────────────────────────────────────────
 def hub_page(*, hub, title, h1, lead, groups, redirect, slugs, extra=lambda x: ''):
     body = [f'<h1>{e(h1)}</h1>', f'<p class="lead">{e(lead)}</p>',
@@ -635,6 +753,14 @@ def main():
     products = {'items': {x['id']: x for x in items}, 'foods': {x['id']: x for x in foods},
                 'slugs': {'gear': gs, 'foods': fs}}
 
+    # 시리즈: 공개된 회차가 있는 것만, 사이트에 보이는 순서대로
+    eps_of = {s['id']: series_eps(s) for s in series}
+    series = [s for s in series if eps_of[s['id']]]
+    ss = assign_slugs(series)
+    stories = {k: v for k, v in load('series_story').items() if (v.get('story') or '').strip()}
+    es = {s['id']: assign_slugs([{'id': x['id'], 'name': EMOJI.sub('', x['title']).strip()} for x in eps_of[s['id']] if x['id'] in stories])
+          for s in series}
+
     # 이전 생성물 정리 후 다시 생성
     for d in OUT_DIRS:
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
@@ -656,6 +782,15 @@ def main():
     for x in foods:
         write(f"foods/{fs[x['id']]}/index.html", product_page(x, fs[x['id']], 'foods', '', foods, fs))
 
+    camps_by_id = {c['id']: c for c in camps}
+    for s in series:
+        write(f"series/{ss[s['id']]}/index.html", series_page(
+            s, ss[s['id']], eps_of[s['id']], es[s['id']], camps_by_id, cs, [x for x in series if x['id'] != s['id']], ss))
+        for x in eps_of[s['id']]:
+            if x['id'] in es[s['id']]:
+                write(f"series/{ss[s['id']]}/{es[s['id']][x['id']]}/index.html", ep_page(
+                    s, ss[s['id']], x, es[s['id']][x['id']], stories[x['id']], eps_of[s['id']], es[s['id']], camps_by_id, cs))
+
     region_order = ['경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주']
     region_order += [r for r in by_region if r not in region_order]
     write('camps/index.html', hub_page(
@@ -671,6 +806,11 @@ def main():
         hub='foods', title='캠핑 먹거리 전체 목록', h1='먹거리',
         lead=f'캠핑 가서 먹어 본 음식 중 다시 살 만했던 {len(foods)}가지입니다.',
         groups=[('먹거리', foods)], redirect='/#foods', slugs=fs))
+    write('series/index.html', hub_page(
+        hub='series', title='캠핑 시리즈 전체 목록', h1='시리즈',
+        lead=f'공대남자가 주제별로 모은 캠핑 시리즈 {len(series)}개입니다.',
+        groups=[('시리즈', series)], redirect='/#series', slugs=ss,
+        extra=lambda s: f' <small>({len(eps_of[s["id"]])}편)</small>'))
 
     # index.html PRERENDER 블록 (자바스크립트가 돌면 바로 제거됨)
     def links(hub, rows, slugs):
@@ -680,6 +820,7 @@ def main():
            f'<h2><a href="{SITE}/camps/">다녀온 캠핑장 {len(camps)}곳</a></h2><p>{links("camps", camps, cs)}</p>'
            f'<h2><a href="{SITE}/gear/">캠핑용품 {len(items)}개</a></h2><p>{links("gear", items, gs)}</p>'
            f'<h2><a href="{SITE}/foods/">먹거리 {len(foods)}가지</a></h2><p>{links("foods", foods, fs)}</p>'
+           f'<h2><a href="{SITE}/series/">시리즈 {len(series)}개</a></h2><p>{links("series", series, ss)}</p>'
            f'</section>\n{MARK_END}')
     idx_path = os.path.join(ROOT, 'index.html')
     with open(idx_path, encoding='utf-8') as f:
@@ -693,18 +834,25 @@ def main():
 
     # sitemap.xml
     latest = max([kst_date(x.get('updated_at')) for x in camps + items + foods] or [kst_date(None)])
+    ep_day = {s['id']: max(kst_date(x) for x in [s.get('updated_at')] + [y.get('updated_at') or y.get('created_at') or s.get('updated_at')
+                                                                       for y in eps_of[s['id']]]) for s in series}
+    series_day = max(ep_day.values(), default=latest)
     urls = [(SITE + '/', latest, '1.0'), (SITE + '/camps/', latest, '0.9'),
-            (SITE + '/gear/', latest, '0.8'), (SITE + '/foods/', latest, '0.7')]
+            (SITE + '/gear/', latest, '0.8'), (SITE + '/foods/', latest, '0.7'),
+            (SITE + '/series/', series_day, '0.7')]
     urls += [(url_of('camps', cs[c['id']]), kst_date(c.get('updated_at')), '0.8') for c in camps]
     urls += [(url_of('gear', gs[x['id']]), kst_date(x.get('updated_at')), '0.6') for x in items]
     urls += [(url_of('foods', fs[x['id']]), kst_date(x.get('updated_at')), '0.5') for x in foods]
+    urls += [(url_of('series', ss[s['id']]), ep_day[s['id']], '0.7') for s in series]
+    urls += [(ep_url(ss[s['id']], es[s['id']][x['id']]), kst_date(x.get('updated_at') or x.get('created_at')), '0.7')
+             for s in series for x in eps_of[s['id']] if x['id'] in es[s['id']]]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod, pr in urls:
         sm.append(f'  <url><loc>{e(loc)}</loc><lastmod>{mod}</lastmod><priority>{pr}</priority></url>')
     sm.append('</urlset>')
     write('sitemap.xml', '\n'.join(sm) + '\n')
-    print(f'camps {len(camps)} · gear {len(items)} · foods {len(foods)} · sitemap {len(urls)} URLs')
+    print(f'camps {len(camps)} · gear {len(items)} · foods {len(foods)} · series {len(series)}(영상 {sum(len(v) for v in es.values())}) · sitemap {len(urls)} URLs')
 
 
 if __name__ == '__main__':

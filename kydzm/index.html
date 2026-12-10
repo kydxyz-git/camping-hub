@@ -4871,11 +4871,11 @@ async function renderSearchLanding() {
   }
   const list = [...rows.values()].sort((a, b) => b.n - a.n).slice(0, 20);
   const nameOf = r => {
-    const src = r.kind === 'camps' ? cache.camps : r.kind === 'gear' ? cache.items : r.kind === 'foods' ? cache.foods : null;
-    if (!r.id) return { camps: '캠핑장 목록', gear: '캠핑용품 목록', foods: '먹거리 목록' }[r.kind] || r.kind;
+    const src = r.kind === 'camps' ? cache.camps : r.kind === 'gear' ? cache.items : r.kind === 'foods' ? cache.foods : r.kind === 'series' ? (cache.series || []).flatMap(x => [x, ...(x.eps || []).map(y => ({ id: y.id, name: y.title }))]) : null;
+    if (!r.id) return { camps: '캠핑장 목록', gear: '캠핑용품 목록', foods: '먹거리 목록', series: '시리즈 목록' }[r.kind] || r.kind;
     return ((src || []).find(x => x.id === r.id) || {}).name || r.id;
   };
-  const kindLabel = { camps: '캠핑장', gear: '장비', foods: '음식' };
+  const kindLabel = { camps: '캠핑장', gear: '장비', foods: '음식', series: '시리즈' };
   const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${escapeHtml(k)} ${v}`).join(' · ');
   const html = list.length === 0
     ? '<div class="stats-empty">아직 없어요 — 검색용 페이지에 기록을 붙인 뒤(10/22)부터 쌓여요</div>'
