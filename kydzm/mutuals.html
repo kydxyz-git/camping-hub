@@ -54,8 +54,11 @@
   .g2 { grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); margin-top:8px; }
   .tc .pn { flex-direction:column; }
   .tc { position:relative; }
-  .tdone { position:absolute; top:10px; right:11px; z-index:2; width:26px; height:26px; border-radius:50%; border:0; background:rgba(0,0,0,.55); color:#fff; font-size:14px; font-weight:800; line-height:26px; padding:0; cursor:pointer; font-family:inherit; }
-  .tdone:hover { background:var(--success, #2e7d32); }
+  .tc .tl { display:block; height:100%; text-decoration:none; color:inherit; }
+  /* ✓는 링크 밖에 따로, 누르는 자리는 보이는 동그라미보다 넓게 (사용자 261210 '모바일에서 체크만 누르고 싶은데 자동으로 이동돼') */
+  .tdone { position:absolute; top:0; right:0; z-index:2; width:48px; height:48px; border:0; background:none; padding:0; cursor:pointer; font-family:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .tdone i { position:absolute; top:10px; right:11px; width:26px; height:26px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:14px; font-weight:800; font-style:normal; line-height:26px; text-align:center; }
+  .tdone:hover i, .tdone:active i { background:var(--success, #2e7d32); }
   .tc img, .tc .ph { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; background:var(--soft); display:block; margin-bottom:4px; }
   .pcard.ty, .lg.y { background:rgba(250,204,21,.16); border-color:rgba(250,204,21,.55); }
   .pcard.to, .lg.o { background:rgba(249,115,22,.16); border-color:rgba(249,115,22,.55); }
@@ -234,7 +237,7 @@
   .apibat .bat > i { display: block; height: 100%; border-radius: 2px; }
 </style>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
-<script src="lib/nav.js?v=261206b"></script>
+<script src="lib/nav.js?v=261210a"></script>
 </head>
 <body>
 <div class="login-screen" id="login-screen" style="display:none;">
@@ -615,10 +618,10 @@ function renderToday() {
   const doneN = all.length - todo.length;
   const n1 = Object.keys(m3).length, n2 = Object.values(m30).filter(u => u.posts.size >= half).length;
   return `<div class="card"><div class="row" style="justify-content:space-between"><b>🚶 오늘 다녀올 맞팔</b><span class="muted m-hide">① 3일 안 나한테 댓글 단 맞팔 → ② 자주 오는 맞팔(30일 내 게시물 ${n30}개 중 ${half}개+) · 새 글 올리고 아직 안 연 사람</span></div>
-    ${todo.length ? `<div class="tgrid" data-n="${todo.length}">${todo.slice(0, 60).map(u => { const x = lt[u.user]; return `<a class="pcard tc" href="${esc(x.permalink)}" target="_blank" rel="noopener" data-open="${esc(u.user)}">
-      <button class="tdone" data-done="${esc(u.user)}" title="이미 다녀옴 — 열지 않고 목록에서 빼기">✓</button>
+    ${todo.length ? `<div class="tgrid" data-n="${todo.length}">${todo.slice(0, 60).map(u => { const x = lt[u.user]; return `<div class="pcard tc"><button type="button" class="tdone" data-done="${esc(u.user)}" title="이미 다녀옴 — 열지 않고 목록에서 빼기" aria-label="@${esc(u.user)} 다녀옴으로 표시"><i>✓</i></button>
+      <a class="tl" href="${esc(x.permalink)}" target="_blank" rel="noopener" data-open="${esc(u.user)}">
       ${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<div class="ph"></div>'}
-      <div class="pu">@${esc(u.user)}</div><div class="pn"><span>${hoursAgo(x.at)} 새 글</span><span>${u.tier === 2 ? '<b class="often">자주 옴</b> ' : ''}30일 ${u.often}개에 옴</span></div>${noteMini(u.user)}</a>`; }).join('')}</div>`
+      <div class="pu">@${esc(u.user)}</div><div class="pn"><span>${hoursAgo(x.at)} 새 글</span><span>${u.tier === 2 ? '<b class="often">자주 옴</b> ' : ''}30일 ${u.often}개에 옴</span></div>${noteMini(u.user)}</a></div>`; }).join('')}</div>`
       : `<div class="muted" style="padding:6px 0">${doneN ? `오늘 다 다녀왔어요 ✅ (${doneN}명)` : '최근 3일 새 글 올린 맞팔이 아직 없어요'}</div>`}
     <div class="muted" style="margin-top:6px"><span class="tmore"></span><span class="m-hide"> · 대상 ① ${n1}명 · ② ${n2}명 중 새 글 올리고 아직 안 연 사람 · 새 글은 4시간마다 확인(개인 계정은 안 보임) · 인스타 앱에서 먼저 다녀왔으면 사진 위 ✓로 바로 빼기</span></div></div>`;
 }

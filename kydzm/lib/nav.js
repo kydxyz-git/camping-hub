@@ -295,6 +295,7 @@
   // 안드로이드에서 인스타 링크는 인스타 앱으로 (사용자 261126 '링크 누르면 인스타 앱으로 연결이 안 되네') — 메인 홈페이지와 같은 intent:// 방식, 앱 없으면 웹
   if (/Android/i.test(navigator.userAgent)) document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const inner = e.target.closest('button,input,textarea,[data-done],[data-undo],[data-note],.nform,.npop'); if (inner && a.contains(inner)) return;   // 카드 안의 ✓·메모 버튼은 앱으로 안 보냄 (사용자 261210 '체크만 누르고 싶은데 자동으로 이동돼')
     const href = a.getAttribute('href') || '';
     if (!/^https?:\/\/(www\.)?instagram\.com\//i.test(href)) return;
     const url = href.split('?')[0].replace(/\/(reel|tv)\//, '/p/');
