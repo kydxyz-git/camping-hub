@@ -19,6 +19,18 @@
     const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     try { parent.postMessage({ nenep: 'key', key: e.key }, '*'); } catch (_) {}
   });
+  // F5(Ctrl+R): 네넵이 앱 안에서는 관리 화면만 새로고침(사용자 261211 '난 관리화면만 리플레쉬 하고 싶거든'). 대시보드 속 할일·달력 칸에서 눌러도 관리 화면 전체를. 따로 연 관리 화면은 브라우저 그대로
+  (function () {
+    if (window.top === window) return;
+    try { if (top.location.href) return; } catch (_) {}   // 바깥이 우리 사이트면(관리 화면을 따로 열었을 때) 손대지 않음
+    let w = window; while (w.parent !== window.top) w = w.parent;
+    const r = () => { try { window.top.postMessage({ nenep: 'reloading' }, '*'); } catch (_) {} w.location.reload(); };
+    addEventListener('keydown', e => {
+      if (e.altKey || e.shiftKey || e.metaKey || !((e.key === 'F5' && !e.ctrlKey) || (e.code === 'KeyR' && e.ctrlKey))) return;
+      e.preventDefault(); if (!e.repeat) r();
+    }, true);
+    if (w === window) addEventListener('message', e => { if (e.source === window.parent && e.data && e.data.nenep === 'reload') r(); });
+  })();
   // 로딩 표시 (사용자 261126 '로딩 아이콘 — 막 빨리 누를 거 같아' → '정중앙에 눈에 잘 보이게, 로딩 중엔 다른 거 클릭 못 하게')
   //  - 버튼을 누르자마자 시작된 요청(읽고→쓰는 연달은 요청 포함)이 끝날 때까지: 화면 가운데 빙글 + 화면 전체 클릭 막음
   //  - 화면이 알아서 하는 요청(처음 불러오기·주기적 새로고침)은 막지 않음 — 맨 위 얇은 줄만
