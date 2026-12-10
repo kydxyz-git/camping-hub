@@ -321,7 +321,7 @@ L.marker([a,b]).addTo(map).bindPopup(m.dataset.name);};document.head.appendChild
 if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>"""
 
 
-def camp_page(c, slug, by_region, slugs, eps_by_camp, products):
+def camp_page(c, slug, by_region, slugs, eps_by_camp, products, ep_pages):
     name, region = c['name'], c.get('region') or ''
     visits = int(c.get('visits') or 0)
     addr = c.get('address') or ''
@@ -424,6 +424,11 @@ def camp_page(c, slug, by_region, slugs, eps_by_camp, products):
             f'<a href="{e(v["u"])}" rel="nofollow noopener" target="_blank"><span class="th">'
             + (f'<img src="{e(abs_img(v["th"]))}" alt="" loading="lazy">' if v['th'] else '')
             + f'</span><b>{e(v["t"])}</b></a>' for v in rest) + '</div>')
+
+    # 그 영상의 글 페이지(series/…)로 가는 내부 링크 — 구글이 영상 페이지를 찾아가는 길 (261210)
+    texts = [ep_pages[v['u']] for v in reels if v['u'] in ep_pages]
+    if texts:
+        body.append('<h2>영상 글로 보기</h2><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in texts) + '</ul>')
 
     # 3) 본문 (빈 줄 = 단락, 마크다운 처리 없음)
     if paras:
@@ -761,6 +766,9 @@ def main():
     es = {s['id']: assign_slugs([{'id': x['id'], 'name': EMOJI.sub('', x['title']).strip()} for x in eps_of[s['id']] if x['id'] in stories])
           for s in series}
 
+    ep_pages = {clean_ig(x['url']): (x['title'].strip(), ep_url(ss[s['id']], es[s['id']][x['id']]))
+                for s in series for x in eps_of[s['id']] if x['id'] in es[s['id']]}
+
     # 이전 생성물 정리 후 다시 생성
     for d in OUT_DIRS:
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
@@ -769,7 +777,7 @@ def main():
     for c in camps:
         by_region.setdefault(c.get('region') or '기타', []).append(c)
     for c in camps:
-        write(f"camps/{cs[c['id']]}/index.html", camp_page(c, cs[c['id']], by_region, cs, eps_by_camp, products))
+        write(f"camps/{cs[c['id']]}/index.html", camp_page(c, cs[c['id']], by_region, cs, eps_by_camp, products, ep_pages))
     # camp.html이 주소창을 정적 페이지 주소로 바꿀 때 쓰는 id → 이름 매핑 (장비·먹거리는 camp.html 카드 링크용)
     write('camps/slugs.json', json.dumps(cs, ensure_ascii=False, separators=(',', ':')) + '\n')
     write('gear/slugs.json', json.dumps(gs, ensure_ascii=False, separators=(',', ':')) + '\n')
