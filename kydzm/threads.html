@@ -518,7 +518,7 @@ function postFormat(p) {
   return '일상';
 }
 // post.py is_question과 같게 — 물음표 없이 끝나는 반말 질문도 질문
-const isQuestion = line => /\?|몇|뭐|어디|언제|어떻게|얼마|하나만|솔직하게|(사람|[어야해둬나니까냐지])$/.test(line.replace(/[ .~!ㅋㅎㅠ]+$/, ''));
+const isQuestion = line => /\?|몇|뭐|무슨|어디|언제|어떻게|얼마|하나만|솔직하게|(사람|[어야해둬나니까냐지])$/.test(line.replace(/[ .~!ㅋㅎㅠ]+$/, ''));
 function topicHits(p) {
   const w = (S.tuning || {}).words || {}, g = (S.tuning || {}).groups || {}, t = postText(p);
   return Object.keys(w).filter(k => (g[k] || [k]).some(x => t.includes(x)));
