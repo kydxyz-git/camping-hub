@@ -1858,6 +1858,7 @@
     "name": "오아 플렌티플렛 4L",
     "cat": "light",
     "video": "",
+    "pick": true,
     "desc": "접어서 보관하는 4L 캠핑 가습기",
     "url": "https://oa-mall.co.kr/product/detail.html?product_no=2139",
     "source": "오아몰",
@@ -1868,7 +1869,7 @@
     "discount_rate": null,
     "published": true,
     "created_at": "2026-12-09T14:30:35.000Z",
-    "updated_at": "2026-12-13T04:32:21.398Z"
+    "updated_at": "2026-12-13T04:33:43.562Z"
   },
   {
     "id": "item_01341cf27d",
