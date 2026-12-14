@@ -91,6 +91,11 @@
 .krp-ch{padding:3px 9px;border-radius:999px;background:var(--soft,#f2f2f2);font-weight:700;color:var(--text,#1a1a1a)}
 .krp-cnt{margin-left:auto}
 .krp-body{padding:4px 16px 12px;overflow:auto}
+/* 스크롤 (사용자 261214 '팝업창 스크롤이 없어서 하단으로 내려갈수가 없어') — 감싼 상자가 글 길이만큼 늘어 바닥이 잘리던 것: 가운데만 줄어들며 스크롤 */
+.krp{max-height:86dvh}
+.krp-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.krp-top,.krp-foot{flex:none}
+.krp-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .krp-title{font-size:17px;font-weight:800;line-height:1.35;margin:4px 0 6px}
 .krp-period{font-size:12px;color:var(--muted,#888);margin-bottom:10px}
 .krp-one{font-size:14px;line-height:1.55;background:var(--soft,#f6f6f6);border-radius:10px;padding:10px 12px;margin-bottom:10px}
