@@ -9713,6 +9713,8 @@ async function submitItemForm() {
       published: isEdit ? (_oldItem.published !== false) : !_itemForm.fromCoupang,
       created_at: isEdit ? (_oldItem.created_at || _nowIsoI) : _nowIsoI,
       updated_at: _nowIsoI,
+      // 폼에 없는 공구 탭(promo)은 고쳐 저장해도 그대로 (261214)
+      ...(isEdit && _oldItem.promo ? { promo: _oldItem.promo } : {}),
     };
 
     if (isEdit) {
