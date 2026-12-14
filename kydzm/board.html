@@ -1046,17 +1046,18 @@ function render() {
 const DEAL_OPEN = ['입금대기', '업로드 예정', '영상 컨펌중', '콘티 컨펌중', '진행중', '협상중', '회신대기', '제안 수신'];
 // 누구 차례인지: 🙋 나 / ⏳ 상대
 const DEAL_TURN = { '제안 수신': '🙋', '회신대기': '⏳', '협상중': '⏳', '진행중': '🙋', '콘티 컨펌중': '⏳', '영상 컨펌중': '⏳', '업로드 예정': '🙋', '입금대기': '⏳' };
-const DEAL_CLOSED = ['종결', '협상결렬', '미선정', '거절', '단순인사'];
-const DEAL_STATUS_PICK = ['제안 수신', '회신대기', '협상중', '진행중', '콘티 컨펌중', '영상 컨펌중', '업로드 예정', '입금대기', '종결', '협상결렬', '거절', '단순인사'];
+const DEAL_CLOSED = ['종결', '협상결렬', '미선정', '거절', '무시', '단순인사'];
+const DEAL_STATUS_PICK = ['제안 수신', '회신대기', '협상중', '진행중', '콘티 컨펌중', '영상 컨펌중', '업로드 예정', '입금대기', '종결', '협상결렬', '거절', '무시', '단순인사'];
 // 종류: 광고(원고료 있음) · 협찬(제품만) · 공구 (사용자 요청 261103)
 const DEAL_TYPES = ['광고', '협찬', '공구'];
 const DEAL_TYPE_COLOR = { '광고': '#e8590c', '협찬': '#2d8f4c', '공구': '#5f3dc4' };
 const DEAL_PROJECT = 'ad';   // 협찬은 광고영상 프로젝트로 (사용자 결정 261103)
 const dealProject = d => d.project || DEAL_PROJECT;
+// 무시 = 답하지 않고 넘긴 제안 (261214 사장님 "무시 도 하나 만들어줘") — 월별 그래프·성사 비율에선 뺌
 // 거절 = 내가 거절, 협상결렬 = 상대가 거절·탈락·답 없음 (261103 '미선정' → 261105 이름 바꿈, 사용자 요청 — 예전 '미선정' 값도 협상결렬로 보임)
 const DEAL_LABEL = { '거절': '거절(내가)', '미선정': '협상결렬', '단순인사': '기타' };   // 단순인사 → '기타'로 보임 (261125)
 const dealLabel = st => DEAL_LABEL[st] || st;
-const DEAL_COLOR = { '제안 수신': '#e05591', '회신대기': '#2f80ed', '협상중': '#d4a017', '진행중': '#2d8f4c', '콘티 컨펌중': '#7048e8', '영상 컨펌중': '#9c36b5', '업로드 예정': '#1c7ed6', '입금대기': '#0b7285', '종결': '#868e96', '협상결렬': '#8e44ad', '미선정': '#8e44ad', '거절': '#d93025', '단순인사': '#bdbdbd' };
+const DEAL_COLOR = { '제안 수신': '#e05591', '회신대기': '#2f80ed', '협상중': '#d4a017', '진행중': '#2d8f4c', '콘티 컨펌중': '#7048e8', '영상 컨펌중': '#9c36b5', '업로드 예정': '#1c7ed6', '입금대기': '#0b7285', '종결': '#868e96', '협상결렬': '#8e44ad', '미선정': '#8e44ad', '거절': '#d93025', '무시': '#a1887f', '단순인사': '#bdbdbd' };
 const DEAL_KINDS = ['인바운드', '아웃바운드', '이벤트'];
 // 협찬을 거르는 프로젝트: 고른 프로젝트에 협찬이 하나라도 있을 때만(광고영상 등). 협찬이 없는 프로젝트(블로그 등)를 골라 둔 채 협찬 탭을 열면 0건으로 보이던 문제 (사용자 261126 '이거 또 왜 없어')
 const dealPf = () => { const pf = curPf(); return pf && (S.data.deals || []).some(d => dealProject(d) === pf) ? pf : ''; };
@@ -1547,11 +1548,11 @@ function dealsHtml() {
   const all = (S.data.deals || []).filter(d => !DEAL_CLOSED.includes(d.status) && (!dealPf() || dealProject(d) === dealPf()));
   const tf = `<div class="pfbar dealtype">${[['', '전체'], ...DEAL_TYPES.map(t => [t, t])].map(([v, l]) => `<button class="pf${(S.dealType || '') === v ? ' on' : ''}" data-act="dealtype" data-id="${v}">${l} <b>${v ? all.filter(d => d.type === v).length : all.length}</b></button>`).join('')}</div>`;
   const sf = dealStChips(openAll, DEAL_STATUS_PICK.filter(k => !DEAL_CLOSED.includes(k)), S.dealSt, 'dealst');
-  const cf = dealStChips(closedAll, ['종결', '협상결렬', '거절', '단순인사'], S.dealCSt, 'dealcst');
+  const cf = dealStChips(closedAll, ['종결', '협상결렬', '거절', '무시', '단순인사'], S.dealCSt, 'dealcst');
   // 달별: 제안 받은 날(received) 기준, 최근 달부터 — updated_at은 보관할 때 한꺼번에 바뀌어 못 씀
   const recv = d => (d.received || ymdOf(d.created_at || '') || '').slice(0, 10);
   const groups = []; let cur = null;
-  const CRANK = ['종결', '협상결렬', '거절', '단순인사'];   // 달 안에서 종결 → 협상결렬 → 거절 → 기타, 같은 상태는 최근 먼저 (사용자 261125)
+  const CRANK = ['종결', '협상결렬', '거절', '무시', '단순인사'];   // 달 안에서 종결 → 협상결렬 → 거절 → 무시 → 기타, 같은 상태는 최근 먼저 (사용자 261125)
   const cr = d => { const i = CRANK.indexOf(dealStKey(d.status)); return i < 0 ? 9 : i; };
   closed.slice().sort((x, y) => recv(y).slice(0, 7).localeCompare(recv(x).slice(0, 7)) || cr(x) - cr(y) || recv(y).localeCompare(recv(x))).forEach(d => { const ym = recv(d).slice(0, 7) || '날짜 없음'; if (!cur || cur.ym !== ym) groups.push(cur = { ym, list: [] }); cur.list.push(d); });
   const ymLabel = ym => /^\d{4}-\d{2}$/.test(ym) ? `${ym.slice(2, 4)}년 ${Number(ym.slice(5))}월` : ym;
@@ -1561,7 +1562,7 @@ function dealsHtml() {
     <div class="col-h"><h2>🤝 광고·협찬·공구 <span class="n">${openAll.length}건 진행</span></h2><button class="btn small" data-act="new-deal">+ 추가</button></div>${tf}${sf}
     ${open.length ? `<div class="deal-grid">${open.map(dealCardHtml).join('')}</div>` : '<div class="empty">진행 중인 협찬 없음</div>'}
     ${chart}
-    <details class="later"${S.openDeals ? ' open' : ''} id="closed-deals"><summary>끝난 것 ${closedAll.length}건${S.dealArch === undefined ? '+' : ''} (종결·협상결렬·거절)</summary>
+    <details class="later"${S.openDeals ? ' open' : ''} id="closed-deals"><summary>끝난 것 ${closedAll.length}건${S.dealArch === undefined ? '+' : ''} (종결·협상결렬·거절·무시)</summary>
       ${cf}${closedBody}</details>
   </div>`;
 }
@@ -1569,7 +1570,7 @@ function dealsHtml() {
 //  노란 선 = 진행 중+종결 건수(작은 각진 칸에 'N건'), 월 밑 = 성사 비율
 function dealChartHtml(list, recv) {
   const GR = ['진행 중', '종결', '협상결렬', '거절'], LAB = { '거절': '거절(내가)' }, BH = 130;
-  const gOf = d => { const k = dealStKey(d.status || ''); return k === '단순인사' ? null : DEAL_CLOSED.includes(k) ? k : '진행 중'; };
+  const gOf = d => { const k = dealStKey(d.status || ''); return k === '단순인사' || k === '무시' ? null : DEAL_CLOSED.includes(k) ? k : '진행 중'; };
   const months = []; for (let i = 5; i >= 0; i--) months.push(addMonth(kstToday().slice(0, 7), -i));
   const cnt = {}; months.forEach(m => cnt[m] = {});
   list.forEach(d => { const g = gOf(d); if (!g) return; const ym = recv(d).slice(0, 7); if (cnt[ym]) cnt[ym][g] = (cnt[ym][g] || 0) + 1; });
@@ -1620,7 +1621,7 @@ function openDealSheet(id) {
       const company = v('#d-company'); if (!company) { bg.querySelector('#d-company').focus(); return; }
       const f = { company, status: st.status, kind: st.kind, type: st.type, product: v('#d-product'), terms: v('#d-terms'), due: v('#d-due'), received: v('#d-received'), uploaded: v('#d-uploaded'), paid: v('#d-paid'), memo: bg.querySelector('#d-memo').value.trim(), gmail: v('#d-gmail') };
       // 날짜를 넣으면 상태 자동: 입금된 날 → 종결, 업로드한 날 → 광고·공구 입금대기 / 협찬(제품만) 종결 (진행 중일 때만)
-      if (f.paid && !['협상결렬', '미선정', '거절', '단순인사'].includes(f.status)) f.status = '종결';
+      if (f.paid && !['협상결렬', '미선정', '거절', '무시', '단순인사'].includes(f.status)) f.status = '종결';
       else if (f.uploaded && ['진행중', '콘티 컨펌중', '영상 컨펌중', '업로드 예정', '협상중', '회신대기', '제안 수신'].includes(f.status)) f.status = f.type === '협찬' ? '종결' : '입금대기';
       if (d && d.review === 'pending') f.review = '';   // 사용자가 열어 저장 = 확인함
       closeSheet();
