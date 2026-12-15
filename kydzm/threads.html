@@ -479,6 +479,8 @@ function normalizeConfig(c) {
     // 하루 자동 답글 상한 (0 = 끔) — 관리 화면에서 저장해도 그대로 유지 (단계적 재개 261102)
     // 3일마다 링크 글 자리 (post.py link_day와 같게, 261207)
     link_every: Number(c.link_every || 0), link_hour: hh(c.link_hour || '20'), link_from: String(c.link_from || ''),
+    // 하루 게시 개수·시간 랜덤 (post.py day_plan과 같게, 사용자 261216)
+    daily: c.daily && typeof c.daily === 'object' ? c.daily : null,
     ...(c.auto_per_day !== undefined ? { auto_per_day: Number(c.auto_per_day) } : {}) };
 }
 // post.py want_kind / choose / plan과 같은 계산
@@ -589,10 +591,34 @@ function buildPost(p) {
 }
 
 // 예정 시각 — post.py upcoming_slots()와 같은 계산. 문제 있는 글은 건너뛰고 다음 글이 그 시각을 씀
+// post.py _h32와 같은 계산 — 날짜 키로 정해지는 고정 난수
+function h32(text) {
+  let h = 0;
+  for (const ch of text) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+  h ^= h >>> 16; h = Math.imul(h, 0x85EBCA6B) >>> 0;
+  h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+// post.py day_plan과 같게 — 그날 쓸 자리 {HH: 시작 분}. daily 없으면 hours 전부 정각
+function dayPlan(ds) {
+  const c = S.config, d = c.daily, out = {};
+  if (!d || ds < String(d.from || '')) { c.hours.forEach(h => { out[h] = +h * 60; }); return out; }
+  const lo = +(d.min || c.hours.length), hi = +(d.max || c.hours.length);
+  const n = lo + h32(ds + '|n') % Math.max(1, hi - lo + 1);
+  const keep = d.keep || [];
+  const must = c.hours.filter(h => keep.includes(h) || linkDay(`${ds} ${h}`));
+  const rest = c.hours.filter(h => !must.includes(h)).sort((a, b) => h32(`${ds}|${a}|pick`) - h32(`${ds}|${b}|pick`));
+  [...must, ...rest.slice(0, Math.max(0, n - must.length))].sort().forEach(h => {
+    const [a, b] = (d.shift || {})[h] || [0, 0];
+    out[h] = +h * 60 + +a + h32(`${ds}|${h}|min`) % (+b - +a + 1);
+  });
+  return out;
+}
 function currentSlotKey(now) {
-  const h = now.getUTCHours();   // now는 KST로 옮긴 Date
-  const due = S.config.hours.filter(x => h - +x >= 0 && h - +x < 3);   // post.py DUE_WINDOW_HOURS와 같게
-  return due.length ? `${now.toISOString().slice(0, 10)} ${due[due.length - 1]}` : null;
+  const ds = now.toISOString().slice(0, 10), m = now.getUTCHours() * 60 + now.getUTCMinutes();   // now는 KST로 옮긴 Date
+  const win = S.config.daily && ds >= String(S.config.daily.from || '') ? 120 : 180;   // post.py current_slot과 같게
+  const due = Object.entries(dayPlan(ds)).sort((x, y) => x[1] - y[1]).filter(([, st]) => m - st >= 0 && m - st < win);
+  return due.length ? `${ds} ${due[due.length - 1][0]}` : null;
 }
 function upcomingSlots(n) {
   const now = new Date(Date.now() + 9 * 3600e3);
@@ -603,10 +629,11 @@ function upcomingSlots(n) {
   for (let i = 0; out.length < n && i < 400; i++) {
     const ds = addDays(today, i);
     if (!S.config.weekdays.includes(weekdayOf(ds))) continue;
-    for (const h of S.config.hours) {
+    const nm = now.getUTCHours() * 60 + now.getUTCMinutes();
+    for (const [h, st] of Object.entries(dayPlan(ds)).sort((x, y) => x[1] - y[1])) {
       const key = `${ds} ${h}`;
       if (used.has(key)) continue;
-      if (i > 0 || +h > now.getUTCHours() || key === cur) out.push(key);
+      if (i > 0 || st > nm || key === cur) out.push(key);
       if (out.length >= n) break;
     }
   }
@@ -637,6 +664,9 @@ function fmtSlot(key) {
   const [ds, h] = key.split(' ');
   const today = kstToday();
   const rel = ds === today ? '오늘' : ds === addDays(today, 1) ? '내일' : `${fmtMD(ds)}(${WD[weekdayOf(ds)]})`;
+  // 랜덤 게시(daily)면 계획 시각까지 (예: 오늘 21:46쯤) — 지난 글 표시도 같은 키라 계획에 있으면 그 시각
+  const st = S.config.daily && ds >= String(S.config.daily.from || '') && /^\d\d$/.test(h || '') ? dayPlan(ds)[h] : undefined;
+  if (st !== undefined) return `${rel} ${String(Math.floor(st / 60)).padStart(2, '0')}:${String(st % 60).padStart(2, '0')}쯤`;
   return `${rel} ${h}시`;
 }
 
@@ -894,7 +924,7 @@ function renderList() {
       <div class="sum">대기 <b>${pending.length}</b>개${first ? ` · 다음 글 <b>${esc(fmtSlot(sched[first.id]))}</b>` : ''}${last ? ` · ${fmtSlot(last)}까지 예약` : ''}${noLink ? ` · 손볼 글 <b style="color:var(--warning)">${noLink}</b>개` : ''}</div>
       <span class="row"><button class="btn small" id="add-post">+ 글 추가</button>
         <details class="more-menu"><summary class="btn small ghost" title="한꺼번에 바꾸기">한꺼번에 ▾</summary><div class="menu-pop">
-          <div class="small">하루 ${S.config.hours.length + 1}개 — ${+S.config.deal_hour}시 특가 · ${S.config.hours.map(h => `${+h}시 ${KIND_LABEL[S.config.kinds[h] || '']}`).join(' · ')}</div>
+          <div class="small">${S.config.daily ? `하루 ${S.config.daily.min}~${S.config.daily.max}개 · 시각 랜덤 — ` : `하루 ${S.config.hours.length + 1}개 — ${+S.config.deal_hour}시 특가 · `}${S.config.hours.map(h => `${+h}시 ${KIND_LABEL[S.config.kinds[h] || '']}`).join(' · ')}</div>
           ${drafts ? `<button class="btn small ghost" id="confirm-drafts">초안 ${drafts}개 모두 대기로</button>` : ''}${waitingN ? `<button class="btn small ghost" id="to-drafts">대기 ${waitingN}개 모두 초안으로</button>` : ''}
         </div></details></span>
     </div>
