@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/home/user/cupas"
+    ],
+    "allow": [
+      "Read(//home/user/cupas/**)",
+      "Edit(//home/user/cupas/**)",
+      "Bash(git -C /home/user/cupas *)"
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "/home/user/cupas는 사용자 본인의 비공개 저장소(cupas)이고, 운영판 board.json·state 파일을 Claude가 읽고 고치고 main에 올리는 것은 사용자가 맡긴 정해진 작업이다."
+    ]
+  }
+}
