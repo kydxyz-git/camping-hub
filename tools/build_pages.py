@@ -44,6 +44,12 @@ PERSON = {'@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/#
 # 배지 색 (CLAUDE.md UI 규칙과 같게)
 SELLER_COLOR = {'쿠팡': '#ee2c4d', '컬리': '#5f0080', '네이버': '#03C75A', '알리': '#FF4747', '테무': '#FF6A00'}
 BOOK_COLOR = {'그래가 파트너스': '#1a1a1a', '네이버': '#03C75A', '캠핏': '#2D8F4C', '땡큐캠핑': '#FF6B2C'}
+# 시리즈를 옮긴 영상의 예전 주소 → 회차 id. 예전 주소(검색·공유 링크)로 들어오면 새 주소로 넘긴다 (261216 '겨울 장박 이야기'를 장비소개에서 떼어 냄)
+MOVED_EPS = {
+    '장비소개/쉘터-안팎-온도-직접-재봤어요': 'ep_5192d24fc5',
+    '장비소개/화목난로-관리-꿀템-4가지': 'ep_3b7a9dbe16',
+    '장비소개/장박용품-소개-쉘터편': 'ep_4200d1ae4c',
+}
 MARK_START = '<!-- PRERENDER:START (tools/build_pages.py 자동 생성 — 직접 수정 금지) -->'
 MARK_END = '<!-- PRERENDER:END -->'
 
@@ -799,6 +805,16 @@ def main():
             if x['id'] in es[s['id']]:
                 write(f"series/{ss[s['id']]}/{es[s['id']][x['id']]}/index.html", ep_page(
                     s, ss[s['id']], x, es[s['id']][x['id']], stories[x['id']], eps_of[s['id']], es[s['id']], camps_by_id, cs))
+
+    # 옮긴 영상의 예전 주소 → 새 주소로 바로 이동 (sitemap에는 새 주소만)
+    new_url = {x['id']: ep_url(ss[s['id']], es[s['id']][x['id']]) for s in series for x in eps_of[s['id']] if x['id'] in es[s['id']]}
+    for old, ep_id in MOVED_EPS.items():
+        to = new_url.get(ep_id)
+        if to and not os.path.exists(os.path.join(ROOT, 'series', *old.split('/'))):
+            write(f'series/{old}/index.html',
+                  '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>옮긴 글 | ' + BRAND + '</title>'
+                  f'<link rel="canonical" href="{e(to)}"><meta http-equiv="refresh" content="0;url={e(to)}"></head>'
+                  f'<body><p>옮긴 글입니다. <a href="{e(to)}">새 주소로 가기</a></p></body></html>\n')
 
     region_order = ['경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주']
     region_order += [r for r in by_region if r not in region_order]

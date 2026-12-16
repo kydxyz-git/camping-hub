@@ -2821,6 +2821,7 @@ const SERIES_SLUG_PREFIX = {
   '캠핑꿀팁':                  'tips',
   '또 해먹고 싶은 캠핑 음식':  'foods',
   '장비소개':                  'items',
+  '겨울 장박 이야기':           'winter-stay',
 };
 
 function getSeriesSlug(seriesName, ep) {
@@ -6755,7 +6756,7 @@ function renderSeriesList() {
             </div>
             ${(s.sort === 'random') ? `<div class="series-sort-note m-hide">🎲 메인 사이트에서는 매 페이지 로드마다 다른 순서로 보입니다 (admin은 입력 순서)<br>✨ 최근 7일 이내 신규 EP는 항상 상위에 노출됩니다</div>` : ''}
             <div class="ep-sortable" data-ep-sortable="${si}">
-              ${(() => { const L = getSortedEpsForAdmin(s), eSt = ep => (s.id && ep.id && siteStatOf([`/series/${s.id}/${ep.id}`])) || { view: 0, click: 0 };
+              ${(() => { const L = getSortedEpsForAdmin(s), eSt = ep => (s.id && ep.id && siteStatOf(epStatPaths(s, ep))) || { view: 0, click: 0 };
                   return _seriesSiteSort && cache.siteStats ? [...L].sort((a, b) => eSt(b.ep).click - eSt(a.ep).click || eSt(b.ep).view - eSt(a.ep).view) : L; })().map(({ ep, ei }) => {
                 const epPub = ep.published !== false;
                 const isManual = (s.sort || 'ep_desc') === 'manual' && !_seriesSiteSort;
@@ -6765,7 +6766,7 @@ function renderSeriesList() {
                   <a class="series-ep-link" href="#series/${si}/${ei}">
                     ${ep.thumb ? `<img class="series-ep-thumb" src="../${escapeHtml(ep.thumb.replace(/^\.\//, ''))}" alt="" loading="lazy">` : '<span class="series-ep-thumb"></span>'}
                     <span class="series-ep-num">${epLabelOf(ep)}</span>
-                    <span class="series-ep-title">${escapeHtml(ep.title)}</span><span class="series-ep-meta">${igPostDate(ep.url) ? `<span class="series-ep-date" title="인스타에 올린 날 (게시물 주소로 계산)">${igPostDate(ep.url)}</span>` : ''}${s.id && ep.id ? siteChip(siteStatOf([`/series/${s.id}/${ep.id}`])) : ''}</span>
+                    <span class="series-ep-title">${escapeHtml(ep.title)}</span><span class="series-ep-meta">${igPostDate(ep.url) ? `<span class="series-ep-date" title="인스타에 올린 날 (게시물 주소로 계산)">${igPostDate(ep.url)}</span>` : ''}${s.id && ep.id ? siteChip(siteStatOf(epStatPaths(s, ep))) : ''}</span>
                   </a>
                   ${toggleHtml(epPub, `data-ep-toggle="${si}-${ei}"`)}
                   <a class="series-ep-arrow" href="#series/${si}/${ei}">›</a>
@@ -8079,6 +8080,8 @@ function siteStats30(s) {
   return { pages, clicks, from: days[0] || '', to: days[days.length - 1] || '' };
 }
 // paths: 정확히 같은 경로들 / prefix: 이 문자열로 시작하는 경로 전부 (시리즈 전체)
+// 261216 장비소개에서 '겨울 장박 이야기'로 옮긴 회차는 예전 시리즈 주소로 쌓인 기록도 같이 센다
+const epStatPaths = (s, ep) => [`/series/${s.id}/${ep.id}`].concat(s.id === 'series_5d2c8e14b7' ? [`/series/series_873cdcaf61/${ep.id}`] : []);
 function siteStatOf(paths, prefix) {
   const s = cache.siteStats; if (!s) return null;
   const hit = k => paths.includes(k) || (prefix && k.startsWith(prefix));
