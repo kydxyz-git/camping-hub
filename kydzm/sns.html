@@ -40,13 +40,18 @@
   .chip span { display:block; font-size:12px; color:var(--muted); }
   .chip b { display:block; font-size:14px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; }
   .chip em { font-style:normal; font-size:12px; line-height:1.4; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; }
+  .chip u { display:none; }   /* 휴대폰 날짜 칸에 넣는 짧은 이름 */
   .done { background:var(--soft); } .book { background:var(--success-soft); } .next { border:1px dashed var(--muted) !important; }
   .leg .done { border:1px solid var(--line-strong); } .leg .book { border:1px solid var(--success); }
   .picked { display:none; }
   .banner { padding:10px 12px; border-radius:10px; background:var(--danger-soft); color:var(--danger); }
   @media (max-width:600px) { .wrap { padding:10px 12px 60px; } .it { grid-template-columns:78px minmax(0,1fr); gap:10px; }
-    .cal { gap:3px; } .cal .day { min-height:54px; padding:4px 3px; align-items:center; cursor:pointer; } .cal .day.pick { background:var(--soft); }
-    .cal .chip { width:100%; height:12px; padding:0; border-radius:4px; pointer-events:none; } .cal .chip > * { display:none; } .cal .chip.book { background:var(--success); } .cal .chip.done { background:var(--muted); }
+    .wrap { padding-left:6px; padding-right:6px; }
+    .cal { gap:2px; } .cal .day { min-height:84px; padding:3px 2px; gap:2px; border-radius:7px; cursor:pointer; } .cal .day.pick { background:var(--soft); } .cal .dn { text-align:center; padding:0; }
+    /* 색 막대만으로는 글이 구분 안 됨(사용자 261216) → 칸 안에 글 이름 */
+    .cal .chip { padding:3px 2px; border-radius:5px; pointer-events:none; } .cal .chip > * { display:none; }
+    .cal .chip u { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; text-decoration:none; font-size:11px; font-weight:600; line-height:1.3; letter-spacing:-.04em; word-break:break-all; text-align:center; }
+    .cal .chip.done { border-color:var(--line-strong); } .cal .chip.book { border-color:var(--success); }
     .picked { display:block; } .picked .chip { margin-bottom:8px; padding:10px 12px; } .picked .chip b { font-size:16px; } .picked .chip em { font-size:14px; -webkit-line-clamp:4; } .leg { margin-left:0; } .leg i:first-child { margin-left:0; } }
 </style>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
@@ -90,7 +95,7 @@ function calendar(b, posted) {
   let d = today; b.next.forEach((x, i) => { do d = addDay(d, 1); while (by[d]); put(d, { k: 'next', t: x.title, tm: `추천 ${i + 1}` }); });
   const ym = YM || today.slice(0, 7), first = ym + '-01', start = addDay(first, -new Date(first + 'T00:00Z').getUTCDay());
   const nextM = addDay(first, 31).slice(0, 7) === ym ? addDay(first, 32).slice(0, 7) : addDay(first, 31).slice(0, 7), n = Math.ceil((new Date(nextM + '-01T00:00Z') - new Date(start + 'T00:00Z')) / 864e5 / 7) * 7;
-  const chip = x => { const [h, ...r] = x.t.split('|'), tag = x.u ? 'a' : 'div'; return `<${tag} class="chip ${x.k}"${x.u ? ` href="${web(x.u)}" target="_blank" rel="noopener"` : ''} title="${esc(x.t)}"><span>${esc(x.tm)}</span><b>${esc(h.trim())}</b><em>${esc(r.join('|').trim())}</em></${tag}>`; };
+  const chip = x => { const [h, ...r] = x.t.split('|'), tag = x.u ? 'a' : 'div'; return `<${tag} class="chip ${x.k}"${x.u ? ` href="${web(x.u)}" target="_blank" rel="noopener"` : ''} title="${esc(x.t)}"><span>${esc(x.tm)}</span><b>${esc(h.trim())}</b><u>${esc(h.trim().replace(/^20\d\d년?\s+/, '').replace(/\s+(\d+월|신청|기간).*$/, '').replace(/\s*(후기|추천)$/, ''))}</u><em>${esc(r.join('|').trim())}</em></${tag}>`; };
   const pick = by[PICK] ? PICK : by[today] ? today : '';
   return `<div class="cal-head"><button class="cal-nav" data-m="${addDay(first, -1).slice(0, 7)}" aria-label="이전 달">‹</button><span class="ttl">${+ym.slice(0, 4)}년 ${+ym.slice(5)}월</span><button class="cal-nav" data-m="${nextM}" aria-label="다음 달">›</button>${ym === today.slice(0, 7) ? '' : `<button class="cal-nav" data-m="${today.slice(0, 7)}">오늘</button>`}
     <span class="leg"><i class="done"></i>올린 글 <i class="book"></i>예약한 글 <i class="next"></i>추천 순서(날짜 미정)</span></div>
