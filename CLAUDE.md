@@ -40,7 +40,7 @@ PC 대화와 클라우드 대화는 기억을 공유하지 않는다. **[docs/wo
 
 ## 관리 화면 admin (자세히 `docs/admin.md`)
 
-- 화면: 대시보드 `index.html` · 운영판 `board.html` · 스레드 `threads.html` · 인스타 `mutuals.html` · 유튜브 `youtube.html` · 링크 점검 `links.html` · 성과 분석 `insights.html` · 딜 보드 `deals.html` · 콘티 `conti.html` · 운영 지도 `pipeline.html` · `camp-live.html`. 모든 화면은 `lib/theme.css` + `lib/nav.js`(메뉴는 nav.js MENU 한 곳, 색은 theme.css 변수 — #fff·#1a1a1a 직접 X).
+- 화면: 대시보드 `index.html` · 운영판 `board.html` · 스레드 `threads.html` · 인스타 `mutuals.html` · 유튜브 `youtube.html` · 블로그 2개·시말서 쓰레드 `sns.html`(보기만) · 링크 점검 `links.html` · 성과 분석 `insights.html` · 딜 보드 `deals.html` · 콘티 `conti.html` · 운영 지도 `pipeline.html` · `camp-live.html`. 모든 화면은 `lib/theme.css` + `lib/nav.js`(메뉴는 nav.js MENU 한 곳, 색은 theme.css 변수 — #fff·#1a1a1a 직접 X).
 - **비공개 데이터는 cupas에만**(운영판·협찬·예약 글·쿠팡 링크·수익·리포트 숫자·인스타 계정 이름) — 이 공개 저장소에 넣지 않음. cupas 토큰은 localStorage `kydz_cupas_gh_token`.
 - 인증: GitHub PAT는 브라우저 localStorage에만. **토큰·시크릿 커밋 절대 금지.** `PASSWORD_HASH`를 바꾸면 index·threads·insights·camp-live·board·mutuals.html 같이.
 - 저장(`ghCommitTree`)은 최신 `data/*.json`을 읽어 `id` 기준 3-way 병합 — 이 경로를 우회하지 말 것. 캠핑장 폼은 폼에 없는 필드를 보존 — 지우지 말 것.

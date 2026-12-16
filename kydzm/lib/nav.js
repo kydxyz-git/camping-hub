@@ -118,10 +118,26 @@
       if (viewFn && !st.knLayer && !st.knPage && st.knView !== undefined) viewFn(st.knView);
     });
   })();
+  // 두 번째 블로그 이름은 공개 코드에 안 쓰고 비공개 자료(state/blog_desk.json)에서 한 번 읽어 이 브라우저에 적어 둠
+  function blog2Name() { try { return localStorage.getItem('kydz_blog2_menu') || '두 번째'; } catch (e) { return '두 번째'; } }
+  api.setBlog2 = name => {
+    if (!name || name === blog2Name()) return;
+    try { localStorage.setItem('kydz_blog2_menu', name); } catch (e) {}
+    MENU.forEach(g => g[2].forEach(it => { if (it[0] === 'sns.html?v=blog2') it[2] = '블로그 ' + name; }));
+    if (mounted) { renderSide(); renderBar(); }
+  };
+  function loadBlog2() {
+    let t = ''; try { if (localStorage.getItem('kydz_blog2_menu')) return; t = localStorage.getItem('kydz_cupas_gh_token') || ''; } catch (e) {}
+    if (t) fetch('https://api.github.com/repos/kydxyz-git/cupas/contents/state/blog_desk.json?ref=main', { knQuiet: true, headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github.raw' } })
+      .then(x => x.ok ? x.json() : null).then(d => d && api.setBlog2((Object.values(d.blogs)[1] || {}).menu)).catch(() => {});
+  }
   const MENU = [
     ['📌', '업무 관리', [['board.html', '📋', '운영판'], ['board.html?tab=posts', '📅', '올린 글 달력'], ['board.html?tab=autos', '⏰', '자동화'], ['board.html?tab=conns', '🔌', '연결']]],
     ['🎬', '콘텐츠 관리', [['./#series', '🎬', '시리즈 EP'], ['./#camps', '🏕', '캠핑장'], ['./#foods', '🍖', '음식'], ['./#items', '🛠', '장비'], ['links.html', '🔗', '링크 점검']]],
-    ['📱', 'SNS 관리', [['mutuals.html', '📸', '인스타 공대남자'], ['mutuals.html?acct=simalseo', '📸', '인스타 시말서'], ['threads.html', '🧵', '스레드'], ['youtube.html', '📺', '유튜브']]],
+    ['📱', 'SNS 관리', [['youtube.html', '📺', '유튜브 AI시말서'],   // 순서·구분선 (사용자 261216 '저 메뉴 추가하자' → '저렇게 하되 구분 선 좀'): 넷째 칸 true = 앞에 선
+      ['mutuals.html', '📸', '인스타 공대남자', true], ['mutuals.html?acct=simalseo', '📸', '인스타 AI시말서'],
+      ['threads.html', '🧵', '쓰레드 캠린이', true], ['sns.html?v=threads', '🧵', '쓰레드 AI시말서'],
+      ['sns.html?v=blog', '📝', '블로그 공대남자', true], ['sns.html?v=blog2', '📝', '블로그 ' + blog2Name()]]],
     ['🔥', '딜보드 관리', [['deals.html', '🔥', '딜 보드']]],
     ['📈', '성과 분석', [['./#stats', '📊', '홈페이지 통계'], ['./#gsc', '🌐', '구글 검색'], ['./#coupang', '🛒', '쿠팡'], ['./#naver', '🟢', '네이버'], ['insights.html', '📈', '분석 카드']]],   // 순서 (사용자 261126)
     ['🧰', '기타', [['pipeline.html', '🗺️', '운영 지도'], ['camp-live.html', '🏕️', '캠핑사이트'], ['conti.html', '🎞', '콘티 보드']]],
@@ -160,6 +176,7 @@
   .kn-side .kn-grp a{padding:6px 8px;font-size:14px}
   .kn-side .kn-grp .ic{width:18px;font-size:14px}
   .kn-side .kn-home{font-size:15px}
+  .kn-hr{border:0;border-top:1px solid var(--kn-line);margin:5px 8px}
   .kn-side .ic{width:20px;text-align:center;flex:none}
   .kn-shade{position:fixed;inset:0;z-index:9099;background:rgba(0,0,0,.35);display:none}
   @media (max-width:759px){.kn-side{transform:translateX(-105%);transition:transform .2s;width:260px;visibility:hidden} .kn-side.on{transform:none;visibility:visible;box-shadow:4px 0 20px rgba(0,0,0,.25)} .kn-shade.on{display:block}}
@@ -207,7 +224,7 @@
     const w = where();
     side.innerHTML = `<a class="kn-home ${w ? '' : 'cur'}" href="./"><span class="ic">🏠</span>대시보드</a>` +
       MENU.map(([gi, g, items], i) => `<div class="kn-g">${esc(g)}</div><div class="kn-grp">` + items.map(it =>
-        `<a href="${esc(it[0])}" class="${w && w[1] === it ? 'cur' : ''}"><span class="ic">${it[1]}</span>${esc(it[2])}</a>`).join('') + '</div>').join('');
+        `${it[3] ? '<hr class="kn-hr">' : ''}<a href="${esc(it[0])}" class="${w && w[1] === it ? 'cur' : ''}"><span class="ic">${it[1]}</span>${esc(it[2])}</a>`).join('') + '</div>').join('');
     side.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { layer = null; side.classList.remove('on'); shade.classList.remove('on'); }));
     if (foot.children.length) side.appendChild(foot);
   }
@@ -245,7 +262,7 @@
     const was = btn.classList.contains('open'); closeDD(); if (was) return;
     const w = where(); let html = '';
     if (lv === 0 || lv === 1) html = MENU.map((g, i) => `<a href="${esc(g[2][0][0])}" class="${w && w[0] === i ? 'cur' : ''}"><i class="kn-ic">${g[0]}</i>${esc(g[1])}</a>`).join('') + (lv === 1 ? '<a href="./"><i class="kn-ic">🏠</i>대시보드</a>' : '');
-    else if (lv === 2) html = MENU[w[0]][2].map(it => `<a href="${esc(it[0])}" class="${w[1] === it ? 'cur' : ''}"><i class="kn-ic">${it[1]}</i>${esc(it[2])}</a>`).join('');
+    else if (lv === 2) html = MENU[w[0]][2].map(it => `${it[3] ? '<hr class="kn-hr">' : ''}<a href="${esc(it[0])}" class="${w[1] === it ? 'cur' : ''}"><i class="kn-ic">${it[1]}</i>${esc(it[2])}</a>`).join('');
     else if (lv === 3 && sub) html = sub.items.map(x => `<button data-k="${esc(x.key)}" class="${x.key === sub.cur ? 'cur' : ''}">${esc(x.label)}</button>`).join('');
     dd = document.createElement('div'); dd.className = 'kn-dd'; dd.innerHTML = html; pushLayer('dd');
     document.body.appendChild(dd); btn.classList.add('open');
@@ -285,7 +302,7 @@
     tb.classList.add('kn-topbar-gone');
   }
   const mount = () => {
-    renderSide(); renderBar();
+    renderSide(); renderBar(); loadBlog2();
     document.body.prepend(bar); document.body.appendChild(shade); document.body.appendChild(side);
     // 예전 '← 관리자 홈'·'대시보드' 링크 숨김 (🏠·왼쪽 메뉴가 같은 일)
     document.querySelectorAll('a').forEach(a => {
