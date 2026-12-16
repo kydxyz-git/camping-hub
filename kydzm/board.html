@@ -359,7 +359,7 @@
   .pchip.mini.pk-fb { border-color: #1877f2; } .pchip.mini.pk-blog { border-color: #03c75a; } .pchip.mini.pk-clip { border-color: #ff8a00; } .pchip.mini.pk-tt { border-color: #888; }
   .pchip .k { font-weight: 700; white-space: nowrap; } .pchip .k .tm { font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; } .pchip .tm-m { display: none; }
   .sp { color: #2d8f4c; font-weight: 800; }
-  .igs-tag { display: inline-block; flex: none; font-size: 11px; font-weight: 800; line-height: 1.4; padding: 0 5px; margin-right: 4px; border-radius: 5px; background: #7b3fe4; color: #fff; }
+  .igs-tag { display: inline-block; flex: none; font-size: 11px; font-weight: 800; line-height: 1.4; padding: 0 5px; margin-right: 4px; border-radius: 5px; background: #7b3fe4; color: #fff; } .igs-tag.b2 { background: #03854a; }
   /* 올린 글 달력 — 플랫폼 3색만 (사용자 261117: 릴스·피드·롱폼·쇼츠 구분 말고 인스타/블로그/유튜브) */
   .ptype-ig { background: #7b3fe4; } .ptype-blog { background: #03c75a; } .ptype-yt { background: #ff0000; } .ptype-clip { background: #ff8a00; } .ptype-fb { background: #1877f2; } .ptype-tt { background: #111; }
   .pchip.pk-ig { background: rgba(123,63,228,.16); } .pchip.pk-blog { background: rgba(3,199,90,.16); } .pchip.pk-yt { background: rgba(255,0,0,.13); } .pchip.pk-clip { background: rgba(255,138,0,.18); } .pchip.pk-fb { background: rgba(24,119,242,.15); } .pchip.pk-tt { background: rgba(120,120,120,.18); }
@@ -1124,12 +1124,14 @@ async function loadThumbs(ym) {
   try { S.thumbs[ym] = ((await readBlobJsonCached(`state/thumbs/${ym}.json`)) || {}).items || {}; } catch (e) { S.thumbs[ym] = {}; }
   renderSoon();
 }
+const postsSig = () => Object.entries(S.files || {}).filter(([p]) => /^state\/((aisimalseo_ig|ig|yt|fb|tiktok|clip|blog2)_posts\.json|thumbs\/\d{4}-\d\d\.json)$/.test(p)).map(x => x[1]).join();
 async function loadPosts() {
-  if (S.postsLoading) return; S.postsLoading = true;
+  if (S.postsLoading) return; S.postsLoading = true; S.postsSig = postsSig();
   try {
     // 파일들을 한꺼번에 받음 (예전엔 하나씩 차례로)
     const f = S.files || {};
-    const [igs, aj, igp, igm, yt, fb, tt, clip, blogJ, blogMd] = await Promise.all([
+    const [b2, igs, aj, igp, igm, yt, fb, tt, clip, blogJ, blogMd] = await Promise.all([
+      readBlobJsonCached('state/blog2_posts.json').catch(() => null),
       readBlobJsonCached('state/aisimalseo_ig_posts.json').catch(() => null), readBlobJsonCached('state/automations.json').catch(() => null),
       readBlobJsonCached('state/ig_posts.json'), f['state/ig_posts.json'] ? null : readBlobJsonCached('state/ig_media.json'),
       readBlobJsonCached('state/yt_posts.json'), readBlobJsonCached('state/fb_posts.json'),
@@ -1146,6 +1148,8 @@ async function loadPosts() {
     posts.forEach(p => { p.src = 'ig'; });
     ((igs || {}).posts || []).forEach(p => posts.push({ ...p, src: 'igs' }));   // 시말서 인스타 — 본계정과 파일 따로 (사용자 261216 '계정 선택 화면을 만들어 / 달력 SNS 관리 모두')
     S.postAccts = ((aj || {}).accounts || []).filter(a => POST_ACCT_IDS.includes(a.id));
+    // 두 번째 블로그: cupas state/blog2_posts.json(ig-media 액션이 04·12시 RSS) — 탭 이름·짧은 이름도 그 파일 account에서 (사용자 261216 '이것도 올린 글 달력에 넣어줘')
+    if (b2 && b2.account) { S.blog2 = b2.account; S.postAccts.push(b2.account); (b2.posts || []).forEach(p => posts.push({ ...p, src: 'blog2' })); }
     ((yt || {}).posts || []).forEach(p => posts.push({ ...p, src: 'yt' }));
     ((fb || {}).posts || []).forEach(p => posts.push({ ...p, src: 'fb' }));   // 페이스북 페이지 (261117)
     ((tt || {}).posts || []).forEach(p => posts.push({ ...p, src: 'tt' }));   // 틱톡 (261117)
@@ -1169,12 +1173,12 @@ async function loadPosts() {
         posts.push({ id: 'blog_' + c[1] + '_' + posts.length, at: d + 'T12:00:00+09:00', notime: true, src: 'blog', permalink: url, title: c[2].replace(/\\\|/g, '|').replace(/\s+\|\s+/, ' — '), thumb: '' });
       });
     } catch (e) { /* 블로그 기록 못 읽어도 인스타·유튜브는 그대로 */ }
-    S.posts = posts.filter(p => p.at);
+    S.posts = posts.filter(p => p.at); S.thumbs = {};
   } catch (e) { S.postsErr = e.message; }
   S.postsLoading = false; renderSoon();
 }
 const POST_SRC = { ig: '인스타', fb: '페북', blog: '블로그', yt: '유튜브', clip: '클립', tt: '틱톡' };   // 색은 플랫폼 3개만 (261117)
-const postKind = p => POST_SRC[p.src] ? p.src : 'ig';
+const postKind = p => POST_SRC[p.src] ? p.src : p.src === 'blog2' ? 'blog' : 'ig';
 // 종류까지: 인스타 릴스/게시물, 유튜브 쇼츠/롱폼, 클립 게시물 (사용자 261118)
 const postSub = p => {
   const k = postKind(p);
@@ -1185,9 +1189,10 @@ const postSub = p => {
 };
 // 달력 계정 고르기 (261216): 유튜브·시말서 인스타 = simalseo, 나머지 = kyd. 이름은 자동화 화면처럼 비공개 automations.json accounts에서
 const POST_ACCT_IDS = ['kyd', 'simalseo'];
-const postAcct = p => p.src === 'yt' || p.src === 'igs' ? 'simalseo' : 'kyd';
-const igsTag = p => p.src === 'igs' && !S.postsAcct ? '<span class="igs-tag">시말서</span>' : '';   // 전체로 볼 때만 구분 표시
-const postLabel = p => p.src === 'igs' && !S.postsAcct ? '시말서 ' + postSub(p) : POST_SRC[postKind(p)] + (postSub(p) ? ' ' + postSub(p) : '');
+const postAcct = p => p.src === 'yt' || p.src === 'igs' ? 'simalseo' : p.src === 'blog2' ? 'blog2' : 'kyd';
+const postOwner = p => S.postsAcct ? '' : p.src === 'igs' ? '시말서' : p.src === 'blog2' ? S.blog2.short : '';   // 전체로 볼 때만 구분 표시
+const igsTag = p => postOwner(p) ? `<span class="igs-tag${p.src === 'blog2' ? ' b2' : ''}">${esc(postOwner(p))}</span>` : '';
+const postLabel = p => postOwner(p) ? postOwner(p) + ' ' + (postSub(p) || POST_SRC[postKind(p)]) : POST_SRC[postKind(p)] + (postSub(p) ? ' ' + postSub(p) : '');
 // 인스타·유튜브가 중심, 나머지(페북·블로그·클립·틱톡)는 작게 (사용자 261118)
 const POST_MAIN = ['ig', 'yt'];
 const POST_ORDER = p => ({ yt: 0, ig: 1 })[postKind(p)] ?? 2;   // 하루 안 순서: 유튜브 → 인스타 → 나머지 (사용자 261118)
@@ -1213,7 +1218,7 @@ function postsHtml() {
   const ym = S.postsMonth || (S.postsMonth = kstToday().slice(0, 7));
   loadThumbs(ym);
   const all = S.postsAcct ? S.posts.filter(p => postAcct(p) === S.postsAcct) : S.posts;
-  const COLS = ['yt', 'ig', 'fb', 'blog', 'clip', 'tt'].filter(c => !S.postsAcct || (S.postsAcct === 'simalseo' ? ['yt', 'ig'].includes(c) : c !== 'yt'));
+  const COLS = ['yt', 'ig', 'fb', 'blog', 'clip', 'tt'].filter(c => !S.postsAcct || (S.postsAcct === 'simalseo' ? ['yt', 'ig'].includes(c) : S.postsAcct === 'blog2' ? c === 'blog' : c !== 'yt'));
   const byDay = {};
   all.forEach(p => { const d = p.at.slice(0, 10); (byDay[d] = byDay[d] || []).push(p); });
   Object.values(byDay).forEach(a => a.sort((x, y) => x.at < y.at ? -1 : 1));
@@ -1278,6 +1283,7 @@ const AUTO_WHERE = { cloud: ['☁️', '클라우드 Claude'], actions: ['⚙️
 const AUTO_FREQ = [['hourly', '매시'], ['multi', '하루 여러 번'], ['daily', '매일'], ['weekly', '매주'], ['once', '1회']];
 // 자동화 목록 파일이 바뀌었으면 다시 읽음 — 예전엔 처음 한 번만 읽어서 Claude가 적은 실행 기록이 안 보였음 (261119)
 function autosStale() {
+  if (S.posts && S.files && postsSig() !== S.postsSig) loadPosts();   // 올린 글 달력도 — 기억해 둔 옛 목록으로 열려서 새 글이 다음에 열 때야 보였음 (261216)
   if (S.autos && S.files && (S.files['state/automations.json'] || '') !== S.autosSha) loadAutos();
   if (S.vault && S.files && (S.files['state/vault.json'] || '') !== S.vaultSha) loadVault();
   if (S.conns && S.files && (S.files['state/connections.json'] || '') !== S.connsSha) loadConns();
