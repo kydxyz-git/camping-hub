@@ -64,7 +64,6 @@
   .pcard.to, .lg.o { background:rgba(249,115,22,.16); border-color:rgba(249,115,22,.55); }
   .pcard.tr, .lg.r { background:rgba(230,57,70,.14); border-color:rgba(230,57,70,.5); }
   .lg { font-size:12px; padding:2px 8px; border-radius:10px; border:1px solid; }
-  select.acctsel { display:block; width:auto; max-width:100%; min-width:220px; margin:0 0 10px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); font:inherit; font-weight:700; }   /* 계정 고르기 — 운영판 자동화 화면과 같은 모양 (261216) */
   .sbar { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; font-size:13px; padding:8px 12px; background:var(--soft); border-radius:10px; margin-bottom:10px; }
   .tabs { position:sticky; top:0; z-index:50; background:var(--bg); padding:6px 0; margin:0 0 8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
   .tabs .btn { flex:none; white-space:nowrap; }
@@ -238,7 +237,7 @@
   .apibat .bat > i { display: block; height: 100%; border-radius: 2px; }
 </style>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
-<script src="lib/nav.js?v=261211b"></script>
+<script src="lib/nav.js?v=261216"></script>
 </head>
 <body>
 <div class="login-screen" id="login-screen" style="display:none;">
@@ -251,7 +250,6 @@
   </div>
 </div>
 <div class="wrap" id="app" style="display:none">
-    <div id="acct"></div>
     <div id="mode"></div>
   <div class="tabs" id="tabs"></div>
   <div id="main"><div class="card muted">불러오는 중...</div></div>
@@ -296,28 +294,11 @@ async function writeJson(path, mutate, msg) {   // 최신본 위에 고쳐 저�
   }
 }
 
-// 계정 고르기 (사용자 261216 '계정 선택 화면을 만들어 / 달력 SNS 관리 모두') — 주소 ?acct=simalseo면 시말서 인스타(보기만), 없으면 본계정 맞팔·댓글 화면
-// 시말서 글은 cupas state/aisimalseo_ig_posts.json(ig-media 액션이 04·12시). 계정 이름은 비공개 automations.json accounts에서
+// 계정별 인스타 (사용자 261216 '메뉴 탭을 구분하자' → '왼쪽 메뉴에서') — 왼쪽 메뉴 두 줄이 이 화면을 주소로 나눠 씀: ?acct=simalseo면 시말서 인스타(보기만), 없으면 본계정 맞팔·댓글 화면
+// 시말서 글은 cupas state/aisimalseo_ig_posts.json(ig-media 액션이 04·12시)
 const SIM = 'simalseo', isSim = () => S.acct === SIM;
-const urlAcct = () => new URLSearchParams(location.search).get('acct') === SIM ? SIM : 'kyd';
-S.acct = urlAcct();
-async function loadAccts() { if (!S.accts) S.accts = ((await readJson('state/automations.json')).data.accounts || []).filter(a => ['kyd', SIM].includes(a.id)); }
+S.acct = new URLSearchParams(location.search).get('acct') === SIM ? SIM : 'kyd';
 async function loadSim() { S.sim = (await readJson('state/aisimalseo_ig_posts.json')).data; }
-function renderAcct() {
-  $('#acct').innerHTML = (S.accts || []).length ? `<select class="input acctsel" aria-label="계정 고르기">${S.accts.map(a => `<option value="${esc(a.id)}"${S.acct === a.id ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select>` : '';
-  const sel = $('#acct select'); if (sel) sel.onchange = () => setAcct(sel.value);
-}
-async function setAcct(id) {
-  S.acct = id; S.post = null; S.sel.clear();
-  history.replaceState(history.state, '', location.pathname + (id === SIM ? '?acct=' + SIM : '') + '#' + S.tab);
-  await showAcct();
-}
-async function showAcct() {
-  const id = S.acct;
-  render(); scrollTo(0, 0);
-  if (isSim() ? S.sim : S.st) return;
-  try { await load(); render(); S.refreshedAt = new Date(); } catch (e) { if (S.acct === id) $('#main').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
-}
 function renderSim() {   // 올린 글·좋아요·댓글 수 — 보기만, 카드를 누르면 인스타로
   const d = S.sim, ps = d.posts || [], sum = k => ps.reduce((a, p) => a + (p[k] || 0), 0);
   const k = (l, v) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`;
@@ -331,7 +312,7 @@ function renderSim() {   // 올린 글·좋아요·댓글 수 — 보기만, 카
     ${ps.length ? `<div class="igrid">${ps.map(card).join('')}</div>` : '<div class="card muted">올린 글이 없어요</div>'}`;
 }
 async function load() {
-  await Promise.all([loadAccts().catch(e => console.warn('계정 이름 못 읽음', e)), isSim() ? loadSim() : loadKyd()]);
+  await (isSim() ? loadSim() : loadKyd());
 }
 async function loadKyd() {
   // 가벼운 화면용 파일(state/ig_view.json, 봇이 만듦)만 읽음 — 전체 ig_comments.json(3MB)은 느려서 (사용자 261126 '불러오는 게 너무 느리네')
@@ -762,9 +743,8 @@ function fromHash() {
   if (['posts', 'people', 'quiet', 'cands'].includes(t)) { S.tab = t === 'cands' ? 'people' : t; S.post = p || null; return true; }   // 예전 #cands 주소는 맞팔 탭으로
   return false;
 }
-addEventListener('popstate', () => { if (history.state && history.state.knLayer) return; if (urlAcct() !== S.acct) { S.acct = urlAcct(); fromHash(); showAcct(); return; } if (fromHash() || !location.hash) { if (!location.hash) S.post = null; if (isSim() ? S.sim : S.st) render(); } });
+addEventListener('popstate', () => { if (history.state && history.state.knLayer) return; if (fromHash() || !location.hash) { if (!location.hash) S.post = null; if (isSim() ? S.sim : S.st) render(); } });
 function render() {
-  renderAcct();
   if (isSim() || !S.st) {
     if (window.kydzNav) { kydzNav.setSub(null); if (kydzNav.setActions) kydzNav.setActions(null); }
     $('#mode').innerHTML = ''; $('#tabs').innerHTML = ''; $('#tabs').style.display = 'none';

@@ -466,7 +466,7 @@
 </style>
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
-<script src="lib/nav.js?v=261211b"></script>
+<script src="lib/nav.js?v=261216"></script>
 </head>
 <body class="kn-wide">
 
@@ -1224,7 +1224,8 @@ function postsHtml() {
   const start = addDays(`${ym}-01`, -startWd), today = kstToday();
   const oldest = all.reduce((a, p) => p.at < a ? p.at : a, all.length ? all[0].at : '').slice(0, 10);
   const monthN = id => S.posts.filter(p => p.at.startsWith(ym) && (!id || postAcct(p) === id)).length;
-  let h = (S.postAccts || []).length ? `<select class="input acctsel" data-pacct aria-label="계정 고르기"><option value="">전체 계정 (${monthN('')})</option>${S.postAccts.map(a => `<option value="${esc(a.id)}"${S.postsAcct === a.id ? ' selected' : ''}>${esc(a.name)} (${monthN(a.id)})</option>`).join('')}</select>` : '';
+  const ptab = (id, name) => `<button class="tab${(S.postsAcct || '') === id ? ' on' : ''}" data-pacct="${esc(id)}">${esc(name)} <span class="muted">${monthN(id)}</span></button>`;
+  let h = (S.postAccts || []).length ? `<div class="tabs ptabs">${ptab('', '전체')}${S.postAccts.map(a => ptab(a.id, a.name)).join('')}</div>` : '';
   h += `<div class="cal-head"><button class="cal-nav" data-pm="-1" aria-label="이전 달">‹</button><span class="ttl">${y}년 ${m}월</span><button class="cal-nav" data-pm="1" aria-label="다음 달">›</button>`
     + `<span class="plegend">${COLS.map(c => `<span><i class="ptype-${c}"></i>${POST_SRC[c]} ${cnt(c)}</span>`).join('')}</span>`
     + `<span class="sum">${sp ? `협찬 ${sp}` : ''}${oldest ? `${sp ? ' · ' : ''}${oldest.slice(2, 4)}/${md(oldest)}부터 기록` : ''}</span></div>`;
@@ -2273,8 +2274,7 @@ function bind() {
   if (q) q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) quickAdd(); });
   const lg = $('#pd-log');
   if (lg) lg.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) addLog(curPf() || S.project); });
-  const pac = document.querySelector('[data-pacct]');
-  if (pac) pac.addEventListener('change', () => { S.postsAcct = pac.value; render(); });
+  document.querySelectorAll('[data-pacct]').forEach(x => x.addEventListener('click', () => { S.postsAcct = x.dataset.pacct; render(); }));
   const acs = document.querySelector('[data-acct]');
   if (acs) acs.addEventListener('change', () => { S.acct = acs.value; render(); });
   const qp = $('#q-project');   // 프로젝트를 고르면 그 프로젝트 일만 아래에 (쓰던 제목·날짜는 그대로)

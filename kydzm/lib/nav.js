@@ -121,7 +121,7 @@
   const MENU = [
     ['📌', '업무 관리', [['board.html', '📋', '운영판'], ['board.html?tab=posts', '📅', '올린 글 달력'], ['board.html?tab=autos', '⏰', '자동화'], ['board.html?tab=conns', '🔌', '연결']]],
     ['🎬', '콘텐츠 관리', [['./#series', '🎬', '시리즈 EP'], ['./#camps', '🏕', '캠핑장'], ['./#foods', '🍖', '음식'], ['./#items', '🛠', '장비'], ['links.html', '🔗', '링크 점검']]],
-    ['📱', 'SNS 관리', [['mutuals.html', '📸', '인스타'], ['threads.html', '🧵', '스레드'], ['youtube.html', '📺', '유튜브']]],
+    ['📱', 'SNS 관리', [['mutuals.html', '📸', '인스타 공대남자'], ['mutuals.html?acct=simalseo', '📸', '인스타 시말서'], ['threads.html', '🧵', '스레드'], ['youtube.html', '📺', '유튜브']]],
     ['🔥', '딜보드 관리', [['deals.html', '🔥', '딜 보드']]],
     ['📈', '성과 분석', [['./#stats', '📊', '홈페이지 통계'], ['./#gsc', '🌐', '구글 검색'], ['./#coupang', '🛒', '쿠팡'], ['./#naver', '🟢', '네이버'], ['insights.html', '📈', '분석 카드']]],   // 순서 (사용자 261126)
     ['🧰', '기타', [['pipeline.html', '🗺️', '운영 지도'], ['camp-live.html', '🏕️', '캠핑사이트'], ['conti.html', '🎞', '콘티 보드']]],
@@ -131,12 +131,12 @@
     const file = location.pathname.split('/').pop() || '';
     const isIndex = file === '' || file === 'index.html';
     const hash = (location.hash || '').split('/')[0];
-    const tab = new URLSearchParams(location.search).get('tab');
+    const qs = new URLSearchParams(location.search);   // ?tab=posts, ?acct=simalseo(인스타 계정별, 사용자 261216 '메뉴 탭을 구분하자' → '왼쪽 메뉴에서')
     let hit = null;
     MENU.forEach((g, gi) => g[2].forEach(it => {
       const [f, q] = norm(it[0]).split('?');
       if (isIndex) { if (f.startsWith('#') && f === hash) hit = [gi, it]; return; }
-      if (f === file && (q ? q === 'tab=' + tab : !hit)) hit = [gi, it];
+      if (f === file && (q ? qs.get(q.split('=')[0]) === q.split('=')[1] : !hit)) hit = [gi, it];
     }));
     return hit;
   }
