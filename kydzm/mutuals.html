@@ -64,6 +64,7 @@
   .pcard.to, .lg.o { background:rgba(249,115,22,.16); border-color:rgba(249,115,22,.55); }
   .pcard.tr, .lg.r { background:rgba(230,57,70,.14); border-color:rgba(230,57,70,.5); }
   .lg { font-size:12px; padding:2px 8px; border-radius:10px; border:1px solid; }
+  select.acctsel { display:block; width:auto; max-width:100%; min-width:220px; margin:0 0 10px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); font:inherit; font-weight:700; }   /* 계정 고르기 — 운영판 자동화 화면과 같은 모양 (261216) */
   .sbar { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; font-size:13px; padding:8px 12px; background:var(--soft); border-radius:10px; margin-bottom:10px; }
   .tabs { position:sticky; top:0; z-index:50; background:var(--bg); padding:6px 0; margin:0 0 8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
   .tabs .btn { flex:none; white-space:nowrap; }
@@ -250,6 +251,7 @@
   </div>
 </div>
 <div class="wrap" id="app" style="display:none">
+    <div id="acct"></div>
     <div id="mode"></div>
   <div class="tabs" id="tabs"></div>
   <div id="main"><div class="card muted">불러오는 중...</div></div>
@@ -294,7 +296,44 @@ async function writeJson(path, mutate, msg) {   // 최신본 위에 고쳐 저�
   }
 }
 
+// 계정 고르기 (사용자 261216 '계정 선택 화면을 만들어 / 달력 SNS 관리 모두') — 주소 ?acct=simalseo면 시말서 인스타(보기만), 없으면 본계정 맞팔·댓글 화면
+// 시말서 글은 cupas state/aisimalseo_ig_posts.json(ig-media 액션이 04·12시). 계정 이름은 비공개 automations.json accounts에서
+const SIM = 'simalseo', isSim = () => S.acct === SIM;
+const urlAcct = () => new URLSearchParams(location.search).get('acct') === SIM ? SIM : 'kyd';
+S.acct = urlAcct();
+async function loadAccts() { if (!S.accts) S.accts = ((await readJson('state/automations.json')).data.accounts || []).filter(a => ['kyd', SIM].includes(a.id)); }
+async function loadSim() { S.sim = (await readJson('state/aisimalseo_ig_posts.json')).data; }
+function renderAcct() {
+  $('#acct').innerHTML = (S.accts || []).length ? `<select class="input acctsel" aria-label="계정 고르기">${S.accts.map(a => `<option value="${esc(a.id)}"${S.acct === a.id ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select>` : '';
+  const sel = $('#acct select'); if (sel) sel.onchange = () => setAcct(sel.value);
+}
+async function setAcct(id) {
+  S.acct = id; S.post = null; S.sel.clear();
+  history.replaceState(history.state, '', location.pathname + (id === SIM ? '?acct=' + SIM : '') + '#' + S.tab);
+  await showAcct();
+}
+async function showAcct() {
+  const id = S.acct;
+  render(); scrollTo(0, 0);
+  if (isSim() ? S.sim : S.st) return;
+  try { await load(); render(); S.refreshedAt = new Date(); } catch (e) { if (S.acct === id) $('#main').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
+}
+function renderSim() {   // 올린 글·좋아요·댓글 수 — 보기만, 카드를 누르면 인스타로
+  const d = S.sim, ps = d.posts || [], sum = k => ps.reduce((a, p) => a + (p[k] || 0), 0);
+  const k = (l, v) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`;
+  const card = p => `<a class="igc" style="text-decoration:none" href="${esc(p.permalink)}" target="_blank" rel="noopener">
+      <div class="igc-img">${shotImg(p, `onerror="this.style.visibility='hidden'"`)}${p.product === 'REELS' ? '<span class="igc-reel" title="릴스">▶</span>' : ''}</div>
+      <div class="igc-b"><div class="igc-t" title="${esc(p.title)}">${esc(p.title || '(글 없음)')}</div>
+        <div class="igc-m"><span>${esc(dayLabel(dayKey(p.at)))} ${esc(hm(p.at))}</span></div>
+        <div class="igc-m"><span>${p.product === 'REELS' ? '릴스' : '게시물'}</span><span class="r">❤️ ${n(p.likes)} · 💬 ${n(p.comments)}</span></div></div></a>`;
+  return `<div class="kpis" style="margin-bottom:14px">${k('팔로워', n(d.followers))}${k('올린 글', n(ps.length))}${k('좋아요 합계', n(sum('likes')))}${k('댓글 합계', n(sum('comments')))}</div>
+    <div class="gh">📝 올린 글 <span class="muted">${ps.length} · ${d.checked_at ? `${esc(dayLabel(dayKey(d.checked_at)))} ${esc(hm(d.checked_at))} 기준, 매일 04시·12시에 새로 받아요` : '아직 받은 기록이 없어요'}</span></div>
+    ${ps.length ? `<div class="igrid">${ps.map(card).join('')}</div>` : '<div class="card muted">올린 글이 없어요</div>'}`;
+}
 async function load() {
+  await Promise.all([loadAccts().catch(e => console.warn('계정 이름 못 읽음', e)), isSim() ? loadSim() : loadKyd()]);
+}
+async function loadKyd() {
   // 가벼운 화면용 파일(state/ig_view.json, 봇이 만듦)만 읽음 — 전체 ig_comments.json(3MB)은 느려서 (사용자 261126 '불러오는 게 너무 느리네')
   const view = gh(`${RP}/contents/state/ig_view.json?ref=main`, { raw: true, ok404: true }).then(t => t || gh(`${RP}/contents/state/ig_comments.json?ref=main`, { raw: true }));
   const [st, v, c, mu, no] = await Promise.all([view, readJson('state/ig_visits.json'), readJson('state/ig_comments_ctl.json'), readJson('state/ig_mutuals.json'), readJson('state/ig_notes.json')]);
@@ -304,7 +343,7 @@ async function load() {
 
 // 띄워 두면 3분마다 조용히 새로 받음 (사용자 261126 '화면 띄워 두면 자동 새로고침 되지?' — 봇은 10분마다 돎). 쓰는 중(입력 칸에 커서·고친 글)이면 건너뜀
 async function autoRefresh() {
-  if (document.hidden || !S.st) return;
+  if (document.hidden || !(isSim() ? S.sim : S.st)) return;
   const ae = document.activeElement;
   if (ae && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) return;
   if ([...document.querySelectorAll('#main textarea')].some(t => t.value !== t.defaultValue)) return;
@@ -723,8 +762,16 @@ function fromHash() {
   if (['posts', 'people', 'quiet', 'cands'].includes(t)) { S.tab = t === 'cands' ? 'people' : t; S.post = p || null; return true; }   // 예전 #cands 주소는 맞팔 탭으로
   return false;
 }
-addEventListener('popstate', () => { if (history.state && history.state.knLayer) return; if (fromHash() || !location.hash) { if (!location.hash) S.post = null; if (S.st) render(); } });
+addEventListener('popstate', () => { if (history.state && history.state.knLayer) return; if (urlAcct() !== S.acct) { S.acct = urlAcct(); fromHash(); showAcct(); return; } if (fromHash() || !location.hash) { if (!location.hash) S.post = null; if (isSim() ? S.sim : S.st) render(); } });
 function render() {
+  renderAcct();
+  if (isSim() || !S.st) {
+    if (window.kydzNav) { kydzNav.setSub(null); if (kydzNav.setActions) kydzNav.setActions(null); }
+    $('#mode').innerHTML = ''; $('#tabs').innerHTML = ''; $('#tabs').style.display = 'none';
+    $('#main').innerHTML = isSim() && S.sim ? renderSim() : '<div class="card muted">불러오는 중...</div>';
+    loadShots(); return;
+  }
+  $('#tabs').style.display = '';
   renderMode();
   const TABS = [['posts', '📝 게시물'], ['people', '💬 맞팔'], ['quiet', '💤 조용한 맞팔']];   // 맞팔 후보는 맞팔 탭 맨 위로 (사용자 261126)
   if (window.kydzNav) kydzNav.setSub(TABS.map(([key, label]) => ({ key, label })), S.tab, k => go(k));
@@ -855,7 +902,7 @@ function noteEdit(el, u) {
 async function start() {
   $('#app').style.display = 'block';
   if (!tok()) { $('#main').innerHTML = '<div class="banner err">cupas 토큰이 없어요 — <a href="threads.html">스레드 관리</a>에서 넣어 주세요</div>'; return; }
-  fromHash(); if (!location.hash) history.replaceState({ kd: 0 }, '', '#' + S.tab);
+  fromHash(); if (S.post && isSim()) S.post = null; if (!location.hash) history.replaceState({ kd: 0 }, '', '#' + S.tab);
   try { await load(); render(); S.refreshedAt = new Date(); } catch (e) { $('#main').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
 }
 (function boot() {

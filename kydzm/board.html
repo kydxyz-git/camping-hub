@@ -359,6 +359,7 @@
   .pchip.mini.pk-fb { border-color: #1877f2; } .pchip.mini.pk-blog { border-color: #03c75a; } .pchip.mini.pk-clip { border-color: #ff8a00; } .pchip.mini.pk-tt { border-color: #888; }
   .pchip .k { font-weight: 700; white-space: nowrap; } .pchip .k .tm { font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; } .pchip .tm-m { display: none; }
   .sp { color: #2d8f4c; font-weight: 800; }
+  .igs-tag { display: inline-block; flex: none; font-size: 11px; font-weight: 800; line-height: 1.4; padding: 0 5px; margin-right: 4px; border-radius: 5px; background: #7b3fe4; color: #fff; }
   /* 올린 글 달력 — 플랫폼 3색만 (사용자 261117: 릴스·피드·롱폼·쇼츠 구분 말고 인스타/블로그/유튜브) */
   .ptype-ig { background: #7b3fe4; } .ptype-blog { background: #03c75a; } .ptype-yt { background: #ff0000; } .ptype-clip { background: #ff8a00; } .ptype-fb { background: #1877f2; } .ptype-tt { background: #111; }
   .pchip.pk-ig { background: rgba(123,63,228,.16); } .pchip.pk-blog { background: rgba(3,199,90,.16); } .pchip.pk-yt { background: rgba(255,0,0,.13); } .pchip.pk-clip { background: rgba(255,138,0,.18); } .pchip.pk-fb { background: rgba(24,119,242,.15); } .pchip.pk-tt { background: rgba(120,120,120,.18); }
@@ -1128,7 +1129,8 @@ async function loadPosts() {
   try {
     // 파일들을 한꺼번에 받음 (예전엔 하나씩 차례로)
     const f = S.files || {};
-    const [igp, igm, yt, fb, tt, clip, blogJ, blogMd] = await Promise.all([
+    const [igs, aj, igp, igm, yt, fb, tt, clip, blogJ, blogMd] = await Promise.all([
+      readBlobJsonCached('state/aisimalseo_ig_posts.json').catch(() => null), readBlobJsonCached('state/automations.json').catch(() => null),
       readBlobJsonCached('state/ig_posts.json'), f['state/ig_posts.json'] ? null : readBlobJsonCached('state/ig_media.json'),
       readBlobJsonCached('state/yt_posts.json'), readBlobJsonCached('state/fb_posts.json'),
       readBlobJsonCached('state/tiktok_posts.json'), readBlobJsonCached('state/clip_posts.json'),
@@ -1142,6 +1144,8 @@ async function loadPosts() {
       sponsored: /\((협찬|광고)\)|#광고|#협찬|유료광고/.test(String(m.caption || '').slice(0, 200)),
       thumb: m.thumb || (m.type === 'IMAGE' ? m.url : '') || ((m.children || []).find(c => c.type === 'IMAGE') || {}).url || '' }));
     posts.forEach(p => { p.src = 'ig'; });
+    ((igs || {}).posts || []).forEach(p => posts.push({ ...p, src: 'igs' }));   // 시말서 인스타 — 본계정과 파일 따로 (사용자 261216 '계정 선택 화면을 만들어 / 달력 SNS 관리 모두')
+    S.postAccts = ((aj || {}).accounts || []).filter(a => POST_ACCT_IDS.includes(a.id));
     ((yt || {}).posts || []).forEach(p => posts.push({ ...p, src: 'yt' }));
     ((fb || {}).posts || []).forEach(p => posts.push({ ...p, src: 'fb' }));   // 페이스북 페이지 (261117)
     ((tt || {}).posts || []).forEach(p => posts.push({ ...p, src: 'tt' }));   // 틱톡 (261117)
@@ -1179,7 +1183,11 @@ const postSub = p => {
   if (k === 'clip' && p.kind === 'post') return '게시물';
   return '';
 };
-const postLabel = p => POST_SRC[postKind(p)] + (postSub(p) ? ' ' + postSub(p) : '');
+// 달력 계정 고르기 (261216): 유튜브·시말서 인스타 = simalseo, 나머지 = kyd. 이름은 자동화 화면처럼 비공개 automations.json accounts에서
+const POST_ACCT_IDS = ['kyd', 'simalseo'];
+const postAcct = p => p.src === 'yt' || p.src === 'igs' ? 'simalseo' : 'kyd';
+const igsTag = p => p.src === 'igs' && !S.postsAcct ? '<span class="igs-tag">시말서</span>' : '';   // 전체로 볼 때만 구분 표시
+const postLabel = p => p.src === 'igs' && !S.postsAcct ? '시말서 ' + postSub(p) : POST_SRC[postKind(p)] + (postSub(p) ? ' ' + postSub(p) : '');
 // 인스타·유튜브가 중심, 나머지(페북·블로그·클립·틱톡)는 작게 (사용자 261118)
 const POST_MAIN = ['ig', 'yt'];
 const POST_ORDER = p => ({ yt: 0, ig: 1 })[postKind(p)] ?? 2;   // 하루 안 순서: 유튜브 → 인스타 → 나머지 (사용자 261118)
@@ -1204,17 +1212,21 @@ function postsHtml() {
   if (!S.posts) { if (!S.postsErr) loadPosts(); return `<div class="card">${S.postsErr ? '게시물 목록을 못 읽었어요: ' + esc(S.postsErr) : '올린 글 불러오는 중…'}</div>`; }
   const ym = S.postsMonth || (S.postsMonth = kstToday().slice(0, 7));
   loadThumbs(ym);
+  const all = S.postsAcct ? S.posts.filter(p => postAcct(p) === S.postsAcct) : S.posts;
+  const COLS = ['yt', 'ig', 'fb', 'blog', 'clip', 'tt'].filter(c => !S.postsAcct || (S.postsAcct === 'simalseo' ? ['yt', 'ig'].includes(c) : c !== 'yt'));
   const byDay = {};
-  S.posts.forEach(p => { const d = p.at.slice(0, 10); (byDay[d] = byDay[d] || []).push(p); });
+  all.forEach(p => { const d = p.at.slice(0, 10); (byDay[d] = byDay[d] || []).push(p); });
   Object.values(byDay).forEach(a => a.sort((x, y) => x.at < y.at ? -1 : 1));
-  const inMonth = S.posts.filter(p => p.at.startsWith(ym)).sort((a, b) => a.at < b.at ? 1 : -1);
+  const inMonth = all.filter(p => p.at.startsWith(ym)).sort((a, b) => a.at < b.at ? 1 : -1);
   const cnt = k => inMonth.filter(p => postKind(p) === k).length, sp = inMonth.filter(p => p.sponsored).length;
   const [y, m] = ym.split('-').map(Number);
   const startWd = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
   const start = addDays(`${ym}-01`, -startWd), today = kstToday();
-  const oldest = S.posts.reduce((a, p) => p.at < a ? p.at : a, S.posts.length ? S.posts[0].at : '').slice(0, 10);
-  let h = `<div class="cal-head"><button class="cal-nav" data-pm="-1" aria-label="이전 달">‹</button><span class="ttl">${y}년 ${m}월</span><button class="cal-nav" data-pm="1" aria-label="다음 달">›</button>`
-    + `<span class="plegend"><span><i class="ptype-yt"></i>유튜브 ${cnt('yt')}</span><span><i class="ptype-ig"></i>인스타 ${cnt('ig')}</span><span><i class="ptype-fb"></i>페북 ${cnt('fb')}</span><span><i class="ptype-blog"></i>블로그 ${cnt('blog')}</span><span><i class="ptype-clip"></i>클립 ${cnt('clip')}</span><span><i class="ptype-tt"></i>틱톡 ${cnt('tt')}</span></span>`
+  const oldest = all.reduce((a, p) => p.at < a ? p.at : a, all.length ? all[0].at : '').slice(0, 10);
+  const monthN = id => S.posts.filter(p => p.at.startsWith(ym) && (!id || postAcct(p) === id)).length;
+  let h = (S.postAccts || []).length ? `<select class="input acctsel" data-pacct aria-label="계정 고르기"><option value="">전체 계정 (${monthN('')})</option>${S.postAccts.map(a => `<option value="${esc(a.id)}"${S.postsAcct === a.id ? ' selected' : ''}>${esc(a.name)} (${monthN(a.id)})</option>`).join('')}</select>` : '';
+  h += `<div class="cal-head"><button class="cal-nav" data-pm="-1" aria-label="이전 달">‹</button><span class="ttl">${y}년 ${m}월</span><button class="cal-nav" data-pm="1" aria-label="다음 달">›</button>`
+    + `<span class="plegend">${COLS.map(c => `<span><i class="ptype-${c}"></i>${POST_SRC[c]} ${cnt(c)}</span>`).join('')}</span>`
     + `<span class="sum">${sp ? `협찬 ${sp}` : ''}${oldest ? `${sp ? ' · ' : ''}${oldest.slice(2, 4)}/${md(oldest)}부터 기록` : ''}</span></div>`;
   h += `<div class="cal">${WD.map(w => `<div class="wd">${w}</div>`).join('')}`;
   for (let i = 0; i < 42; i++) {
@@ -1224,7 +1236,6 @@ function postsHtml() {
     h += `<div class="${cls}"><span class="dn">${+d.slice(8)}</span>${(byDay[d] || []).slice().sort((x, y) => (POST_ORDER(x) - POST_ORDER(y)) || (x.at < y.at ? -1 : 1)).map(postChip).join('')}</div>`;
   }
   // 아래 표: 왼쪽 날짜(최근 위), 오른쪽 플랫폼별 칸 — 그날 올린 것만 채움 (사용자 261117)
-  const COLS = ['yt', 'ig', 'fb', 'blog', 'clip', 'tt'];
   const days = [...new Set(inMonth.map(p => p.at.slice(0, 10)))].sort().reverse();
   h += `</div><div class="ptable-wrap">`;
   if (!days.length) return h + '<div class="muted">이 달에 올린 글이 없어요.</div></div>';
@@ -1239,7 +1250,7 @@ function postsHtml() {
       const wd = WD[new Date(d + 'T00:00:00Z').getUTCDay()];
       const list = (byDay[d] || []).filter(p => !pf || postKind(p) === pf).sort((x, y) => (POST_ORDER(x) - POST_ORDER(y)) || (x.at < y.at ? -1 : 1)).map(p => {
         const c = postKind(p), time = postTime(p) ? `<span class="pt">${postTime(p)}</span>` : '';
-        const inner = `${pf ? '' : `<span class="ph ptype-${c}">${POST_SRC[c]}</span>`}${time}${p.sponsored ? '<span class="sp">협</span>' : ''}<span class="t">${esc(p.title || '(제목 없음)')}</span>`;
+        const inner = `${pf ? '' : `<span class="ph ptype-${c}">${POST_SRC[c]}</span>`}${time}${igsTag(p)}${p.sponsored ? '<span class="sp">협</span>' : ''}<span class="t">${esc(p.title || '(제목 없음)')}</span>`;
         return p.permalink ? `<a class="mi pk-${c}${ytCls(p)}" href="${esc(p.permalink)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="mi pk-${c}${ytCls(p)}">${inner}</div>`;
       }).join('');
       h += `<div class="mday${d === today ? ' today' : ''}"><div class="md">${md(d)} <span class="muted">${wd}</span></div>${list}</div>`;
@@ -1251,7 +1262,7 @@ function postsHtml() {
     const wd = WD[new Date(d + 'T00:00:00Z').getUTCDay()];
     const cell = c => (byDay[d] || []).filter(p => postKind(p) === c).map(p => {
       const time = postTime(p) ? `<span class="pt">${postTime(p)}</span>` : '';
-      const inner = `${time}${p.sponsored ? '<span class="sp">협</span>' : ''}${esc(p.title || '(제목 없음)')}`;
+      const inner = `${time}${igsTag(p)}${p.sponsored ? '<span class="sp">협</span>' : ''}${esc(p.title || '(제목 없음)')}`;
       return p.permalink ? `<a class="pi pk-${c}${ytCls(p)}" href="${esc(p.permalink)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="pi pk-${c}${ytCls(p)}">${inner}</div>`;
     }).join('');
     h += `<tr${d === today ? ' class="today"' : ''}><td class="pd">${md(d)} <span class="muted">${wd}</span></td>${COLS.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`;
@@ -2262,6 +2273,8 @@ function bind() {
   if (q) q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) quickAdd(); });
   const lg = $('#pd-log');
   if (lg) lg.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) addLog(curPf() || S.project); });
+  const pac = document.querySelector('[data-pacct]');
+  if (pac) pac.addEventListener('change', () => { S.postsAcct = pac.value; render(); });
   const acs = document.querySelector('[data-acct]');
   if (acs) acs.addEventListener('change', () => { S.acct = acs.value; render(); });
   const qp = $('#q-project');   // 프로젝트를 고르면 그 프로젝트 일만 아래에 (쓰던 제목·날짜는 그대로)
