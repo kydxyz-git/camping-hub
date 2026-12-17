@@ -106,6 +106,9 @@ async function gh(url, raw) {
 const kst = iso => new Date(new Date(iso).getTime() + 9 * 3600e3);
 const ymd = d => d.toISOString().slice(0, 10);
 const md = s => `${+s.slice(5, 7)}/${+s.slice(8, 10)}`;
+// 비공개 영상의 published는 올린 날이라 공개일로 쓰지 않음 — 예정일은 planned(한국 시간, yt_report.py가 공개 대기 목록에서 읽음) (사용자 261217)
+const dateTag = v => v.privacy === 'public' ? `${md(ymd(kst(v.published)))} 공개`
+  : v.planned ? `${md(v.planned)} ${+v.planned.slice(11, 13)}시${v.planned.slice(14, 16) === '00' ? '' : ' ' + v.planned.slice(14, 16) + '분'} 공개 예정` : '공개일 미정';
 function delta(v) { if (v == null || !isFinite(v) || v === 0) return ''; return `<span class="d ${v > 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${n(v)}</span>`; }
 
 async function load() {
@@ -169,7 +172,7 @@ function video(v, pv) {
   return `<a class="vc ${flags.some(f => f[0] === 'red') ? 'bad' : ''}" href="${url}" target="_blank" rel="noopener">
     ${isShort ? `<div class="sth"><img class="bg" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><img class="fg" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"></div>` : `<img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy">`}
     <div class="b"><div class="t">${esc(v.title)}</div>
-      <div class="tags"><span class="tag ${isShort ? 'short' : 'long'}">${isShort ? '쇼츠' : '롱폼'} ${m}:${String(s).padStart(2, '0')}</span><span class="tag">${md(ymd(kst(v.published)))} 공개</span>${flags.map(f => `<span class="tag ${f[0]}">${esc(f[1])}</span>`).join('')}</div>
+      <div class="tags"><span class="tag ${isShort ? 'short' : 'long'}">${isShort ? '쇼츠' : '롱폼'} ${m}:${String(s).padStart(2, '0')}</span><span class="tag">${dateTag(v)}</span>${flags.map(f => `<span class="tag ${f[0]}">${esc(f[1])}</span>`).join('')}</div>
       <div class="nums"><div>조회<b>${n(v.views)}${delta(dv)}</b></div><div>평균 시청<b>${pct ? Math.round(pct) + '%' : '<span class="muted">집계 전</span>'}</b></div><div>${isShort ? '구독+' : '0:30 남음'}<b>${isShort ? (life.subscribersGained ?? '-') : (r30 != null ? Math.round(r30 * 100) + '%' : '<span class="muted">집계 전</span>')}</b></div></div>
       ${linkLine(v)}${ret}</div></a>`;
 }
@@ -178,7 +181,7 @@ function render({ cur, prev, board }) {
   const ch = cur.channel || {}, pch = (prev || {}).channel || {};
   const pv = Object.fromEntries(((prev || {}).videos || []).map(v => [v.id, v]));
   const vids = (cur.videos || []).slice().sort((a, b) => (b.published > a.published ? 1 : -1));
-  const pub = vids.filter(v => v.privacy === 'public'), hidden = vids.filter(v => v.privacy !== 'public');
+  const pub = vids.filter(v => v.privacy === 'public'), hidden = vids.filter(v => v.privacy !== 'public').sort((a, b) => ((a.planned || '9') > (b.planned || '9') ? 1 : -1));
   // 쇼츠 → 롱폼 (사용자 261130 '롱폼 넘어간 사람 수'): 롱폼 유입 중 SHORTS_CONTENT_LINKS(쇼츠의 관련 동영상 링크)
   // 롱폼별 합계는 traffic에서, 어느 쇼츠에서 왔는지는 from_shorts(상세, 받아지면)에서
   const titleOf = Object.fromEntries(vids.map(v => [v.id, v.title]));
