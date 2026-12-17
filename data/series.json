@@ -495,6 +495,16 @@
     "sort": "random",
     "eps": [
       {
+        "id": "ep_fcface3feb",
+        "ep": 0,
+        "title": "인스타 먹잘알 천재들 영상 보고 따라 해 봤는데요!",
+        "url": "https://www.instagram.com/reel/DhEJeadhWo1/",
+        "thumb": "./images/series/tips-mxs4yv6f.jpg",
+        "published": true,
+        "created_at": "2026-12-17T22:33:45.348Z",
+        "updated_at": "2026-12-17T22:33:45.348Z"
+      },
+      {
         "id": "ep_cc31e4d1de",
         "ep": 0,
         "title": "캠핑하다가 집에서 쫓겨나게 생겼어요",
