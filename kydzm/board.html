@@ -1101,7 +1101,7 @@ function dealCardHtml(d) {
 }
 // ════════════════════════════════════════════════════════════════════
 // 올린 글 달력 (사용자 요청 261117 "내가 언제 뭐 올렸는지도 달력화") — 인스타 게시물
-//  · 데이터: cupas state/ig_posts.json (ig-media 액션이 매일 08·12시에 받아 쌓음, 지우지 않음). 없으면 state/ig_media.json(최근 120일)
+//  · 데이터: cupas state/ig_posts.json (ig-media 액션이 매일 08·21시에 받아 쌓음, 지우지 않음). 없으면 state/ig_media.json(최근 120일)
 //  · 썸네일 주소는 며칠 뒤 만료 → 안 뜨면 색 칸(릴스 분홍·피드 파랑)
 //  · 유튜브(AI 시말서): cupas state/yt_posts.json — 같은 액션이 공개 RSS로 매일 이어 붙임(261117). 쇼츠 빨강·롱폼 밤색
 // ════════════════════════════════════════════════════════════════════
@@ -1148,7 +1148,7 @@ async function loadPosts() {
     posts.forEach(p => { p.src = 'ig'; });
     ((igs || {}).posts || []).forEach(p => posts.push({ ...p, src: 'igs' }));   // 시말서 인스타 — 본계정과 파일 따로 (사용자 261216 '계정 선택 화면을 만들어 / 달력 SNS 관리 모두')
     S.postAccts = ((aj || {}).accounts || []).filter(a => POST_ACCT_IDS.includes(a.id));
-    // 두 번째 블로그: cupas state/blog2_posts.json(ig-media 액션이 08·12시 RSS) — 탭 이름·짧은 이름도 그 파일 account에서 (사용자 261216 '이것도 올린 글 달력에 넣어줘')
+    // 두 번째 블로그: cupas state/blog2_posts.json(ig-media 액션이 08·21시 RSS) — 탭 이름·짧은 이름도 그 파일 account에서 (사용자 261216 '이것도 올린 글 달력에 넣어줘')
     if (b2 && b2.account) { S.blog2 = b2.account; S.postAccts.push(b2.account); (b2.posts || []).forEach(p => posts.push({ ...p, src: 'blog2' })); }
     ((yt || {}).posts || []).forEach(p => posts.push({ ...p, src: 'yt' }));
     ((fb || {}).posts || []).forEach(p => posts.push({ ...p, src: 'fb' }));   // 페이스북 페이지 (261117)

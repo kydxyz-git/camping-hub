@@ -91,7 +91,7 @@ const addDay = (d, n) => new Date(new Date(d + 'T00:00Z').getTime() + n * 864e5)
 function calendar(b, posted) {
   const now = kst(new Date().toISOString()), today = now.slice(0, 10), by = {}, put = (d, x) => (by[d] = by[d] || []).push(x);
   posted.forEach(p => put(p.at.slice(0, 10), { k: 'done', t: p.title, tm: p.at.slice(11, 16), u: p.url || p.permalink }));
-  // 예약 시각이 지나도 올린 글 목록(08·12시에 받음)에 들어올 때까지는 '확인 전'으로 남김 — 안 그러면 아침 7시 글이 낮까지 빈칸(사용자 261217). 제목을 고쳐 올렸어도 날짜·시각이 같으면 같은 글
+  // 예약 시각이 지나도 올린 글 목록(08·21시에 받음)에 들어올 때까지는 '확인 전'으로 남김 — 안 그러면 아침 7시 글이 낮까지 빈칸(사용자 261217). 제목을 고쳐 올렸어도 날짜·시각이 같으면 같은 글
   const key = t => t.normalize('NFC').replace(/^\(광고\)/, '').replace(/[\s–—-]+/g, ''), up = new Set(posted.flatMap(p => [key(p.title), p.at.slice(0, 16)]));
   b.booked.forEach(x => { const at = `${x.date}T${x.time}`; if (at > now.slice(0, 16)) put(x.date, { k: 'book', t: x.title, tm: x.time }); else if (!up.has(key(x.title)) && !up.has(at)) put(x.date, { k: 'wait', t: x.title, tm: `${x.time} 확인 전`, u: b.url }); });
   let d = today; b.next.forEach((x, i) => { do d = addDay(d, 1); while (by[d]); put(d, { k: 'next', t: x.title, tm: `추천 ${i + 1}` }); });

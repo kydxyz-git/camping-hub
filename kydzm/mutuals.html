@@ -295,7 +295,7 @@ async function writeJson(path, mutate, msg) {   // 최신본 위에 고쳐 저�
 }
 
 // 계정별 인스타 (사용자 261216 '메뉴 탭을 구분하자' → '왼쪽 메뉴에서') — 왼쪽 메뉴 두 줄이 이 화면을 주소로 나눠 씀: ?acct=simalseo면 시말서 인스타(보기만), 없으면 본계정 맞팔·댓글 화면
-// 시말서 글은 cupas state/aisimalseo_ig_posts.json(ig-media 액션이 08·12시)
+// 시말서 글은 cupas state/aisimalseo_ig_posts.json(ig-media 액션이 08·21시)
 const SIM = 'simalseo', isSim = () => S.acct === SIM;
 S.acct = new URLSearchParams(location.search).get('acct') === SIM ? SIM : 'kyd';
 async function loadSim() { S.sim = (await readJson('state/aisimalseo_ig_posts.json')).data; }
@@ -308,7 +308,7 @@ function renderSim() {   // 올린 글·좋아요·댓글 수 — 보기만, 카
         <div class="igc-m"><span>${esc(dayLabel(dayKey(p.at)))} ${esc(hm(p.at))}</span></div>
         <div class="igc-m"><span>${p.product === 'REELS' ? '릴스' : '게시물'}</span><span class="r">❤️ ${n(p.likes)} · 💬 ${n(p.comments)}</span></div></div></a>`;
   return `<div class="kpis" style="margin-bottom:14px">${k('팔로워', n(d.followers))}${k('올린 글', n(ps.length))}${k('좋아요 합계', n(sum('likes')))}${k('댓글 합계', n(sum('comments')))}</div>
-    <div class="gh">📝 올린 글 <span class="muted">${ps.length} · ${d.checked_at ? `${esc(dayLabel(dayKey(d.checked_at)))} ${esc(hm(d.checked_at))} 기준, 매일 08시·12시에 새로 받아요` : '아직 받은 기록이 없어요'}</span></div>
+    <div class="gh">📝 올린 글 <span class="muted">${ps.length} · ${d.checked_at ? `${esc(dayLabel(dayKey(d.checked_at)))} ${esc(hm(d.checked_at))} 기준, 매일 08시·21시에 새로 받아요` : '아직 받은 기록이 없어요'}</span></div>
     ${ps.length ? `<div class="igrid">${ps.map(card).join('')}</div>` : '<div class="card muted">올린 글이 없어요</div>'}`;
 }
 async function load() {
