@@ -41,7 +41,7 @@
   .chip b { display:block; font-size:14px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; }
   .chip em { font-style:normal; font-size:12px; line-height:1.4; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; }
   .chip u { display:none; }   /* 휴대폰 날짜 칸에 넣는 짧은 이름 */
-  .done { background:var(--soft); } .book { background:var(--success-soft); } .next { border:1px dashed var(--muted) !important; }
+  .done { background:var(--soft); } .book { background:var(--success-soft); } .wait { background:var(--success-soft); border:1px dashed var(--success) !important; } .next { border:1px dashed var(--muted) !important; }
   .leg .done { border:1px solid var(--line-strong); } .leg .book { border:1px solid var(--success); }
   .picked { display:none; }
   .banner { padding:10px 12px; border-radius:10px; background:var(--danger-soft); color:var(--danger); }
@@ -91,14 +91,16 @@ const addDay = (d, n) => new Date(new Date(d + 'T00:00Z').getTime() + n * 864e5)
 function calendar(b, posted) {
   const now = kst(new Date().toISOString()), today = now.slice(0, 10), by = {}, put = (d, x) => (by[d] = by[d] || []).push(x);
   posted.forEach(p => put(p.at.slice(0, 10), { k: 'done', t: p.title, tm: p.at.slice(11, 16), u: p.url || p.permalink }));
-  b.booked.filter(x => `${x.date}T${x.time}` > now.slice(0, 16)).forEach(x => put(x.date, { k: 'book', t: x.title, tm: x.time }));
+  // 예약 시각이 지나도 올린 글 목록(04·12시에 받음)에 들어올 때까지는 '확인 전'으로 남김 — 안 그러면 아침 7시 글이 낮까지 빈칸(사용자 261217). 제목을 고쳐 올렸어도 날짜·시각이 같으면 같은 글
+  const key = t => t.normalize('NFC').replace(/^\(광고\)/, '').replace(/[\s–—-]+/g, ''), up = new Set(posted.flatMap(p => [key(p.title), p.at.slice(0, 16)]));
+  b.booked.forEach(x => { const at = `${x.date}T${x.time}`; if (at > now.slice(0, 16)) put(x.date, { k: 'book', t: x.title, tm: x.time }); else if (!up.has(key(x.title)) && !up.has(at)) put(x.date, { k: 'wait', t: x.title, tm: `${x.time} 확인 전`, u: b.url }); });
   let d = today; b.next.forEach((x, i) => { do d = addDay(d, 1); while (by[d]); put(d, { k: 'next', t: x.title, tm: `추천 ${i + 1}` }); });
   const ym = YM || today.slice(0, 7), first = ym + '-01', start = addDay(first, -new Date(first + 'T00:00Z').getUTCDay());
   const nextM = addDay(first, 31).slice(0, 7) === ym ? addDay(first, 32).slice(0, 7) : addDay(first, 31).slice(0, 7), n = Math.ceil((new Date(nextM + '-01T00:00Z') - new Date(start + 'T00:00Z')) / 864e5 / 7) * 7;
   const chip = x => { const [h, ...r] = x.t.split('|'), tag = x.u ? 'a' : 'div'; return `<${tag} class="chip ${x.k}"${x.u ? ` href="${web(x.u)}" target="_blank" rel="noopener"` : ''} title="${esc(x.t)}"><span>${esc(x.tm)}</span><b>${esc(h.trim())}</b><u>${esc(h.trim().replace(/^20\d\d년?\s+/, '').replace(/\s+(\d+월|신청|기간).*$/, '').replace(/\s*(후기|추천)$/, ''))}</u><em>${esc(r.join('|').trim())}</em></${tag}>`; };
   const pick = by[PICK] ? PICK : by[today] ? today : '';
   return `<div class="cal-head"><button class="cal-nav" data-m="${addDay(first, -1).slice(0, 7)}" aria-label="이전 달">‹</button><span class="ttl">${+ym.slice(0, 4)}년 ${+ym.slice(5)}월</span><button class="cal-nav" data-m="${nextM}" aria-label="다음 달">›</button>${ym === today.slice(0, 7) ? '' : `<button class="cal-nav" data-m="${today.slice(0, 7)}">오늘</button>`}
-    <span class="leg"><i class="done"></i>올린 글 <i class="book"></i>예약한 글 <i class="next"></i>추천 순서(날짜 미정)</span></div>
+    <span class="leg"><i class="done"></i>올린 글 <i class="book"></i>예약한 글 <i class="wait"></i>올라갔는지 확인 전 <i class="next"></i>추천 순서(날짜 미정)</span></div>
     <div class="cal">${[...'일월화수목금토'].map(w => `<div class="wd">${w}</div>`).join('')}${Array.from({ length: n }, (_, i) => { const c = addDay(start, i); return `<div class="day${c.slice(0, 7) === ym ? '' : ' out'}${c === today ? ' today' : ''}${i % 7 ? '' : ' sun'}${c === pick ? ' pick' : ''}" data-d="${c}"><span class="dn">${+c.slice(8)}</span>${(by[c] || []).map(chip).join('')}</div>`; }).join('')}</div>
     <div class="picked">${pick ? `<div class="gh">${esc(md(pick))}</div>${by[pick].map(chip).join('')}` : ''}</div>`;
 }
