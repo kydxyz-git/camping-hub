@@ -402,8 +402,8 @@ function renderPosts() {
   const by = {};
   for (const [id, c] of Object.entries(S.st.comments || {})) (by[c.media] ||= []).push([id, c]);
   if (S.post) return renderPost(S.post, by[S.post] || []);
-  // 댓글 상태 셋 (사용자 261126 '제안 A'): 답 필요(손 안 댐) · ⏳ 대기(줄에 올림·수정 저장) · 다 함(답함·자동·건너뜀)
-  const waiting = (id, c) => !myReplies(c).length && !skipWhy(id, c) && !!(S.ctl.auto_media || {})[c.media] && !!((S.ctl.queue || {})[id] || (S.ctl.edits || {})[id]);   // 대기 = 자동 켠 게시물에서 줄에 올렸거나 고쳐 둔 것
+  // 댓글 상태 셋 (사용자 261126 '제안 A'): 답 필요(손 안 댐) · ⏳ 대기([댓글 달기] 누른 것만, 261221) · 다 함(답함·자동·건너뜀)
+  const waiting = (id, c) => !myReplies(c).length && !skipWhy(id, c) && !!(S.ctl.queue || {})[id];   // 대기 = [댓글 달기] 누른 것만 (사장님 261221 '댓글 달기 누른것만 대기로') — 고쳐 두기만 한 글·Claude 초안은 답 필요
   const wait = mid => (by[mid] || []).filter(([id, c]) => waiting(id, c)).length;
   const need = mid => (by[mid] || []).filter(([id, c]) => !myReplies(c).length && !skipWhy(id, c) && !waiting(id, c)).length;
   const auto = S.ctl.auto_media || {};
@@ -426,14 +426,14 @@ function renderPosts() {
         ${S.mtype[mid] === 'VIDEO' ? '<span class="igc-reel" title="릴스">▶</span>' : ''}
         ${kind === 'going' ? `<span class="igc-badges">${nSk ? `<span class="igc-b2">⏭ 건너뜀 ${nSk}</span>` : ''}${wt ? `<span class="igc-b2 wait">⏳ 대기 ${wt}</span>` : ''}${nd ? `<span class="igc-b2 red">답 필요 ${nd}</span>` : ''}${!wt && !nd ? '<span class="igc-b2 go">🔄 진행 중</span>' : ''}</span>` : nd ? `<span class="igc-badge red">답 필요 ${nd}</span>` : '<span class="igc-badge ok">✅ 다 답함</span>'}</div>
       <div class="igc-b"><div class="igc-t" title="${esc(title)}">${esc(title)}</div>
-        <div class="igc-m"><span>${esc(dayLabel(dayKey(m.at)))}</span>${on && kind !== 'going' ? '<span class="tag" title="자동 켜짐 — 확인한 답글(댓글 달기·수정 저장)은 차례대로 달아요">🔄</span>' : ''}${sp ? `<span class="tag or">${sp}</span>` : ''}${chk ? `<span class="tag red">확인 ${chk}</span>` : ''}<span class="r">💬${n(m.cc)}</span></div>
+        <div class="igc-m"><span>${esc(dayLabel(dayKey(m.at)))}</span>${on && kind !== 'going' ? '<span class="tag" title="자동 켜짐 — [댓글 달기] 누른 답글만 차례대로 달아요">🔄</span>' : ''}${sp ? `<span class="tag or">${sp}</span>` : ''}${chk ? `<span class="tag red">확인 ${chk}</span>` : ''}<span class="r">💬${n(m.cc)}</span></div>
         <div class="rb"><div class="rb-t"><span>${kind === 'going' && on ? `자동 ${auto1}` : '내 답'}</span><b>${got}<small>/${cs.length}</small></b></div><div class="rb-k"><i style="width:${pct}%;background:hsl(${Math.round(pct * 1.2)},78%,47%)"></i></div></div>
         ${kind === 'going' ? `<button class="btn red sm igc-stop" data-stop="${esc(mid)}">⏸ 자동 멈추기</button>` : ''}
       </div></div>`;
   };
   const grid = (list, kind) => `<div class="igrid">${list.map(x => card(x, kind)).join('')}</div>`;
   return renderKpis(by, need, going.length) + renderDaily() + renderToday() +   // 오늘 다녀올 맞팔은 진행 중 위 (사용자 261126)
-    (going.length ? `<div class="gh">🔄 진행 중 <span class="muted">${going.length}<span class="m-hide"> · 달릴 답글(줄에 올림·고친 글)이 남은 게시물 — 줄에 올린 순서대로, 다 달리면 답 필요·다 답함으로</span></span></div>` + renderQueue() + grid(going, 'going') : renderQueue()) +
+    (going.length ? `<div class="gh">🔄 진행 중 <span class="muted">${going.length}<span class="m-hide"> · [댓글 달기] 누른 답글이 남은 게시물 — 줄에 올린 순서대로, 다 달리면 답 필요·다 답함으로</span></span></div>` + renderQueue() + grid(going, 'going') : renderQueue()) +
     (open.length ? `<div class="gh red">🔴 답 필요 <span class="muted">${open.length}<span class="m-hide"> · 체크해서 위 [자동 시작]</span></span></div>` + grid(open, 'open') : '') +
     (done.length ? `<button class="gh gh-tg" data-donetg>✅ 다 답함 <span class="muted">${done.length} · ${S.openDoneP ? '접기 ▴' : '펼치기 ▾'}</span></button>` + (S.openDoneP ? grid(done, 'done') : '') : '');   // 기본 접힘 (사용자 261126)
 }
@@ -442,7 +442,7 @@ function renderPosts() {
 // 예상 시각 = 다음 차례(pace.next_at)부터 평균 6분 간격, 7~23시대만(봇과 같음, 사용자 261127 '7시부터 시작해도 돼'·'23시까지 해') — 간격이 무작위라 '쯤' (사용자 261126 '올릴 것들 일괄로 · 칸 차지 말고')
 function queueList() {
   const q = S.ctl.queue || {}, ed = S.ctl.edits || {}, au = S.ctl.auto_media || {}, sk = new Set(S.ctl.skip || []);
-  const L = Object.entries(S.st.comments || {}).filter(([id, c]) => c.status !== 'posted' && !sk.has(id) && !myReplies(c).length && (q[id] || (ed[id] && au[c.media])))
+  const L = Object.entries(S.st.comments || {}).filter(([id, c]) => c.status !== 'posted' && !sk.has(id) && !myReplies(c).length && q[id])   // 261221 [댓글 달기] 누른 것만
     .sort(([a, x], [b, y]) => (q[a] ? 0 : 1) - (q[b] ? 0 : 1) || (q[a] && q[b] ? (q[a] < q[b] ? -1 : 1) : (x.at < y.at ? -1 : 1)));
   let t = Math.max(Date.now(), Date.parse((S.st.pace || {}).next_at || '') || 0);
   return L.map(([id, c]) => {
@@ -524,7 +524,7 @@ function apiBattery() {
 function renderKpis(by, need, goingN) {
   const cs = Object.entries(S.st.comments || {}), lt = S.st.latest || {};
   const d30 = new Date(Date.now() - 30 * 864e5).toISOString();
-  const needC = cs.filter(([id, c]) => !myReplies(c).length && !skipWhy(id, c) && !((S.ctl.auto_media || {})[c.media] && ((S.ctl.queue || {})[id] || (S.ctl.edits || {})[id])) && ((S.st.media || {})[c.media] || {}).at >= d30).length;   // 대기(줄·저장)는 뺌   // 대시보드 요약과 같은 기준(30일 안 게시물)
+  const needC = cs.filter(([id, c]) => !myReplies(c).length && !skipWhy(id, c) && !(S.ctl.queue || {})[id] && ((S.st.media || {})[c.media] || {}).at >= d30).length;   // 대기(줄·저장)는 뺌   // 대시보드 요약과 같은 기준(30일 안 게시물)
   const d7 = new Date(Date.now() - 7 * 864e5).toISOString(), d3 = new Date(Date.now() - 3 * 864e5).toISOString();
   const c7 = cs.filter(([, c]) => c.at >= d7);
   const r7 = c7.filter(([, c]) => myReplies(c).length).length;
