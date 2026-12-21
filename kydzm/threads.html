@@ -479,6 +479,8 @@ function normalizeConfig(c) {
     // 하루 자동 답글 상한 (0 = 끔) — 관리 화면에서 저장해도 그대로 유지 (단계적 재개 261102)
     // 3일마다 링크 글 자리 (post.py link_day와 같게, 261207)
     link_every: Number(c.link_every || 0), link_hour: hh(c.link_hour || '20'), link_from: String(c.link_from || ''),
+    // 주 N개 매주 무작위 요일 (post.py link_week_days와 같게, 사용자 261221 '매주 랜덤하게')
+    link_per_week: Math.max(0, Math.min(7, Number(c.link_per_week || 0))),
     // 하루 게시 개수·시간 랜덤 (post.py day_plan과 같게, 사용자 261216)
     daily: c.daily && typeof c.daily === 'object' ? c.daily : null,
     ...(c.auto_per_day !== undefined ? { auto_per_day: Number(c.auto_per_day) } : {}) };
@@ -488,10 +490,22 @@ function mixPct() {
   const r = Number(((S.tuning || {}).mix || {})['일상']);
   return Math.round(Math.min(0.8, Math.max(0.2, Number.isFinite(r) ? r : 0.5)) * 100);
 }
+function mix32(x) {   // post.py _mix32와 같은 계산
+  x = x >>> 0;
+  x = Math.imul((x >>> 16) ^ x, 0x45d9f3b) >>> 0;
+  x = Math.imul((x >>> 16) ^ x, 0x45d9f3b) >>> 0;
+  return ((x >>> 16) ^ x) >>> 0;
+}
+function linkWeekDays(days, pw) {   // post.py link_week_days와 같게 — 그 주(월~일)의 링크 요일 pw개 (0=월)
+  const week = Math.floor((days + 3) / 7);
+  return [0, 1, 2, 3, 4, 5, 6].map(d => [mix32(week * 7 + d), d]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, pw).map(a => a[1]);
+}
 function linkDay(key) {
-  const c = S.config, n = c.link_every || 0;
-  if (!n || key.slice(11, 13) !== c.link_hour || key.slice(0, 10) < (c.link_from || '')) return false;
-  return Math.round(Date.parse(key.slice(0, 10) + 'T00:00:00Z') / 86400000) % n === 0;
+  const c = S.config, n = c.link_every || 0, pw = c.link_per_week || 0;
+  if (!(n || pw) || key.slice(11, 13) !== c.link_hour || key.slice(0, 10) < (c.link_from || '')) return false;
+  const days = Math.round(Date.parse(key.slice(0, 10) + 'T00:00:00Z') / 86400000);
+  if (pw) return linkWeekDays(days, pw).includes((days + 3) % 7);
+  return days % n === 0;
 }
 function wantKind(key) {
   if (linkDay(key)) return '수익화';
