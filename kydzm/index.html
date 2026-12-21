@@ -3476,7 +3476,7 @@ async function renderCoupangReport() {
         <div><div class="help">클릭</div><div style="font-size:20px;font-weight:800">${t.click.toLocaleString()}</div></div>
         <div><div class="help">주문</div><div style="font-size:20px;font-weight:800">${t.order}건</div></div>
         <div><div class="help">수익 (취소 뺌)</div><div style="font-size:20px;font-weight:800">${won(t.commission)}</div></div></div>
-      <div class="cp-src"><div class="cp-src-h"><span>어디서 들어왔나 <span class="cp-src-tip">· 줄 누르면 그것만</span></span><span>클릭</span><span>주문</span><span>수익</span></div>${Object.entries(G).map(([k, [label, l]]) => { const s2 = sum(l); if (k !== 'all' && k !== _cpFilter && !l.length) return '';   /* 어디서 들어왔나 (사용자 261126 스레드 성과 리포트에 있던 것 → 여기로): 줄 누르면 그것만 */
+      <div class="cp-src"><div class="cp-src-h"><span>어디서 들어왔나 <span class="cp-src-tip">· 줄 누르면 그것만</span></span><span>클릭</span><span>주문</span><span>수익</span></div>${Object.entries(G).map(([k, [label, l]]) => { const s2 = sum(l); if (k !== 'all' && k !== _cpFilter && !l.length && !['home', 'threads', 'other'].includes(k)) return '';   /* 홈페이지·스레드·그 외는 0이어도 보임 (사장님 261221 '0이라도 표기해줘') */   /* 어디서 들어왔나 (사용자 261126 스레드 성과 리포트에 있던 것 → 여기로): 줄 누르면 그것만 */
         return `<button type="button" class="cp-src-r${_cpFilter === k ? ' on' : ''}${label.startsWith('ㄴ') ? ' sub' : ''}" data-cpf="${k}"><span>${label}</span><span>${s2.click.toLocaleString()}</span><span>${s2.order}</span><b>${won(s2.commission)}</b></button>`; }).join('')}
 </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><b style="font-size:14px">기간 그래프</b>
