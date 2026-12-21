@@ -1,7 +1,7 @@
 /* 주간 리포트 팝업 + '확인함' 기록 (사용자 261130 '팝업창으로 띄워주면 어때? 확인완료 누르면 안나오게')
  * - 리포트: 비공개 cupas reports/{instagram,youtube,tiktok,threads,deals}.json (성과 분석과 같은 파일)
  * - 확인함: 비공개 cupas state/report_seen.json {ids:[], updated_at} — PC에서 확인하면 폰에서도 안 뜸
- * - 팝업은 주 1회 카드(badgeType weekly)만, 14일 안 것만. 숫자는 이 공개 저장소에 두지 않음.
+ * - 팝업은 주간 카드(badgeType weekly) 14일 안 것 + 월간 카드(monthly) 20일 안 것 (월간은 사장님 261221 '월간 분석카드도 팝업으로'). 숫자는 이 공개 저장소에 두지 않음.
  */
 (function () {
   const REPO = 'kydxyz-git/cupas';
@@ -10,7 +10,7 @@
     { key: 'tiktok', label: '틱톡' }, { key: 'threads', label: '쓰레드' }, { key: 'deals', label: '딜 보드' }, { key: 'search', label: '구글 검색' },
   ];
   const CH_LABEL = Object.fromEntries(CHANNELS.map(c => [c.key, c.label]));
-  const CH_COLOR = { youtube: '#e5322d', instagram: '#d6327a', tiktok: '#17b5b0', threads: '#6b6b6b', deals: '#2f9e5b' };
+  const CH_COLOR = { youtube: '#e5322d', instagram: '#d6327a', tiktok: '#17b5b0', threads: '#6b6b6b', deals: '#2f9e5b', search: '#2563eb' };
   const SEEN_PATH = 'state/report_seen.json';
   const LS_SEEN = 'kydz_report_seen';
   const SS_LATER = 'kydz_report_later';
@@ -74,6 +74,8 @@
   }
 
   function isWeekly(r) { return r.badgeType === 'weekly'; }
+  function isMonthly(r) { return r.badgeType === 'monthly'; }
+  function kindLabel(r) { return isMonthly(r) ? '월간 리포트' : '주간 리포트'; }
   function recent(r, days) {
     const cut = new Date(Date.now() + 9 * 3600e3 - days * 86400e3).toISOString().slice(0, 10);
     return (r.analyzedAt || '') >= cut;
@@ -145,10 +147,17 @@
   function cardHtml(r, i, n) {
     // 추천 > 바꾼 것 > 잘된·안된 > 규칙 순으로 두 칸만
     const pri = t => { const k = ['추천', '바꾼', '잘된', '규칙'].findIndex(w => (t || '').includes(w)); return k < 0 ? 9 : k; };
+    if (isMonthly(r)) {   // 월간: 첫 칸(한 달 요약) + '이번 달에 할 것'
+      const ss = r.sections || [], todo = ss.find(s => /할 것/.test(s.title || ''));
+      return cardInner(r, i, n, [ss[0], todo].filter((s, k, a) => s && a.indexOf(s) === k));
+    }
     const secs = (r.sections || []).filter(s => pri(s.title) < 9).sort((a, b) => pri(a.title) - pri(b.title)).slice(0, 2);
     const secsUse = secs.length ? secs : (r.sections || []).slice(0, 1);
+    return cardInner(r, i, n, secsUse);
+  }
+  function cardInner(r, i, n, secsUse) {
     return `
-      <div class="krp-top"><span class="krp-ch">${esc(CH_LABEL[r.channel] || r.channel)}</span><b>주간 리포트</b> · ${esc(r.analyzedAt)}<span class="krp-cnt">${i + 1} / ${n}</span></div>
+      <div class="krp-top"><span class="krp-ch">${esc(CH_LABEL[r.channel] || r.channel)}</span><b>${kindLabel(r)}</b> · ${esc(r.analyzedAt)}<span class="krp-cnt">${i + 1} / ${n}</span></div>
       <div class="krp-body">
         <div class="krp-title">${esc(r.title)}</div>
         <div class="krp-period">${esc(r.period || '')}</div>
@@ -165,14 +174,14 @@
     if (document.querySelector('.krp-back')) return;
     if (!token()) return;
     const [reports, seen] = await Promise.all([loadReports(), seenSet()]);
-    const list = reports.filter(r => isWeekly(r) && recent(r, 14) && !seen.has(r.id))
+    const list = reports.filter(r => ((isWeekly(r) && recent(r, 14)) || (isMonthly(r) && recent(r, 20))) && !seen.has(r.id))
       .sort((a, b) => (b.analyzedAt || '').localeCompare(a.analyzedAt || ''));
     if (!list.length) return;
     css();
     let i = 0;
     const back = document.createElement('div');
     back.className = 'krp-back';
-    back.innerHTML = '<div class="krp" role="dialog" aria-label="주간 리포트"><div class="krp-main"></div><div class="krp-foot"></div></div>';
+    back.innerHTML = '<div class="krp" role="dialog" aria-label="분석 리포트"><div class="krp-main"></div><div class="krp-foot"></div></div>';
     document.body.appendChild(back);
     const main = back.querySelector('.krp-main'), foot = back.querySelector('.krp-foot');
     const close = () => back.remove();

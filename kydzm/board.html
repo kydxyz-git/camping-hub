@@ -1280,7 +1280,7 @@ function postsHtml() {
 // ⏰ 자동화 — 예약 목록(cupas state/automations.json) + GitHub 실행 결과 (사용자 261117)
 // ════════════════════════════════════════════════════════════════════
 const AUTO_WHERE = { cloud: ['☁️', '클라우드 Claude'], actions: ['⚙️', 'GitHub'], worker: ['⚙️', '워커'], pc: ['💻', 'PC'] };
-const AUTO_FREQ = [['hourly', '매시'], ['multi', '하루 여러 번'], ['daily', '매일'], ['weekly', '매주'], ['once', '1회']];
+const AUTO_FREQ = [['hourly', '매시'], ['multi', '하루 여러 번'], ['daily', '매일'], ['weekly', '매주'], ['monthly', '매달'], ['once', '1회']];   // 매달 = 월간 리포트 (261221)
 // 자동화 목록 파일이 바뀌었으면 다시 읽음 — 예전엔 처음 한 번만 읽어서 Claude가 적은 실행 기록이 안 보였음 (261119)
 function autosStale() {
   if (S.posts && S.files && postsSig() !== S.postsSig) loadPosts();   // 올린 글 달력도 — 기억해 둔 옛 목록으로 열려서 새 글이 다음에 열 때야 보였음 (261216)
@@ -1327,12 +1327,18 @@ function autoWhen(a) {
   const wd = (a.wd || []).map(d => WD[d]).join('·');
   if (a.freq === 'once') { const at = onceAt(a); return `${md(at.slice(0, 10))} ${at.slice(11, 16)} 1회`; }
   if (a.freq === 'hourly') return '매시';
-  return (a.freq === 'weekly' ? `매주 ${wd} ` : a.freq === 'every3' ? '3일마다(1·4·7…일) ' : '') + a.times.join(' · ');
+  return (a.freq === 'weekly' ? `매주 ${wd} ` : a.freq === 'monthly' ? `매달 ${a.day || 1}일 ` : a.freq === 'every3' ? '3일마다(1·4·7…일) ' : '') + a.times.join(' · ');
 }
 // 가장 최근에 돌았어야 할 시각(KST Date) — 예정이 지났는데(+유예) 그 뒤 실행이 없으면 '안 돎'
 function lastDue(a, graceMin = 60) {
   const now = Date.now(), cands = [];
   const kst = (ymd, hm) => new Date(`${ymd}T${hm}:00+09:00`).getTime();
+  if (a.freq === 'monthly') {   // 매달 n일 — 이번 달·지난달 그날만 (예전엔 매일로 쳐서 다음 날부터 '안 돎', 261221)
+    const t = kstToday(), d = String(a.day || 1).padStart(2, '0');
+    const prevM = (() => { const y = +t.slice(0, 4), m = +t.slice(5, 7); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; })();
+    [t.slice(0, 7), prevM].forEach(ym => (a.times || []).forEach(hm => { if (/^\d\d:\d\d$/.test(hm)) cands.push(kst(`${ym}-${d}`, hm)); }));
+    return cands.filter(x => x + graceMin * 60e3 < now).sort((x, y) => y - x)[0] || 0;
+  }
   for (let back = 0; back < 8; back++) {
     const ymd = addDays(kstToday(), -back), wd = new Date(ymd + 'T00:00:00Z').getUTCDay();
     if (a.freq === 'weekly' && !(a.wd || []).includes(wd)) continue;
@@ -1500,7 +1506,7 @@ function autosHtml() {
     if (a.freq === 'once') { const at = onceAt(a); return `${md(at.slice(0, 10))} ${at.slice(11, 16)}`; }
     if (a.freq === 'hourly') return '';
     const t = a.times || [], wd = (a.wd || []).map(d => WD[d]).join('');
-    return (a.freq === 'weekly' ? `${wd} ` : '') + (t.length > 3 ? `${t[0]}~${t[t.length - 1]}` : t.join('·'));
+    return (a.freq === 'weekly' ? `${wd} ` : a.freq === 'monthly' ? `${a.day || 1}일 ` : '') + (t.length > 3 ? `${t[0]}~${t[t.length - 1]}` : t.join('·'));
   };
   h += `<table class="atbl"><tbody>`;
   list.forEach((a, k) => {
