@@ -191,6 +191,9 @@
     .kpi-value { font-size: 19px; }
     .card { padding: 18px; }
   }
+  .kind-chips { margin-top:-6px; }
+  .kind-chips .ch-chip { font-size:13px; padding:6px 12px; }
+  .kc-n { opacity:.55; font-size:12px; margin-left:2px; }
 </style>
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
@@ -273,6 +276,10 @@ async function loadData() {
 }
 let FILTER = (() => { try { return localStorage.getItem('kydz_insights_ch') || ''; } catch (e) { return ''; } })();
 let SHOW_OLD = false;
+// 월간·주간 따로 보기 (사장님 261221 '월별 주별 별도로 볼수 있게 해줘 채널별로') — 채널 칩과 같이 걸림
+const KINDS = [{ key: '', label: '전체' }, { key: 'monthly', label: '월간' }, { key: 'weekly', label: '주간' }, { key: 'etc', label: '분기·전략' }];
+const kindOf = r => (r.badgeType === 'monthly' || r.badgeType === 'month') ? 'monthly' : (r.badgeType === 'weekly' || r.badgeType === 'daily') ? 'weekly' : 'etc';
+let KIND = (() => { try { return localStorage.getItem('kydz_insights_kind') || ''; } catch (e) { return ''; } })();
 let SEEN = new Set();
 // 안 본 주간 카드 = NEW (팝업과 같은 기준: 주 1회 카드·14일 안·확인 완료 안 누름)
 function isNew(r) {
@@ -283,7 +290,8 @@ function isNew(r) {
 // ── 목록 ──
 function renderList() {
   const main = document.getElementById('main');
-  const all = [...(DATA.reports || [])].filter(r => !FILTER || r.channel === FILTER)
+  const inCh = (DATA.reports || []).filter(r => !FILTER || r.channel === FILTER);
+  const all = [...inCh].filter(r => !KIND || kindOf(r) === KIND)
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.analyzedAt.localeCompare(a.analyzedAt));
   // 매일 쌓이는 일간 리포트는 최근 7일만 펼치고 나머지는 접음
   const cutoff = new Date(Date.now() + 9 * 3600e3 - 7 * 86400e3).toISOString().slice(0, 10);
@@ -291,15 +299,17 @@ function renderList() {
   const reports = SHOW_OLD ? all : all.filter(r => !isOld(r));
   const hidden = all.length - reports.length;
   const chips = `<div class="ch-chips">${[{ key: '', label: '전체' }, ...CHANNELS].map(c =>
-    `<button class="ch-chip ${FILTER === c.key ? 'on' : ''}" data-ch="${c.key}">${c.label}</button>`).join('')}</div>`;
+    `<button class="ch-chip ${FILTER === c.key ? 'on' : ''}" data-ch="${c.key}">${c.label}</button>`).join('')}</div>
+    <div class="ch-chips kind-chips">${KINDS.map(k => { const n = k.key ? inCh.filter(r => kindOf(r) === k.key).length : inCh.length;
+      return `<button class="ch-chip ${KIND === k.key ? 'on' : ''}" data-kind="${k.key}">${k.label} <span class="kc-n">${n}</span></button>`; }).join('')}</div>`;
   // 리포트가 없는 채널도 같은 머리말·칩·폭으로 (사용자 261126 '인스타·전체랑 쓰레드·딜 보드랑 화면이 좀 달라')
   const head = `
     <div class="page-head">
       <div class="page-title">📈 분석 카드</div>
-      <div class="page-sub">${FILTER ? `${escapeHtml((CHANNELS.find(c => c.key === FILTER) || {}).label || '')} ` : ''}총 ${all.length}건 · 최신순</div>
+      <div class="page-sub">${FILTER ? `${escapeHtml((CHANNELS.find(c => c.key === FILTER) || {}).label || '')} ` : ''}${KIND ? `${escapeHtml((KINDS.find(k => k.key === KIND) || {}).label || '')} ` : ''}총 ${all.length}건 · 최신순</div>
     </div>`;
   if (!reports.length) {
-    main.innerHTML = head + chips + '<div class="card empty">아직 이 채널의 분석 리포트가 없어요 — 주 1회 리포트가 만들어지면 여기 쌓여요</div>';
+    main.innerHTML = head + chips + `<div class="card empty">${KIND === 'monthly' ? '아직 이 채널의 월간 리포트가 없어요' : '아직 이 채널의 분석 리포트가 없어요 — 주 1회 리포트가 만들어지면 여기 쌓여요'}</div>`;
     bindChips();
     return;
   }
@@ -325,7 +335,12 @@ function renderList() {
   if (ob) ob.onclick = () => { SHOW_OLD = true; renderList(); };
 }
 function bindChips() {
-  document.querySelectorAll('.ch-chip').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => {
+    KIND = b.dataset.kind; SHOW_OLD = false;
+    try { localStorage.setItem('kydz_insights_kind', KIND); } catch (e) {}
+    renderList();
+  });
+  document.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {
     FILTER = b.dataset.ch; SHOW_OLD = false;
     try { localStorage.setItem('kydz_insights_ch', FILTER); } catch (e) {}
     renderList();
