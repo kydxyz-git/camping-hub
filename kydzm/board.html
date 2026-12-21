@@ -483,7 +483,7 @@
 <div class="app" id="app">
   <div class="topbar">
     <div class="topbar-title"><span class="save-dot" id="save-dot" title="저장됨"></span>운영판 <span class="date" id="today-label"></span></div>
-    <div class="topbar-r"><button class="push-btn" id="push-btn" style="display:none"></button><a class="topbar-link" href="./">← 관리자 홈</a></div>
+    <div class="topbar-r"><a class="push-btn" id="blogdesk-btn" href="blogdesk:open" style="display:none;text-decoration:none">✍️ 블로그 예약</a><button class="push-btn" id="push-btn" style="display:none"></button><a class="topbar-link" href="./">← 관리자 홈</a></div>
   </div>
   <div class="wrap" id="main"></div>
 </div>
@@ -2480,6 +2480,7 @@ async function start() {
   if (window.kydzNav) kydzNav.onView(v => { if (!v) return; closeSheet(true); S.tab = v.tab; S.project = null; setPf(v.pf, true); window.scrollTo(0, 0); }, { tab: S.tab, pf: S.pf });
   if (!getToken()) { render(); return; }
   $('#main').innerHTML = '<div class="card muted">불러오는 중...</div>';
+  if (/Windows/.test(navigator.userAgent)) $('#blogdesk-btn').style.display = '';   // PC에 깔린 '블로그 예약' 프로그램 띄우기 (사장님 261221)
   pushButton();
   if (loadSnapshot()) render();
   try { await load(); S.fromSnap = false; render(); }
