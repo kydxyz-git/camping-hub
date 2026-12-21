@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kydz.kr/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
-  <url><loc>https://kydz.kr/camps/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://kydz.kr/gear/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kydz.kr/foods/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kydz.kr/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
+  <url><loc>https://kydz.kr/camps/</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kydz.kr/gear/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kydz.kr/foods/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://kydz.kr/series/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://kydz.kr/camps/%EB%B4%89%ED%99%94%EB%B3%84%EC%BA%A0%ED%95%91%EC%9E%A5/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://kydz.kr/camps/%ED%95%A9%EC%B2%9C%ED%98%B8%EC%BD%94%EC%A7%80%EC%BA%A0%ED%95%91%EC%9E%A5/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -69,6 +69,7 @@
   <url><loc>https://kydz.kr/camps/%EC%B9%A0%EA%B3%A1%EB%B3%B4%EC%98%A4%ED%86%A0%EC%BA%A0%ED%95%91%EC%9E%A5/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://kydz.kr/camps/%EC%BA%A0%ED%94%84%ED%95%98%EB%8B%A4/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://kydz.kr/camps/%EC%BA%A0%ED%95%91%EB%8A%90%EB%A3%A8/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kydz.kr/camps/%ED%8F%AC%EC%B2%9C-%EB%82%98%EB%AC%B4%EC%83%88%EC%BA%A0%ED%95%91%EC%9E%A5/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://kydz.kr/camps/%ED%8F%AC%ED%95%AD%EB%B0%B1%EA%B2%BD%EC%98%A4%ED%86%A0%EC%BA%A0%ED%95%91%EC%9E%A5/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://kydz.kr/camps/%ED%8F%AC%ED%95%AD%EB%B9%84%EC%86%90%EB%86%8D%EC%9E%A5/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://kydz.kr/camps/%ED%95%98%EB%8A%98%EC%95%84%EB%9E%98%EC%B2%AB%EB%8F%99%EB%84%A4/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
