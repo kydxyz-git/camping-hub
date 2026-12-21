@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-14T23:02:39+09:00",
+  "checked_at": "2026-12-21T14:36:15+09:00",
   "main_af": "AF7202884",
   "counts": {
-    "unknown": 102,
-    "ok": 11,
-    "soldout": 2
+    "unknown": 104,
+    "ok": 12,
+    "soldout": 1
   },
   "results": {
     "item_b8ba2f7683": {
@@ -905,6 +905,19 @@
       "product_id": "9585586384",
       "detail": "상품 페이지 확인 불가 (응답 403)"
     },
+    "item_c2320c7da5": {
+      "type": "items",
+      "name": "오아 플렌티플렛 4L",
+      "url": "https://naver.me/GFsxghEm",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "9609372358",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1026151838834304?channelProductNo=9609372358"
+      ]
+    },
     "item_01341cf27d": {
       "type": "items",
       "name": "행거전문가 스탠드행거",
@@ -952,6 +965,19 @@
       "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
       "chain": [
         "https://brandconnect.naver.com/affiliates/1026163073629536?channelProductNo=5704291673"
+      ]
+    },
+    "item_1c1ca616d6": {
+      "type": "items",
+      "name": "오아 포그밍L 코듀 전기담요",
+      "url": "https://naver.me/FP80GI7S",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "12447845950",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1028564908295904?channelProductNo=12447845950"
       ]
     },
     "food_6b6f5c2711": {
@@ -1052,10 +1078,10 @@
       "name": "[한식곳간] 아롱사태 수육전",
       "url": "https://lounge.kurly.com/link/AqHZ-WVJr",
       "shop": "kurly",
-      "status": "soldout",
+      "status": "ok",
       "af": "",
       "product_id": "1001544670",
-      "detail": "컬리 품절"
+      "detail": ""
     },
     "food_872f7a766d": {
       "type": "foods",
@@ -1207,10 +1233,10 @@
       "name": "[미트클레버] 대구막창",
       "url": "https://lounge.kurly.com/link/ZkAJ-GLef",
       "shop": "kurly",
-      "status": "ok",
+      "status": "soldout",
       "af": "",
       "product_id": "5025443",
-      "detail": ""
+      "detail": "컬리 품절"
     },
     "food_30c65e28ab": {
       "type": "foods",
@@ -1227,10 +1253,10 @@
       "name": "칼집 군밤용 처음밤 400g (특대)",
       "url": "https://lounge.kurly.com/link/KEPa-RPcf",
       "shop": "kurly",
-      "status": "soldout",
+      "status": "ok",
       "af": "",
       "product_id": "5049917",
-      "detail": "컬리 품절"
+      "detail": ""
     },
     "food_46e90007f7": {
       "type": "foods",
