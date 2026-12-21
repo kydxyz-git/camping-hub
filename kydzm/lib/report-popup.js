@@ -129,6 +129,16 @@
 .krp{border-top:6px solid var(--krp-c,#888)}
 .krp-ch{background:var(--krp-c,#888)!important;color:#fff!important}
 .krp-one{border-left:4px solid var(--krp-c,#888)}
+/* 세 줄 요약 (261221) */
+.krp-title{font-size:21px;line-height:1.35;margin:8px 0 14px}
+.krb-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.krb-num{border:1px solid var(--line,#eee);border-radius:12px;padding:12px 8px;text-align:center}
+.krb-num .v{font-size:22px;font-weight:900;line-height:1.2;word-break:keep-all}
+.krb-num .l{font-size:12px;color:var(--muted,#888);margin-top:4px}
+.krb-lines{display:flex;flex-direction:column;gap:8px}
+.krb-line{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--soft,#f6f6f6);font-size:15px;line-height:1.5;font-weight:600}
+.krb-line .ic{flex:none}
+.krb-line.todo{border-left:4px solid var(--krp-c,#888)}
 `;
     document.head.appendChild(st);
   }
@@ -144,26 +154,31 @@
     return `<div class="krp-item">${tag ? `<span class="tag ${cls}">${esc(tag)}</span>` : ''}<b>${esc(head)}</b>${why ? `<span class="why">${esc(why)}</span>` : ''}</div>`;
   }
 
-  function cardHtml(r, i, n) {
-    // 추천 > 바꾼 것 > 잘된·안된 > 규칙 순으로 두 칸만
-    const pri = t => { const k = ['추천', '바꾼', '잘된', '규칙'].findIndex(w => (t || '').includes(w)); return k < 0 ? 9 : k; };
-    if (isMonthly(r)) {   // 월간: 첫 칸(한 달 요약) + '이번 달에 할 것'
-      const ss = r.sections || [], todo = ss.find(s => /할 것/.test(s.title || ''));
-      return cardInner(r, i, n, [ss[0], todo].filter((s, k, a) => s && a.indexOf(s) === k));
-    }
-    const secs = (r.sections || []).filter(s => pri(s.title) < 9).sort((a, b) => pri(a.title) - pri(b.title)).slice(0, 2);
-    const secsUse = secs.length ? secs : (r.sections || []).slice(0, 1);
-    return cardInner(r, i, n, secsUse);
+  // 세 줄 요약 (사장님 261221 '눈에 안들어와 핵심만 요약해서 보여줘', '주간도 마찬가지') — 카드의 brief가 있으면 그대로,
+  // 없으면(옛 카드) 숫자 3개 + '할 것' 첫 줄만 잘라서. 자세한 건 '자세히'로.
+  function cut(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); const k = s.indexOf(' — '); if (k > 0) s = s.slice(0, k); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function briefOf(r) {
+    if (r.brief && (r.brief.nums || r.brief.good || r.brief.todo)) return { nums: (r.brief.nums || []).slice(0, 3), good: r.brief.good || '', bad: r.brief.bad || '', todo: r.brief.todo || '' };
+    const ss = r.sections || [];
+    const todoSec = ss.find(x => /할 것|추천|다음 주|이번 주|이번 달/.test(x.title || ''));
+    return {
+      nums: (r.kpis || []).slice(0, 3).map(k => ({ v: k.value, l: k.label })),
+      good: '', bad: '',
+      todo: todoSec ? cut((todoSec.body || [])[0] || todoSec.action, 60) : '',
+    };
   }
-  function cardInner(r, i, n, secsUse) {
+  function briefHtml(r, cls) {
+    const b = briefOf(r);
+    const nums = b.nums.length ? `<div class="${cls}-nums">${b.nums.map(x => `<div class="${cls}-num"><div class="v">${esc(x.v)}</div><div class="l">${esc(x.l)}</div></div>`).join('')}</div>` : '';
+    const line = (ic, t, c) => t ? `<div class="${cls}-line ${c}"><span class="ic">${ic}</span><span>${esc(t)}</span></div>` : '';
+    return nums + `<div class="${cls}-lines">${line('👍', b.good, 'good')}${line('👎', b.bad, 'bad')}${line('👉', b.todo, 'todo')}</div>`;
+  }
+  function cardHtml(r, i, n) {
     return `
       <div class="krp-top"><span class="krp-ch">${esc(CH_LABEL[r.channel] || r.channel)}</span><b>${kindLabel(r)}</b> · ${esc(r.analyzedAt)}<span class="krp-cnt">${i + 1} / ${n}</span></div>
       <div class="krp-body">
         <div class="krp-title">${esc(r.title)}</div>
-        <div class="krp-period">${esc(r.period || '')}</div>
-        <div class="krp-one">${esc(r.oneLiner || '')}</div>
-        ${(r.kpis || []).length ? `<div class="krp-kpis">${r.kpis.slice(0, 4).map(k => `<div class="krp-kpi"><div class="l">${esc(k.label)}</div><div class="v">${esc(k.value)}</div>${k.sub ? `<div class="s">${esc(k.sub)}</div>` : ''}</div>`).join('')}</div>` : ''}
-        ${secsUse.map(s => `<div class="krp-sec"><h4>${esc(s.title)}</h4>${(s.body || []).slice(0, 4).map(itemHtml).join('')}${s.action ? `<div class="act">→ ${esc(s.action)}</div>` : ''}</div>`).join('')}
+        ${briefHtml(r, 'krb')}
       </div>`;
   }
 
@@ -210,5 +225,5 @@
     draw();
   }
 
-  window.kydzReports = { popup, seenSet, markSeen, loadReports };
+  window.kydzReports = { popup, seenSet, markSeen, loadReports, briefOf, briefHtml };
 })();

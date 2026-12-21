@@ -116,6 +116,16 @@
   .report-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
   .report-period { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
   .report-oneliner { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+  /* 세 줄 요약 (사장님 261221 '핵심만 요약해서') — 숫자 3개 + 👍👎👉 */
+  .kib-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 10px; }
+  .kib-num { border: 1px solid var(--line); border-radius: 10px; padding: 9px 6px; text-align: center; background: var(--card); }
+  .kib-num .v { font-size: 19px; font-weight: 900; line-height: 1.2; word-break: keep-all; }
+  .kib-num .l { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .kib-lines { display: flex; flex-direction: column; gap: 6px; }
+  .kib-line { display: flex; gap: 8px; font-size: 14px; line-height: 1.5; font-weight: 600; }
+  .kib-line .ic { flex: none; }
+  .kib-detail { margin: 0 0 16px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+  .kib-detail .kib-line { font-size: 15px; }
 
   /* ── 상세 ── */
   .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 16px; cursor: pointer; }
@@ -204,7 +214,7 @@
 <script src="lib/passkey.js?v=261103c"></script>
 <link rel="stylesheet" href="lib/theme.css?v=261126o">
 <script src="lib/nav.js?v=261216b"></script>
-<script src="lib/report-popup.js?v=261130c"></script>
+<script src="lib/report-popup.js?v=261221b"></script>
 </head>
 <body>
 
@@ -336,8 +346,8 @@ function renderList() {
           ${hl(r) === 'month' ? '<span class="hl-tag">최신 월간</span>' : hl(r) === 'week' ? '<span class="hl-tag">최근 한 달</span>' : ''}
         </div>
         <div class="report-title">${escapeHtml(r.title)}</div>
-        <div class="report-period">대상 기간 ${escapeHtml(r.period)}</div>
-        <div class="report-oneliner">${escapeHtml(r.oneLiner)}</div>
+        ${(r.brief || r.badgeType === 'weekly' || r.badgeType === 'monthly') && window.kydzReports && kydzReports.briefHtml ? `<div class="kib">${kydzReports.briefHtml(r, 'kib')}</div>` : `<div class="report-period">대상 기간 ${escapeHtml(r.period)}</div>
+        <div class="report-oneliner">${escapeHtml(r.oneLiner)}</div>`}
       </a>
     `).join('')}
     ${hidden ? `<button class="btn old-btn" id="show-old">이전 일간 리포트 ${hidden}건 더 보기</button>` : ''}
@@ -421,6 +431,7 @@ function renderDetail(report) {
       <div class="page-sub">대상 기간 ${escapeHtml(report.period)}</div>
       <div class="detail-analyzed">🕐 ${report.badgeType === 'strategy' ? '수립일' : '분석일'} ${fmtDate(report.analyzedAt)} (${dday(report.analyzedAt)})</div>
     </div>
+    ${window.kydzReports && kydzReports.briefHtml && (report.brief || report.badgeType === 'weekly' || report.badgeType === 'monthly') ? `<div class="kib kib-detail">${kydzReports.briefHtml(report, 'kib')}</div>` : ''}
     <div class="oneliner-card">${escapeHtml(report.oneLiner)}</div>
     <div class="kpi-grid">${kpiHtml}</div>
     ${trendHtml}
