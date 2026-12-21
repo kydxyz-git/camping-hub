@@ -528,7 +528,7 @@ function wantKind(key) {
   return k;
 }
 // post.py topic_of / topic_score / rank_pool / choose와 같은 계산 (주간 튜닝, 261116)
-const TUNE_WINDOW = 5, POLL_GAP_HOURS = 48;
+const TUNE_WINDOW = 8, POLL_GAP_HOURS = 48, DIVERSE_RECENT = 7, DIVERSE_MAX = 2;
 const postText = p => `${p.name || ''} ${p.body || ''}`;
 const isPoll = p => String(p.body || '').includes('①');
 // 261130: 주제는 묶음(tuning.groups — 없으면 낱말 그대로), 점수 = 해당 주제 중 가장 높은 것 + 형식 점수(tuning.formats)
@@ -559,17 +559,26 @@ function topicScore(p) {
   const sc = hits.length ? Math.max(...hits.map(k => w[k])) : 0;
   return sc + Number(((S.tuning || {}).formats || {})[postFormat(p)] || 0);
 }
-function rankPool(pool, lastTopic) {
+// post.py rank_pool과 같게 — 최근 7개에 같은 주제 2개까지, 시각마다 반반: 점수 높은 글 / 최근에 안 나간 주제 먼저 (사용자 261221 '봇 같아 보여·다양하게')
+function rankPool(pool, recent = [], slot = '') {
   pool = pool.slice(0, TUNE_WINDOW);
   if (!pool.length || !(Object.keys((S.tuning || {}).words || {}).length || Object.keys((S.tuning || {}).formats || {}).length)) return pool[0] || null;
-  const order = pool.map((_, i) => i).sort((a, b) => (topicScore(pool[b]) - topicScore(pool[a])) || (a - b));
-  for (const i of order) if (!lastTopic || topicOf(pool[i]) !== lastTopic) return pool[i];
+  const last = recent.length ? recent[recent.length - 1] : '', win = recent.slice(-DIVERSE_RECENT);
+  const tops = pool.map(topicOf), idx = pool.map((_, i) => i);
+  let ok = idx.filter(i => !tops[i] || (tops[i] !== last && win.filter(t => t === tops[i]).length < DIVERSE_MAX));
+  if (!ok.length) ok = idx.filter(i => !tops[i] || tops[i] !== last);
+  if (!ok.length) ok = idx;
+  let order;
+  if (slot && h32(slot + '|diverse') % 2 === 0) {
+    const seen = t => { if (!t) return -1; let j = -1; recent.forEach((r, k) => { if (r === t) j = k; }); return j; };
+    order = ok.slice().sort((a, b) => (seen(tops[a]) - seen(tops[b])) || (a - b));
+  } else order = ok.slice().sort((a, b) => (topicScore(pool[b]) - topicScore(pool[a])) || (a - b));
   return pool[order[0]];
 }
-function chooseFor(cands, kind, noPoll = false, lastTopic = '') {
+function chooseFor(cands, kind, noPoll = false, recent = [], slot = '') {
   if (noPoll) cands = cands.filter(p => !isPoll(p));
   if (!kind) return cands[0] || null;
-  for (const k of [kind, ...(FALLBACK_KINDS[kind] || [])]) { const p = rankPool(cands.filter(x => x.kind === k), lastTopic); if (p) return p; }
+  for (const k of [kind, ...(FALLBACK_KINDS[kind] || [])]) { const p = rankPool(cands.filter(x => x.kind === k), recent, slot); if (p) return p; }
   return cands.find(x => x.kind !== '수익화') || null;
 }
 const livePosts = () => S.posts.filter(p => !S.deleted.has(p.id));
@@ -666,17 +675,17 @@ function scheduleMap() {
   const ready = livePosts().filter(p => (p.status || '대기') === '대기' && p.kind !== '특가' && !buildPost(p).problem);
   const slots = S.config.paused ? [] : upcomingSlots(ready.length * 2);
   const m = {}, left = [...ready];
-  // post.py plan()과 같게 — 투표 글 48시간 간격, 바로 전 글과 같은 주제 피하기
+  // post.py plan()과 같게 — 투표 글 48시간 간격, 최근 주제 겹치기 피하기
   const done = livePosts().filter(p => ['게시완료', '댓글실패'].includes(p.status) && p.posted_at).sort((a, b) => a.posted_at < b.posted_at ? -1 : 1);
   const polls = done.filter(isPoll);
   let lastPoll = polls.length ? new Date(polls[polls.length - 1].posted_at) : null;
-  let lastTopic = done.length ? topicOf(done[done.length - 1]) : '';
+  const recent = done.slice(-10).map(topicOf);
   for (const s of slots) {
     const t = new Date(`${s.slice(0, 10)}T${s.slice(11, 13)}:00:00+09:00`);
-    const p = chooseFor(left, wantKind(s), !!(lastPoll && t - lastPoll < POLL_GAP_HOURS * 3600e3), lastTopic);
+    const p = chooseFor(left, wantKind(s), !!(lastPoll && t - lastPoll < POLL_GAP_HOURS * 3600e3), recent, s);
     if (!p) continue;
     left.splice(left.indexOf(p), 1); m[p.id] = s;
-    lastTopic = topicOf(p);
+    recent.push(topicOf(p));
     if (isPoll(p)) lastPoll = t;
   }
   ready.forEach(p => { if (!(p.id in m)) m[p.id] = null; });
