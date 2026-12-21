@@ -106,6 +106,12 @@
   .badge-monthly { background: var(--brand); color: var(--brand-fg); }
   .badge-strategy { background: var(--info); color: #fff; }
   .report-card.is-pinned { border-left-color: var(--info); }
+  /* 색 구분 (사장님 261221 '월간은 최신꺼 색넣고 주간은 현재기준으로 한달치 색넣고') — 채널마다 가장 최근 월간 1장 · 오늘부터 30일 안 주간 */
+  .report-card.hl-month { border-left: 6px solid #f2c94c; background: linear-gradient(90deg, rgba(242,201,76,.16), rgba(242,201,76,.04) 60%), var(--card); }
+  .report-card.hl-week { border-left: 6px solid #2f9e5b; background: linear-gradient(90deg, rgba(47,158,91,.16), rgba(47,158,91,.04) 60%), var(--card); }
+  .hl-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+  .hl-month .hl-tag { background: #f2c94c; color: #1a1a1a; }
+  .hl-week .hl-tag { background: #2f9e5b; color: #fff; }
   .report-date { font-size: 12px; color: var(--muted); font-weight: 600; }
   .report-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
   .report-period { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
@@ -298,6 +304,11 @@ function renderList() {
   const isOld = r => r.badgeType === 'daily' && r.analyzedAt < cutoff;
   const reports = SHOW_OLD ? all : all.filter(r => !isOld(r));
   const hidden = all.length - reports.length;
+  // 색: 채널마다 가장 최근 월간 1장 + 30일 안 주간 (목록을 걸러도 기준은 그 채널 전체)
+  const lastMonth = {};
+  (DATA.reports || []).filter(r => kindOf(r) === 'monthly').forEach(r => { const c = r.channel || ''; if (!lastMonth[c] || (r.analyzedAt || '') > (lastMonth[c].analyzedAt || '')) lastMonth[c] = r; });
+  const cut30 = new Date(Date.now() + 9 * 3600e3 - 30 * 86400e3).toISOString().slice(0, 10);
+  const hl = r => lastMonth[r.channel || ''] === r ? 'month' : (r.badgeType === 'weekly' && (r.analyzedAt || '') >= cut30) ? 'week' : '';
   const chips = `<div class="ch-chips">${[{ key: '', label: '전체' }, ...CHANNELS].map(c =>
     `<button class="ch-chip ${FILTER === c.key ? 'on' : ''}" data-ch="${c.key}">${c.label}</button>`).join('')}</div>
     <div class="ch-chips kind-chips">${KINDS.map(k => { const n = k.key ? inCh.filter(r => kindOf(r) === k.key).length : inCh.length;
@@ -316,12 +327,13 @@ function renderList() {
   main.innerHTML = `${head}
     ${chips}
     ${reports.map(r => `
-      <a class="card report-card ${r.pinned ? 'is-pinned' : ''}" href="#${escapeHtml(r.id)}">
+      <a class="card report-card ${r.pinned ? 'is-pinned' : ''} ${hl(r) ? 'hl-' + hl(r) : ''}" href="#${escapeHtml(r.id)}">
         <div class="report-meta">
           <span class="badge ch-badge">${escapeHtml(CH_LABEL[r.channel] || r.channel || '')}</span>
           <span class="badge ${badgeClass(r.badgeType)}">${escapeHtml(r.badge)}</span>
           <span class="report-date">${r.badgeType === 'strategy' ? '수립일' : '분석일'} ${fmtDate(r.analyzedAt)} · ${dday(r.analyzedAt)}</span>
           ${isNew(r) ? '<span class="badge new-badge">NEW</span>' : ''}
+          ${hl(r) === 'month' ? '<span class="hl-tag">최신 월간</span>' : hl(r) === 'week' ? '<span class="hl-tag">최근 한 달</span>' : ''}
         </div>
         <div class="report-title">${escapeHtml(r.title)}</div>
         <div class="report-period">대상 기간 ${escapeHtml(r.period)}</div>
