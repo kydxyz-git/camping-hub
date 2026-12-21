@@ -72,6 +72,7 @@
   .lc .b { min-width:0; flex:1; }
   .lc .nm { font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .lc .why { font-size:12.5px; margin:2px 0 4px; }
+  .lc .why.sold { color:var(--muted); font-weight:700; } .okb.sold { color:var(--muted); border-color:var(--line); }
   .lc .why.bad { color:var(--danger); font-weight:700; } .lc .why.chk { color:var(--warn); font-weight:700; }
   .chips { display:flex; flex-wrap:wrap; gap:4px; font-size:11px; color:var(--muted); }
   .chips span { background:var(--soft); border-radius:8px; padding:1px 7px; }
@@ -137,7 +138,7 @@ async function saveConfirm(id, val) {
     cur.updated_at = nowKst();
     const body = JSON.stringify(cur, null, 2) + '\n';
     const put = await fetch(`${RP}/contents/${CONF_PATH}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: `chore(links): 링크 ${val ? '정상 확인' : '확인 취소'}`, content: btoa(unescape(encodeURIComponent(body))), ...(sha ? { sha } : {}) }) });
+      body: JSON.stringify({ message: `chore(links): 링크 ${val ? (val.soldout ? '품절 표시' : '정상 확인') : '확인 취소'}`, content: btoa(unescape(encodeURIComponent(body))), ...(sha ? { sha } : {}) }) });
     if (put.ok) return cur;
     if (put.status !== 409 && put.status !== 422) throw new Error(`저장 실패 ${put.status}`);
     await new Promise(res => setTimeout(res, 600 + i * 800));
@@ -202,10 +203,10 @@ function card(e) {
   const thumb = String(e.x.thumb || '').replace(/^\.\//, '../');
   return `<div class="lc ${e.lv}">
     ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : '<img alt="">'}
-    <div class="b"><div class="nm"><span class="shop" style="background:${col}">${nm}</span>${esc(e.x.name)}</div>
-      <div class="why ${e.lv}">${esc(e.why)}</div>
+    <div class="b"><div class="nm"><span class="shop" style="background:${col}">${nm}</span>${e.sold ? '<span class="shop" style="background:#8a8f98">품절</span>' : ''}${esc(e.x.name)}</div>
+      <div class="why ${e.lv}${e.sold ? ' sold' : ''}">${esc(e.why)}</div>
       ${e.chips.length ? `<div class="chips">${e.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
-      <div class="acts"><a href="${esc(e.x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><a href="./#${e.type}/${e.idx}">수정</a>${e.canOk && !e.mine ? `<button class="okb" data-ok="${esc(e.x.id)}" title="직접 열어 봤더니 정상 — 링크를 바꾸기 전까지 정상으로">✓ 정상 확인</button>` : ''}${e.mine ? `<button class="okb undo" data-undo="${esc(e.x.id)}" title="내 확인 취소 — 점검 결과대로">확인 취소</button>` : ''}<span class="muted" style="margin-left:auto;align-self:center">${e.type === 'items' ? '장비' : '먹거리'}</span></div>
+      <div class="acts"><a href="${esc(e.x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><a href="./#${e.type}/${e.idx}">수정</a>${e.canOk && !e.mine ? `<button class="okb" data-ok="${esc(e.x.id)}" title="직접 열어 봤더니 정상 — 링크를 바꾸기 전까지 정상으로">✓ 정상 확인</button>` : ''}${e.canSold && !e.mine ? `<button class="okb sold" data-sold="${esc(e.x.id)}" title="품절이지만 정상 칸에 둠 — 홈페이지엔 그대로, 여기서만 품절로 보임">품절</button>` : ''}${e.mine ? `<button class="okb undo" data-undo="${esc(e.x.id)}" title="내 확인 취소 — 점검 결과대로">확인 취소</button>` : ''}<span class="muted" style="margin-left:auto;align-self:center">${e.type === 'items' ? '장비' : '먹거리'}</span></div>
     </div></div>`;
 }
 
@@ -219,10 +220,13 @@ function render(d) {
       let [lv, why, chips, sold] = judge(x, lc, api, chrome, mainAf), mine = false;
       const canOk = lv === 'chk' || lv === 'unk' || (lv === 'bad' && sold);   // 문제 칸은 판매 종료·품절 판정만(깨짐·코드 다름 X) — 사용자 261201 '해'
       const cf = ((d.conf || {}).items || {})[x.id];
-      if (cf && cf.url === String(x.url || '').trim() && canOk) {
-        chips = [`점검: ${why}`, ...chips]; lv = 'ok'; why = `내가 직접 확인함 ${when(cf.at).split(' ')[0]}`; mine = true;
+      const canSold = canOk || lv === 'ok';   // 품절 표시 (사장님 261221 '품절 체크해도 정상으로, 관리자에서만 품절인지 보게') — 깨짐·코드 다름은 X
+      let sold2 = false;
+      if (cf && cf.url === String(x.url || '').trim() && (cf.soldout ? canSold : canOk)) {
+        chips = [`점검: ${why}`, ...chips]; lv = 'ok'; sold2 = !!cf.soldout;
+        why = cf.soldout ? `품절 — 내가 표시함 ${when(cf.at).split(' ')[0]} (홈페이지엔 그대로 보임)` : `내가 직접 확인함 ${when(cf.at).split(' ')[0]}`; mine = true;
       }
-      all.push({ x, type, idx, lv, why, chips, mine, canOk, shop: shopOf(x.url) });
+      all.push({ x, type, idx, lv, why, chips, mine, canOk, canSold, sold: sold2, shop: shopOf(x.url) });
     });
   const by = Object.fromEntries(LEVELS.map(([k]) => [k, all.filter(e => e.lv === k)]));
   const show = S.filter === 'all' ? all : all.filter(e => e.shop === S.filter);
@@ -232,7 +236,7 @@ function render(d) {
     <div class="row" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
       <div><b style="font-size:18px">🔗 링크 점검</b> <span class="muted">홈페이지 장비·먹거리 링크 ${all.length}개 · 링크는 자동으로 고치지 않음</span></div>
     </div>
-    <div class="kpis">${LEVELS.map(([k, l]) => `<div class="kpi"><div class="l">${esc(l.split(' — ')[0])}</div><div class="v">${by[k].length}</div></div>`).join('')}</div>
+    <div class="kpis">${LEVELS.map(([k, l]) => `<div class="kpi"><div class="l">${esc(l.split(' — ')[0])}</div><div class="v">${by[k].length}</div></div>`).join('')}<div class="kpi"><div class="l">품절 표시</div><div class="v">${all.filter(e => e.sold).length}</div></div></div>
     <div class="gh">점검 3가지</div>
     <div class="src">
       <div class="s"><b>🔎 쿠팡 검색 (월 04:10)</b>${api ? `${when(api.checked_at)} · 판매 중 ${api.counts?.found ?? '-'} · 검색에 없음 ${api.counts?.not_found ?? '-'}` : '<span class="muted">cupas 토큰이 없거나 결과 없음</span>'}</div>
@@ -240,8 +244,8 @@ function render(d) {
       <div class="s"><b>☁️ 서버 점검 (월 09:10)</b>${lc ? `${when(lc.checked_at)} · 컬리·네이버는 여기 · 쿠팡은 서버를 막아 대부분 확인 불가` : '<span class="muted">결과 없음</span>'}</div>
     </div>
     ${shops.length > 1 ? `<div class="filter">${[['all', '전체'], ...shops.map(s => [s, (SHOP[s] || ['기타'])[0]])].map(([k, l]) => `<button data-f="${k}" class="${S.filter === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>` : ''}
-    ${LEVELS.map(([k, l]) => { const xs = show.filter(e => e.lv === k); if (!xs.length) return '';
-      return `<details class="grp" ${k === 'bad' || k === 'chk' ? 'open' : ''}><summary>${esc(l)} <span class="muted">${xs.length}</span></summary><div class="lgrid">${xs.map(card).join('')}</div></details>`; }).join('')}
+    ${LEVELS.map(([k, l]) => { const xs = show.filter(e => e.lv === k).sort((a, b) => (b.sold ? 1 : 0) - (a.sold ? 1 : 0)); if (!xs.length) return ''; const ns = xs.filter(e => e.sold).length;
+      return `<details class="grp" ${k === 'bad' || k === 'chk' ? 'open' : ''}><summary>${esc(l)} <span class="muted">${xs.length}${ns ? ` · 품절 표시 ${ns}` : ''}</span></summary><div class="lgrid">${xs.map(card).join('')}</div></details>`; }).join('')}
   `;
   $('#main').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; render(d); });
   const act = async (b, id, val) => {
@@ -251,6 +255,7 @@ function render(d) {
   };
   const byId = Object.fromEntries(all.map(e => [e.x.id, e]));
   $('#main').querySelectorAll('[data-ok]').forEach(b => b.onclick = () => act(b, b.dataset.ok, { at: nowKst(), url: String(byId[b.dataset.ok].x.url || '').trim(), name: byId[b.dataset.ok].x.name }));
+  $('#main').querySelectorAll('[data-sold]').forEach(b => b.onclick = () => act(b, b.dataset.sold, { at: nowKst(), url: String(byId[b.dataset.sold].x.url || '').trim(), name: byId[b.dataset.sold].x.name, soldout: true }));
   $('#main').querySelectorAll('[data-undo]').forEach(b => b.onclick = () => act(b, b.dataset.undo, null));
 }
 
