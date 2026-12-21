@@ -1962,5 +1962,41 @@
     "created_at": "2026-12-16T10:02:45.000Z",
     "updated_at": "2026-12-16T10:02:45.000Z",
     "is_new": false
+  },
+  {
+    "id": "item_1a06109c7c",
+    "name": "피스카스 도끼",
+    "cat": "fire",
+    "video": "",
+    "desc": "장작 팰 때 쓰는 도끼",
+    "url": "https://naver.me/xLNB2OHg",
+    "source": "네이버",
+    "thumb": "./images/products/1a06109c7cd8.jpg",
+    "currency": "KRW",
+    "price_original": 0,
+    "price_sale": null,
+    "discount_rate": null,
+    "published": true,
+    "created_at": "2026-12-21T15:38:04.000Z",
+    "updated_at": "2026-12-21T15:38:04.000Z",
+    "is_new": true
+  },
+  {
+    "id": "item_7e8934fcfd",
+    "name": "디얼스 지오에어4",
+    "cat": "tent",
+    "video": "",
+    "desc": "",
+    "url": "https://naver.me/5T0xuI79",
+    "source": "네이버",
+    "thumb": "./images/products/7e8934fcfdcc.jpg",
+    "currency": "KRW",
+    "price_original": 0,
+    "price_sale": null,
+    "discount_rate": null,
+    "published": true,
+    "created_at": "2026-12-21T15:38:04.000Z",
+    "updated_at": "2026-12-21T15:38:04.000Z",
+    "is_new": true
   }
 ]
