@@ -139,6 +139,7 @@ def josa(word, pair):
 
 # ─── 공통 레이아웃 ────────────────────────────────────────────────────
 CSS = """
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css') screen and (min-width:900px);
 :root{--paper:#FBFBF8;--ink:#15181A;--stone:#6F756E;--line:#E4E4DE;--stamp:#FFE873;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:'Pretendard Variable','SUIT Variable',-apple-system,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -208,6 +209,71 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .cards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
 .dm{margin-top:30px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
 @media (min-width:720px){h1{font-size:32px}.go{display:inline-block;padding:13px 28px}.cards{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){
+#campmap{height:520px;border-radius:18px;border:1px solid #DCE6DF;margin:6px 0 8px;z-index:0}
+.camp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 8px;list-style:none}
+.camp-cards li{margin:0}.camp-cards li::marker{content:''}
+.camp-cards a{display:block;text-decoration:none;color:inherit;background:#F5F8F6;border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.camp-cards a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(23,36,29,.12)}
+.camp-cards .ph{display:block;aspect-ratio:4/3;background:#E3EEE7}
+.camp-cards .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;margin:0}
+.camp-cards b{display:block;padding:10px 12px 0;font-size:15px;line-height:1.35}
+.camp-cards small{display:block;padding:2px 12px 12px;color:#2F6B4F;font-weight:700;font-size:13px}
+.leaflet-popup-content .pop{display:block;text-decoration:none;color:#17241D;width:200px}
+.leaflet-popup-content .pop img{width:200px;height:130px;object-fit:cover;border-radius:8px;display:block;margin:0 0 6px}
+.leaflet-popup-content .pop b{display:block;font-size:14px}
+.leaflet-popup-content .pop span{display:inline-block;margin-top:6px;background:#2F6B4F;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+
+/* ── PC 전용 꾸밈 (261222): 순서·버튼·글은 그대로, 보이는 모양만. 폰(899px 이하)에는 안 먹음 ── */
+:root{--paper:#EEF3EF;--ink:#17241D;--stone:#5F6D65;--line:#DCE5DF;--card:#FFFFFF}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;background:var(--paper)}
+.wrap{max-width:920px;margin:28px auto 0;padding:0 56px 120px;background:#fff;border-radius:24px;box-shadow:0 1px 0 var(--line),0 20px 60px rgba(23,36,29,.06)}
+.top{margin:0 -56px 40px;padding:20px 56px;background:#2F6B4F;border-radius:24px 24px 0 0;color:#fff}
+.top a,.top .ig{color:#fff;font-size:15px}
+.top .ig{opacity:.75}
+.crumb{display:inline-block;font-size:13px;font-weight:700;color:#2F6B4F;background:#E3EEE7;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.crumb a{color:#2F6B4F}
+h1{font-size:46px;font-weight:800;line-height:1.18;letter-spacing:-.045em;margin-bottom:16px}
+h2{position:relative;font-size:20px;font-weight:800;letter-spacing:-.03em;border-bottom:0;padding:0 0 0 14px;margin:52px 0 16px}
+h2:before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:#2F6B4F}
+.lead{font-size:17px;color:#46544B}
+.hook{font-size:22px;color:#2B3A31}
+.hero{border-radius:18px;background:#F3F6F3;margin-bottom:26px}
+.hero img{aspect-ratio:16/9}
+.hero.sq{max-width:460px}.hero.sq img{aspect-ratio:1/1}
+.hero.ep img{aspect-ratio:4/5}
+.badges{align-items:center;gap:8px}
+.badge{border-radius:999px;padding:6px 14px;font-size:13px}
+.badge.line{background:#fff;border:1.5px solid #CFDDD4;color:#2F6B4F}
+.go,.btn{background:#2F6B4F;border-radius:999px;padding:15px 30px}
+.go:hover,.btn:hover,.sticky a:hover{background:#245640}
+.btn.sub{background:#fff;color:#2F6B4F;border:1.5px solid #2F6B4F}
+.btn.sub:hover{background:#E3EEE7}
+.sticky{background:none}
+.sticky a{max-width:420px;border-radius:999px;background:#17241D;box-shadow:0 10px 30px rgba(23,36,29,.25)}
+dl{grid-template-columns:120px 1fr;background:#F5F8F6;border:0;border-radius:16px;padding:22px 26px;gap:10px 16px}
+dt{font-weight:600}
+.cols{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0;list-style:none}
+.cols li{margin:0;background:#F5F8F6;border-radius:12px;padding:12px 14px;line-height:1.4}
+.cols li::marker{content:''}
+.cols li:hover{background:#E3EEE7}
+.cols a{text-decoration:none;font-weight:700}
+.cols small{display:block;margin-top:2px;color:#2F6B4F;font-weight:700}
+.story p{font-size:17px}
+.story b{background:linear-gradient(transparent 62%,#D6EBDD 62%)}
+.story h3.sub{border-left-color:#2F6B4F}
+.guide li{border-radius:14px;border-color:var(--line)}
+.guide li.pick{border-color:#2F6B4F;background:#EEF5F0}
+.reels{grid-template-columns:repeat(4,1fr);gap:14px}
+.cards{grid-template-columns:repeat(5,1fr)}
+.cards .th,.reels .th,.pics img,.map,.layout{border-radius:14px}
+.pics{grid-template-columns:repeat(3,1fr)}
+.tags span{background:#F5F8F6;border:0}
+.dm{background:#F5F8F6;border:0;border-radius:16px}
+.foot{margin:56px -56px 0;padding:24px 56px 0;border-top:1px solid var(--line)}
+.foot a{color:var(--stone);text-decoration:none}
+.foot a:hover{color:#2F6B4F}
+}
 """
 
 
@@ -532,6 +598,16 @@ def camp_page(c, slug, by_region, slugs, eps_by_camp, products, ep_pages):
 
 
 # ─── 캠핑용품 · 먹거리 ───────────────────────────────────────────────
+def gear_specs():
+    try:
+        return load('gear_specs')
+    except FileNotFoundError:
+        return {}
+
+
+GEAR_SPECS = None
+
+
 def product_page(p, slug, kind, cat_label, siblings, slugs):
     name = p['name']
     is_gear = kind == 'gear'
@@ -572,6 +648,14 @@ def product_page(p, slug, kind, cat_label, siblings, slugs):
     body.append(f'<a class="go" href="{e(SITE + target)}">공대남자의 캠핑이야기에서 보기</a>')
     if dl:
         body.append(f'<h2>정보</h2><dl>{dl}</dl>')
+    global GEAR_SPECS
+    if GEAR_SPECS is None:
+        GEAR_SPECS = gear_specs()
+    sp = GEAR_SPECS.get(p['id']) if is_gear else None
+    if sp and sp.get('rows'):
+        body.append('<h2>제품 스펙</h2><dl class="spec">' + ''.join(
+            f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in sp['rows']) + '</dl>'
+            + '<p class="src">제조사·판매처 공개 자료 기준' + (f' ({e(sp["note"])})' if sp.get('note') else '') + '</p>')
     if p.get('video'):
         body.append(f'<h2>관련 영상</h2><p><a href="{e(clean_ig(p["video"]))}" rel="nofollow noopener" target="_blank">인스타그램에서 보기</a></p>')
     sib = [x for x in siblings if x['id'] != p['id']][:12]
@@ -712,6 +796,33 @@ def series_page(s, slug, eps, e_slugs, camps_by_id, camp_slugs, others, slugs):
 
 
 # ─── 목록 페이지 ─────────────────────────────────────────────────────
+CAMPS_PC_JS = """<script>(function(){if(window.innerWidth<900)return;var D=__DATA__;
+var by={};D.forEach(function(c){by[c.u]=c;});
+var go=document.querySelector('.wrap .go');var m=document.createElement('div');m.id='campmap';
+var h=document.createElement('h2');h.textContent='지도로 보기';go.parentNode.insertBefore(h,go.nextSibling);h.parentNode.insertBefore(m,h.nextSibling);
+document.querySelectorAll('ul.cols').forEach(function(ul){ul.className='camp-cards';ul.querySelectorAll('li').forEach(function(li){
+var a=li.querySelector('a');var c=by[a.getAttribute('href')];if(!c)return;
+li.innerHTML='<a href="'+c.u+'"><span class="ph">'+(c.i?'<img src="'+c.i+'" alt="" loading="lazy">':'')+'</span><b></b><small></small></a>';
+li.querySelector('b').textContent=c.n;li.querySelector('small').textContent=(c.v?c.v+'회 다녀옴':'')+(c.r?' · '+c.r:'');});});
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){
+var map=L.map(m,{scrollWheelZoom:false}).setView([36.3,127.8],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+var b=[];D.forEach(function(c){if(!c.a)return;b.push([c.a,c.o]);var p=document.createElement('a');p.href=c.u;p.className='pop';
+p.innerHTML=(c.i?'<img src="'+c.i+'" alt="">':'')+'<b></b><span>자세히 보기</span>';p.querySelector('b').textContent=c.n;
+L.circleMarker([c.a,c.o],{radius:8,color:'#fff',weight:2,fillColor:'#2F6B4F',fillOpacity:1}).addTo(map).bindPopup(p,{minWidth:200});});
+if(b.length)map.fitBounds(b,{padding:[30,30]});};document.head.appendChild(s);})();</script>"""
+
+
+def camps_pc_js(camps, cs):
+    rows = []
+    for c in camps:
+        imgs = [x for x in ([c.get('main_img')] + (c.get('imgs') or [])) if x]
+        rows.append({'u': url_of('camps', cs[c['id']]), 'n': c.get('name', ''), 'i': abs_img(imgs[0]) if imgs else '',
+                     'v': int(c.get('visits') or 0), 'r': c.get('region', ''),
+                     'a': c.get('lat') or 0, 'o': c.get('lng') or 0})
+    return CAMPS_PC_JS.replace('__DATA__', json.dumps(rows, ensure_ascii=False).replace('</', '<\\/'))
+
+
 def hub_page(*, hub, title, h1, lead, groups, redirect, slugs, extra=lambda x: ''):
     body = [f'<h1>{e(h1)}</h1>', f'<p class="lead">{e(lead)}</p>',
             f'<a class="go" href="{SITE}/{redirect.lstrip("/")}">공대남자의 캠핑이야기에서 보기</a>']
@@ -823,7 +934,7 @@ def main():
         hub='camps', title='다녀온 캠핑장 전체 목록', h1='다녀온 캠핑장',
         lead=f'5년차 부부캠퍼 공대남자가 직접 다녀온 캠핑장 {len(camps)}곳의 기록입니다. 지역별로 정리했습니다.',
         groups=[(r, by_region.get(r, [])) for r in region_order], redirect='/#camps', slugs=cs,
-        extra=lambda c: f' <small>({int(c.get("visits") or 0)}회)</small>' if c.get('visits') else ''))
+        extra=lambda c: f' <small>({int(c.get("visits") or 0)}회)</small>' if c.get('visits') else '').replace('</body>', camps_pc_js(camps, cs) + '</body>', 1))
     write('gear/index.html', hub_page(
         hub='gear', title='캠핑용품 전체 목록', h1='캠핑용품',
         lead=f'공대남자가 지금 실제로 챙겨 다니는 캠핑용품 {len(items)}개입니다. 분류별로 정리했습니다.',

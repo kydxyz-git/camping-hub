@@ -20,6 +20,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "헬리녹스 카페체어", "url": "https://kydz.kr/gear/%ED%97%AC%EB%A6%AC%EB%85%B9%EC%8A%A4-%EC%B9%B4%ED%8E%98%EC%B2%B4%EC%96%B4/", "description": "헬리녹스 카페체어 — 5년차 부부캠퍼 공대남자가 실제로 챙겨 다니는 테이블·체어 캠핑용품.", "about": {"@type": "Thing", "name": "헬리녹스 카페체어", "image": "https://kydz.kr/images/products/87ae7ec0bc40.jpg?v=103cb"}, "primaryImageOfPage": "https://kydz.kr/images/products/87ae7ec0bc40.jpg?v=103cb", "keywords": "테이블·체어"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://kydz.kr/"}, {"@type": "ListItem", "position": 2, "name": "캠핑용품", "item": "https://kydz.kr/gear/"}, {"@type": "ListItem", "position": 3, "name": "헬리녹스 카페체어", "item": "https://kydz.kr/gear/%ED%97%AC%EB%A6%AC%EB%85%B9%EC%8A%A4-%EC%B9%B4%ED%8E%98%EC%B2%B4%EC%96%B4/"}]}</script>
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css') screen and (min-width:900px);
 :root{--paper:#FBFBF8;--ink:#15181A;--stone:#6F756E;--line:#E4E4DE;--stamp:#FFE873;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:'Pretendard Variable','SUIT Variable',-apple-system,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -89,6 +90,71 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .cards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
 .dm{margin-top:30px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
 @media (min-width:720px){h1{font-size:32px}.go{display:inline-block;padding:13px 28px}.cards{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){
+#campmap{height:520px;border-radius:18px;border:1px solid #DCE6DF;margin:6px 0 8px;z-index:0}
+.camp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 8px;list-style:none}
+.camp-cards li{margin:0}.camp-cards li::marker{content:''}
+.camp-cards a{display:block;text-decoration:none;color:inherit;background:#F5F8F6;border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.camp-cards a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(23,36,29,.12)}
+.camp-cards .ph{display:block;aspect-ratio:4/3;background:#E3EEE7}
+.camp-cards .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;margin:0}
+.camp-cards b{display:block;padding:10px 12px 0;font-size:15px;line-height:1.35}
+.camp-cards small{display:block;padding:2px 12px 12px;color:#2F6B4F;font-weight:700;font-size:13px}
+.leaflet-popup-content .pop{display:block;text-decoration:none;color:#17241D;width:200px}
+.leaflet-popup-content .pop img{width:200px;height:130px;object-fit:cover;border-radius:8px;display:block;margin:0 0 6px}
+.leaflet-popup-content .pop b{display:block;font-size:14px}
+.leaflet-popup-content .pop span{display:inline-block;margin-top:6px;background:#2F6B4F;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+
+/* ── PC 전용 꾸밈 (261222): 순서·버튼·글은 그대로, 보이는 모양만. 폰(899px 이하)에는 안 먹음 ── */
+:root{--paper:#EEF3EF;--ink:#17241D;--stone:#5F6D65;--line:#DCE5DF;--card:#FFFFFF}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;background:var(--paper)}
+.wrap{max-width:920px;margin:28px auto 0;padding:0 56px 120px;background:#fff;border-radius:24px;box-shadow:0 1px 0 var(--line),0 20px 60px rgba(23,36,29,.06)}
+.top{margin:0 -56px 40px;padding:20px 56px;background:#2F6B4F;border-radius:24px 24px 0 0;color:#fff}
+.top a,.top .ig{color:#fff;font-size:15px}
+.top .ig{opacity:.75}
+.crumb{display:inline-block;font-size:13px;font-weight:700;color:#2F6B4F;background:#E3EEE7;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.crumb a{color:#2F6B4F}
+h1{font-size:46px;font-weight:800;line-height:1.18;letter-spacing:-.045em;margin-bottom:16px}
+h2{position:relative;font-size:20px;font-weight:800;letter-spacing:-.03em;border-bottom:0;padding:0 0 0 14px;margin:52px 0 16px}
+h2:before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:#2F6B4F}
+.lead{font-size:17px;color:#46544B}
+.hook{font-size:22px;color:#2B3A31}
+.hero{border-radius:18px;background:#F3F6F3;margin-bottom:26px}
+.hero img{aspect-ratio:16/9}
+.hero.sq{max-width:460px}.hero.sq img{aspect-ratio:1/1}
+.hero.ep img{aspect-ratio:4/5}
+.badges{align-items:center;gap:8px}
+.badge{border-radius:999px;padding:6px 14px;font-size:13px}
+.badge.line{background:#fff;border:1.5px solid #CFDDD4;color:#2F6B4F}
+.go,.btn{background:#2F6B4F;border-radius:999px;padding:15px 30px}
+.go:hover,.btn:hover,.sticky a:hover{background:#245640}
+.btn.sub{background:#fff;color:#2F6B4F;border:1.5px solid #2F6B4F}
+.btn.sub:hover{background:#E3EEE7}
+.sticky{background:none}
+.sticky a{max-width:420px;border-radius:999px;background:#17241D;box-shadow:0 10px 30px rgba(23,36,29,.25)}
+dl{grid-template-columns:120px 1fr;background:#F5F8F6;border:0;border-radius:16px;padding:22px 26px;gap:10px 16px}
+dt{font-weight:600}
+.cols{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0;list-style:none}
+.cols li{margin:0;background:#F5F8F6;border-radius:12px;padding:12px 14px;line-height:1.4}
+.cols li::marker{content:''}
+.cols li:hover{background:#E3EEE7}
+.cols a{text-decoration:none;font-weight:700}
+.cols small{display:block;margin-top:2px;color:#2F6B4F;font-weight:700}
+.story p{font-size:17px}
+.story b{background:linear-gradient(transparent 62%,#D6EBDD 62%)}
+.story h3.sub{border-left-color:#2F6B4F}
+.guide li{border-radius:14px;border-color:var(--line)}
+.guide li.pick{border-color:#2F6B4F;background:#EEF5F0}
+.reels{grid-template-columns:repeat(4,1fr);gap:14px}
+.cards{grid-template-columns:repeat(5,1fr)}
+.cards .th,.reels .th,.pics img,.map,.layout{border-radius:14px}
+.pics{grid-template-columns:repeat(3,1fr)}
+.tags span{background:#F5F8F6;border:0}
+.dm{background:#F5F8F6;border:0;border-radius:16px}
+.foot{margin:56px -56px 0;padding:24px 56px 0;border-top:1px solid var(--line)}
+.foot a{color:var(--stone);text-decoration:none}
+.foot a:hover{color:#2F6B4F}
+}
 </style>
 </head>
 <body>
@@ -101,6 +167,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <p class="lead">공대남자가 캠핑에서 실제로 쓰는 테이블·체어 장비, 헬리녹스 카페체어입니다.</p>
 <a class="go" href="https://kydz.kr/?ref=search#items/item_90f00d1c73">공대남자의 캠핑이야기에서 보기</a>
 <h2>정보</h2><dl><dt>분류</dt><dd>테이블·체어</dd><dt>판매처</dt><dd>네이버</dd></dl>
+<h2>제품 스펙</h2><dl class="spec"><dt>크기</dt><dd>56 × 57 × 84cm</dd><dt>무게</dt><dd>1.42kg</dd><dt>내하중</dt><dd>145kg</dd><dt>재질</dt><dd>알루미늄 프레임</dd></dl><p class="src">제조사·판매처 공개 자료 기준</p>
 <h2>테이블·체어 다른 용품</h2><ul class="cols"><li><a href="https://kydz.kr/gear/%EB%84%A4%EC%B8%84%EB%9F%B4%EC%BA%A0%ED%94%84-IGT-5%EC%9C%A0%EB%8B%9B/">네츄럴캠프 IGT 5유닛</a></li><li><a href="https://kydz.kr/gear/%EB%8F%84%EC%BF%84%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8-%EC%A7%80%EC%B9%B4-%ED%85%8C%EC%9D%B4%EB%B8%942/">도쿄크래프트 지카 테이블2</a></li><li><a href="https://kydz.kr/gear/%EB%AA%BD%EB%B2%A8-%EB%A9%80%ED%8B%B0-%ED%8F%B4%EB%94%A9-%ED%85%8C%EC%9D%B4%EB%B8%94/">몽벨 멀티 폴딩 테이블</a></li><li><a href="https://kydz.kr/gear/%EB%B6%80%EC%95%A4%EC%98%A4%ED%94%84-4-5-TABLE/">부앤오프 4.5 TABLE</a></li><li><a href="https://kydz.kr/gear/%EC%8A%A4%EB%85%B8%EC%9A%B0%ED%94%BC%ED%81%AC-%EC%8A%A4%ED%85%90%EB%A7%88%EC%9D%B4%ED%85%8C%EC%9D%B4%EB%B8%94/">스노우피크 스텐마이테이블</a></li><li><a href="https://kydz.kr/gear/%EC%9C%A0%EB%8B%88%ED%94%84%EB%A0%88%EC%9E%84-%ED%82%A4%EC%B9%9C-%ED%85%8C%EC%9D%B4%EB%B8%94/">유니프레임 키친 테이블</a></li><li><a href="https://kydz.kr/gear/%EC%B9%B4%EC%A6%88%EB%AF%B8-%EB%8B%A4%EC%9A%B4%ED%9E%90%EC%B2%B4%EC%96%B4/">카즈미 다운힐체어</a></li><li><a href="https://kydz.kr/gear/%ED%85%90%ED%8A%B8%EB%A7%88%ED%81%AC%EB%94%94%EC%9E%90%EC%9D%B8-%EC%9B%8C%ED%81%AC%ED%85%8C%EC%9D%B4%EB%B8%94-LOW/">텐트마크디자인 워크테이블 LOW</a></li><li><a href="https://kydz.kr/gear/%ED%8C%80%EB%B2%84%EB%A6%AC%EC%A7%80-%EC%BA%A0%ED%95%91-%EB%A1%A4%EB%A7%81-%ED%85%8C%EC%9D%B4%EB%B8%94/">팀버리지 캠핑 롤링 테이블</a></li><li><a href="https://kydz.kr/gear/%ED%97%AC%EB%A6%AC%EB%85%B9%EC%8A%A4-x-LMC-%EC%B2%B4%EC%96%B4%EC%9B%90/">헬리녹스 x LMC 체어원</a></li><li><a href="https://kydz.kr/gear/%ED%97%AC%EB%A6%AC%EB%85%B9%EC%8A%A4-%ED%83%9D%ED%8B%B0%EC%BB%AC-%EC%B2%B4%EC%96%B4%EC%9B%90/">헬리녹스 택티컬 체어원</a></li></ul>
 <div class="foot">
 <a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>

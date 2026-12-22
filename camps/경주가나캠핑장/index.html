@@ -20,6 +20,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Campground", "name": "경주가나캠핑장", "url": "https://kydz.kr/camps/%EA%B2%BD%EC%A3%BC%EA%B0%80%EB%82%98%EC%BA%A0%ED%95%91%EC%9E%A5/", "description": "경주가나캠핑장은 경북 경주시 내남면 산속에 있는 15면짜리 작은 캠핑장이에요. 경상도 캠퍼들 벙개 캠핑 장소로 정해져서, 2023년 11월 중순에 2박을 했어요.", "address": {"@type": "PostalAddress", "streetAddress": "경북 경주시 내남면 안심길 357", "addressRegion": "경북", "addressCountry": "KR"}, "geo": {"@type": "GeoCoordinates", "latitude": 35.7337581, "longitude": 129.1505321}, "image": ["https://kydz.kr/images/camps/6ea44ba62e5d.jpg?v=2053e", "https://kydz.kr/images/camps/6ea44ba62e5d-2.jpg?v=11c7c", "https://kydz.kr/images/camps/6ea44ba62e5d-3.jpg?v=1fc33", "https://kydz.kr/images/camps/6ea44ba62e5d-4.jpg?v=19c95"], "checkinTime": "14:00", "checkoutTime": "11:00", "petsAllowed": true, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "화장실", "value": true}, {"@type": "LocationFeatureSpecification", "name": "샤워실(온수)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "개수대", "value": true}], "sameAs": ["https://camfit.co.kr/camp/65118dfa875975001e6f1631"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://kydz.kr/"}, {"@type": "ListItem", "position": 2, "name": "다녀온 캠핑장", "item": "https://kydz.kr/camps/"}, {"@type": "ListItem", "position": 3, "name": "경주가나캠핑장", "item": "https://kydz.kr/camps/%EA%B2%BD%EC%A3%BC%EA%B0%80%EB%82%98%EC%BA%A0%ED%95%91%EC%9E%A5/"}]}</script>
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css') screen and (min-width:900px);
 :root{--paper:#FBFBF8;--ink:#15181A;--stone:#6F756E;--line:#E4E4DE;--stamp:#FFE873;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:'Pretendard Variable','SUIT Variable',-apple-system,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -89,6 +90,71 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .cards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
 .dm{margin-top:30px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
 @media (min-width:720px){h1{font-size:32px}.go{display:inline-block;padding:13px 28px}.cards{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){
+#campmap{height:520px;border-radius:18px;border:1px solid #DCE6DF;margin:6px 0 8px;z-index:0}
+.camp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 8px;list-style:none}
+.camp-cards li{margin:0}.camp-cards li::marker{content:''}
+.camp-cards a{display:block;text-decoration:none;color:inherit;background:#F5F8F6;border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.camp-cards a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(23,36,29,.12)}
+.camp-cards .ph{display:block;aspect-ratio:4/3;background:#E3EEE7}
+.camp-cards .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;margin:0}
+.camp-cards b{display:block;padding:10px 12px 0;font-size:15px;line-height:1.35}
+.camp-cards small{display:block;padding:2px 12px 12px;color:#2F6B4F;font-weight:700;font-size:13px}
+.leaflet-popup-content .pop{display:block;text-decoration:none;color:#17241D;width:200px}
+.leaflet-popup-content .pop img{width:200px;height:130px;object-fit:cover;border-radius:8px;display:block;margin:0 0 6px}
+.leaflet-popup-content .pop b{display:block;font-size:14px}
+.leaflet-popup-content .pop span{display:inline-block;margin-top:6px;background:#2F6B4F;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+
+/* ── PC 전용 꾸밈 (261222): 순서·버튼·글은 그대로, 보이는 모양만. 폰(899px 이하)에는 안 먹음 ── */
+:root{--paper:#EEF3EF;--ink:#17241D;--stone:#5F6D65;--line:#DCE5DF;--card:#FFFFFF}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;background:var(--paper)}
+.wrap{max-width:920px;margin:28px auto 0;padding:0 56px 120px;background:#fff;border-radius:24px;box-shadow:0 1px 0 var(--line),0 20px 60px rgba(23,36,29,.06)}
+.top{margin:0 -56px 40px;padding:20px 56px;background:#2F6B4F;border-radius:24px 24px 0 0;color:#fff}
+.top a,.top .ig{color:#fff;font-size:15px}
+.top .ig{opacity:.75}
+.crumb{display:inline-block;font-size:13px;font-weight:700;color:#2F6B4F;background:#E3EEE7;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.crumb a{color:#2F6B4F}
+h1{font-size:46px;font-weight:800;line-height:1.18;letter-spacing:-.045em;margin-bottom:16px}
+h2{position:relative;font-size:20px;font-weight:800;letter-spacing:-.03em;border-bottom:0;padding:0 0 0 14px;margin:52px 0 16px}
+h2:before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:#2F6B4F}
+.lead{font-size:17px;color:#46544B}
+.hook{font-size:22px;color:#2B3A31}
+.hero{border-radius:18px;background:#F3F6F3;margin-bottom:26px}
+.hero img{aspect-ratio:16/9}
+.hero.sq{max-width:460px}.hero.sq img{aspect-ratio:1/1}
+.hero.ep img{aspect-ratio:4/5}
+.badges{align-items:center;gap:8px}
+.badge{border-radius:999px;padding:6px 14px;font-size:13px}
+.badge.line{background:#fff;border:1.5px solid #CFDDD4;color:#2F6B4F}
+.go,.btn{background:#2F6B4F;border-radius:999px;padding:15px 30px}
+.go:hover,.btn:hover,.sticky a:hover{background:#245640}
+.btn.sub{background:#fff;color:#2F6B4F;border:1.5px solid #2F6B4F}
+.btn.sub:hover{background:#E3EEE7}
+.sticky{background:none}
+.sticky a{max-width:420px;border-radius:999px;background:#17241D;box-shadow:0 10px 30px rgba(23,36,29,.25)}
+dl{grid-template-columns:120px 1fr;background:#F5F8F6;border:0;border-radius:16px;padding:22px 26px;gap:10px 16px}
+dt{font-weight:600}
+.cols{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0;list-style:none}
+.cols li{margin:0;background:#F5F8F6;border-radius:12px;padding:12px 14px;line-height:1.4}
+.cols li::marker{content:''}
+.cols li:hover{background:#E3EEE7}
+.cols a{text-decoration:none;font-weight:700}
+.cols small{display:block;margin-top:2px;color:#2F6B4F;font-weight:700}
+.story p{font-size:17px}
+.story b{background:linear-gradient(transparent 62%,#D6EBDD 62%)}
+.story h3.sub{border-left-color:#2F6B4F}
+.guide li{border-radius:14px;border-color:var(--line)}
+.guide li.pick{border-color:#2F6B4F;background:#EEF5F0}
+.reels{grid-template-columns:repeat(4,1fr);gap:14px}
+.cards{grid-template-columns:repeat(5,1fr)}
+.cards .th,.reels .th,.pics img,.map,.layout{border-radius:14px}
+.pics{grid-template-columns:repeat(3,1fr)}
+.tags span{background:#F5F8F6;border:0}
+.dm{background:#F5F8F6;border:0;border-radius:16px}
+.foot{margin:56px -56px 0;padding:24px 56px 0;border-top:1px solid var(--line)}
+.foot a{color:var(--stone);text-decoration:none}
+.foot a:hover{color:#2F6B4F}
+}
 </style>
 </head>
 <body>
