@@ -2019,5 +2019,23 @@
     "created_at": "2026-12-22T01:11:25.000Z",
     "updated_at": "2026-12-22T01:11:25.000Z",
     "is_new": true
+  },
+  {
+    "id": "item_b227be416e",
+    "name": "800도씨 티타늄 그리들",
+    "cat": "kitchen",
+    "video": "",
+    "desc": "",
+    "url": "https://naver.me/5wrQSDJX",
+    "source": "네이버",
+    "thumb": "./images/products/b227be416ef8.jpg",
+    "currency": "KRW",
+    "price_original": 0,
+    "price_sale": null,
+    "discount_rate": null,
+    "published": true,
+    "created_at": "2026-12-22T06:21:30.000Z",
+    "updated_at": "2026-12-22T06:21:30.000Z",
+    "is_new": true
   }
 ]
