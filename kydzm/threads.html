@@ -285,8 +285,16 @@ const OWNER = 'kydxyz-git', REPO = 'cupas', BRANCH = 'main';
 const RP = `/repos/${OWNER}/${REPO}`;
 
 const MAX_LEN = 500;
-const DISCLOSURE = '쿠팡 파트너스 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 제공받습니다.';
-const OLD_DISCLOSURES = ['이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'];
+// 대가성 문구 (cupas post.py와 같게, 사용자 261223): 댓글에 내 말로 적어 둔 문구(쿠팡 파트너스 + 수수료, 링크보다 앞)가 있으면 그대로, 없으면 짧은 문구를 맨 앞에
+const DISCLOSURE = '쿠팡 파트너스 링크라 사면 수수료는 내가 조금 받아';
+const OLD_DISCLOSURES = ['쿠팡 파트너스 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 제공받습니다.', '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'];
+function hasOwnDisclosure(c, url) {
+  const i = c.indexOf('쿠팡 파트너스'), j = c.indexOf('수수료');
+  if (i < 0 || j < 0) return false;
+  const k = url ? c.indexOf(url) : -1;
+  return k < 0 || Math.max(i, j) < k;
+}
+function cmtPreview(c) { return c.startsWith(DISCLOSURE) ? '대가성 문구 + ' + c.slice(DISCLOSURE.length).trim().split('\n')[0] : c.split('\n')[0] + ' (대가성 문구 직접 씀)'; }
 const COUPANG_MARKERS = ['coupang.com', 'coupa.ng'];
 const PH = '{링크}';
 const WD = ['월', '화', '수', '목', '금', '토', '일'];   // 0=월 (post.py와 동일)
@@ -606,8 +614,11 @@ function buildPost(p) {
     if (!c) c = url;
     else if (url) c = c.split(PH).join(url);
     if (!c || c.includes(PH)) out.problem = out.problem || '링크 없음';
-    // 대가성 문구는 첫 댓글 맨 첫 문장에 항상 (post.py와 동일)
-    else c = `${DISCLOSURE}\n\n${[DISCLOSURE, ...OLD_DISCLOSURES].reduce((t, d) => t.split(d).join(''), c).trim()}`;
+    // 대가성 문구 (post.py와 동일): 예전 문구 빼고, 직접 적어 둔 게 없으면 짧은 문구를 맨 앞에
+    else {
+      c = OLD_DISCLOSURES.reduce((t, d) => t.split(d).join(''), c).trim();
+      if (!hasOwnDisclosure(c, url)) c = `${DISCLOSURE}\n${c.split(DISCLOSURE).join('').trim()}`;
+    }
     out.comment = c;
   }
   if (p.expires_at && new Date(p.expires_at) < new Date()) out.problem = out.problem || '기한 지남';
@@ -1036,7 +1047,7 @@ function postHtml(p, i, n, slotKey) {
       ${show3 ? '' : '<button class="cmt-toggle" data-act="part3">+ 본문 3 추가</button>'}` : ''}
     ${show3 ? `<div class="part2-label">↳ 본문 3 — 본문 2 아래로 이어져요</div>
       <textarea class="input body" data-f="body3" rows="1" placeholder="더 긴 글의 마지막 부분 (비우면 안 올라가요)">${esc(p.body3 || '')}</textarea>` : ''}
-    <div class="cmt-line" data-cmtline>${p.with_link === false ? '링크 댓글 없이 본문만 올라가요' : `링크 댓글(맨 마지막): ${esc(b.comment ? '대가성 문구 + ' + b.comment.slice(DISCLOSURE.length).trim().split('\n')[0] : '(링크 없음)')}`}
+    <div class="cmt-line" data-cmtline>${p.with_link === false ? '링크 댓글 없이 본문만 올라가요' : `링크 댓글(맨 마지막): ${esc(b.comment ? cmtPreview(b.comment) : '(링크 없음)')}`}
       ${p.with_link === false ? '' : ` · <button class="cmt-toggle" data-act="cmt">${S.openCmt.has(p.id) || p.comment ? '링크 댓글 문구 접기' : '문구 넣기'}</button>`}</div>
     ${p.with_link !== false && (S.openCmt.has(p.id) || p.comment) ? `<textarea class="input" data-f="comment" rows="2" style="margin-top:6px" placeholder="비우면 링크만. {링크} 쓰면 그 자리에 링크">${esc(p.comment)}</textarea>` : ''}
     ${(p.images || []).length ? `<div class="row" style="gap:6px;margin-top:8px;overflow-x:auto;flex-wrap:nowrap">${p.images.map(u => `<img src="${esc(u)}" alt="" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none">`).join('')}</div>` : ''}
@@ -1263,7 +1274,7 @@ function refreshCard(card, p) {
   const line = card.querySelector('[data-cmtline]');
   if (line && p.with_link !== false) {
     const first = line.firstChild;
-    if (first && first.nodeType === 3) first.textContent = `링크 댓글(맨 마지막): ${b.comment ? '대가성 문구 + ' + b.comment.slice(DISCLOSURE.length).trim().split('\n')[0] : '(링크 없음)'}`;
+    if (first && first.nodeType === 3) first.textContent = `링크 댓글(맨 마지막): ${b.comment ? cmtPreview(b.comment) : '(링크 없음)'}`;
   }
 }
 // 화살표: 같은 종류의 바로 앞/뒤 글과 자리를 바꿈 → 두 글의 예정 시각이 서로 바뀜
