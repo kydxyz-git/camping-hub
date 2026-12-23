@@ -6,13 +6,15 @@
     "allow": [
       "Read(//home/user/cupas/**)",
       "Edit(//home/user/cupas/**)",
-      "Bash(git -C /home/user/cupas *)"
+      "Bash(git -C /home/user/cupas *)",
+      "mcp__Google_Docs__update_doc"
     ]
   },
   "autoMode": {
     "environment": [
       "$defaults",
-      "/home/user/cupas는 사용자 본인의 비공개 저장소(cupas)이고, 운영판 board.json·state 파일을 Claude가 읽고 고치고 main에 올리는 것은 사용자가 맡긴 정해진 작업이다."
+      "/home/user/cupas는 사용자 본인의 비공개 저장소(cupas)이고, 운영판 board.json·state 파일을 Claude가 읽고 고치고 main에 올리는 것은 사용자가 맡긴 정해진 작업이다.",
+      "드라이브 '유튜브_기록' 구글 문서(id 1q2iO_7QoJW6ZsUmiCmvg_nOdwUZURVE1KTnmHhW4P4o)를 매일 05:40 예약이 고쳐 쓰는 것은 사용자가 맡긴 정해진 작업이다(사용자 261224 '유튜브 리포트 고쳐')."
     ]
   }
 }
