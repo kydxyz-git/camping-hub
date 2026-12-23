@@ -2028,14 +2028,14 @@
     "desc": "",
     "url": "https://naver.me/5wrQSDJX",
     "source": "네이버",
-    "thumb": "./images/products/b227be416ef8.jpg",
+    "thumb": "./images/products/b227be416ef8_v2.jpg",
     "currency": "KRW",
     "price_original": 0,
     "price_sale": null,
     "discount_rate": null,
     "published": true,
     "created_at": "2026-12-22T06:21:30.000Z",
-    "updated_at": "2026-12-22T06:21:30.000Z",
+    "updated_at": "2026-12-23T14:27:47.000Z",
     "is_new": false,
     "pick": 1
   },
@@ -2066,14 +2066,14 @@
     "desc": "",
     "url": "",
     "source": "",
-    "thumb": "./images/products/92c8ef6ec0f1.jpg",
+    "thumb": "./images/products/92c8ef6ec0f1_v2.jpg",
     "currency": "KRW",
     "price_original": 0,
     "price_sale": null,
     "discount_rate": null,
     "published": true,
     "created_at": "2026-12-22T06:30:53.000Z",
-    "updated_at": "2026-12-22T06:30:53.000Z",
+    "updated_at": "2026-12-23T14:27:47.000Z",
     "is_new": false
   }
 ]
