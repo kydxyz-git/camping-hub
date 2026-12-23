@@ -482,6 +482,17 @@
     "sort": "ep_desc",
     "eps": [
       {
+        "id": "ep_4e469f8919",
+        "ep": 3,
+        "title": "일요일 오후 4시까지 쉬는 소나무숲 캠핑장",
+        "url": "https://www.instagram.com/reel/DhOcLSizf0h/",
+        "thumb": "./images/series/special-site-ep03.jpg",
+        "published": true,
+        "created_at": "2026-12-23T23:21:55.000Z",
+        "updated_at": "2026-12-23T23:21:55.000Z",
+        "camp_id": "camp_7373faa7c1"
+      },
+      {
         "id": "ep_6a1c2f9e47",
         "ep": 2,
         "title": "사이트 안에 전용 자쿠지까지",
@@ -505,7 +516,7 @@
       }
     ],
     "created_at": "2026-11-17T08:06:00.000Z",
-    "updated_at": "2026-11-23T22:21:35.000Z"
+    "updated_at": "2026-12-23T23:21:55.000Z"
   },
   {
     "name": "캠핑꿀팁",
