@@ -2075,5 +2075,23 @@
     "created_at": "2026-12-22T06:30:53.000Z",
     "updated_at": "2026-12-23T14:27:47.000Z",
     "is_new": false
+  },
+  {
+    "id": "item_411b46b8d0",
+    "name": "Svbony 망원경(SV29)",
+    "cat": "camera",
+    "video": "",
+    "desc": "25-75x80 / BAK4 / IPX4 Waterproof",
+    "url": "https://s.click.aliexpress.com/e/_c2J46xvj",
+    "source": "알리",
+    "thumb": "./images/products/411b46b8d0bc.jpg",
+    "currency": "KRW",
+    "price_original": 0,
+    "price_sale": null,
+    "discount_rate": null,
+    "published": true,
+    "created_at": "2026-12-24T22:52:05.000Z",
+    "updated_at": "2026-12-24T22:52:05.000Z",
+    "is_new": true
   }
 ]
