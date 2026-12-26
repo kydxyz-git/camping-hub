@@ -2112,5 +2112,23 @@
     "updated_at": "2026-12-26T09:35:52.000Z",
     "is_new": true,
     "pick": 1
+  },
+  {
+    "id": "item_455cdbe176",
+    "name": "카쳐 OC3 Foldable 무선 고압세척기",
+    "cat": "camp",
+    "video": "",
+    "desc": "",
+    "url": "https://naver.me/5If8UeOa",
+    "source": "네이버",
+    "thumb": "./images/products/455cdbe17693.jpg",
+    "currency": "KRW",
+    "price_original": 0,
+    "price_sale": null,
+    "discount_rate": null,
+    "published": true,
+    "created_at": "2026-12-26T12:04:54.000Z",
+    "updated_at": "2026-12-26T12:04:54.000Z",
+    "is_new": true
   }
 ]
