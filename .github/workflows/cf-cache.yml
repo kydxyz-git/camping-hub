@@ -1,6 +1,6 @@
 # 클라우드플레어 캐시 (사용자 261126 — kydz.kr을 클라우드플레어로 옮김, 사진은 한 달 보관 규칙)
-# 1) 페이지 배포가 끝날 때마다(page_build): 최근 커밋에서 '고쳐지거나 지워진' 사진 주소만 캐시에서 비움.
-#    사진은 바꿀 때 새 파일 이름으로 저장하는 규칙이라 보통은 비울 게 없음 → 바로 끝남(공개 저장소라 Actions 시간 무료).
+# 1) 페이지 배포가 끝날 때마다(page_build): 최근 커밋에서 '새로 생기거나 고쳐지거나 지워진' 사진 주소만 캐시에서 비움.
+#    새 사진은 배포 전에 불린 '없음' 답이 남을 수 있어 같이 비움(공개 저장소라 Actions 시간 무료).
 # 2) 손으로 실행(workflow_dispatch): mode=check → 사이트·관리자·통계·검색엔진 인증 파일이 열리는지 + 클라우드플레어를 거치는지 점검,
 #    mode=purge-all → 전체 비우기(사진을 같은 이름으로 덮어써서 옛것이 보일 때만).
 # 토큰은 저장소 Secrets의 CF_PURGE_TOKEN(캐시 비우기 권한만). 없으면 비우기는 건너뜀.
@@ -38,8 +38,8 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
         run: |
           set -e
-          # 최근 15개 커밋 중 고쳐지거나(M) 지워진(D) 사진 — 새로 생긴 파일은 캐시에 없으니 안 비움
-          files=$(git log -15 --diff-filter=MD --name-only --pretty=format: -- images | sort -u | sed '/^$/d')
+          # 최근 15개 커밋 중 새로 생기거나(A) 고쳐지거나(M) 지워진(D) 사진 — 새 사진도 배포 전에 누가 열면 '없음(404)'이 캐시에 남아서 같이 비움(261227)
+          files=$(git log -15 --diff-filter=AMD --name-only --pretty=format: -- images | sort -u | sed '/^$/d')
           if [ -z "$files" ]; then echo "바뀐 사진 없음 — 끝"; exit 0; fi
           if [ -z "$CF_TOKEN" ]; then echo "::warning::CF_PURGE_TOKEN 없음 — 비우기 건너뜀"; exit 0; fi
           echo "$files" | python3 -c "
