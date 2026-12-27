@@ -373,7 +373,7 @@
     "price_original": 19900,
     "price_sale": null,
     "discount_rate": null,
-    "published": false,
+    "published": true,
     "created_at": "2026-12-01T16:25:43.586927Z",
     "updated_at": "2026-12-02T09:06:57.309Z",
     "is_new": false,
