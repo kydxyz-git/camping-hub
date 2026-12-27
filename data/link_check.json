@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-21T14:36:15+09:00",
+  "checked_at": "2026-12-28T07:32:53+09:00",
   "main_af": "AF7202884",
   "counts": {
-    "unknown": 104,
+    "unknown": 113,
     "ok": 12,
     "soldout": 1
   },
@@ -164,12 +164,15 @@
     "item_63c49d8aa7": {
       "type": "items",
       "name": "토요토미 기어미션 반사식",
-      "url": "https://link.coupang.com/a/h2LdQx9RlI",
-      "shop": "coupang",
+      "url": "https://naver.me/xoGs3N0b",
+      "shop": "naver",
       "status": "unknown",
-      "af": "AF7202884",
-      "product_id": "9149615516",
-      "detail": "상품 페이지 확인 불가 (응답 403)"
+      "af": "",
+      "product_id": "13849416219",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1030634585914560?channelProductNo=13849416219"
+      ]
     },
     "item_07e316531b": {
       "type": "items",
@@ -534,12 +537,15 @@
     "item_a51e32a09f": {
       "type": "items",
       "name": "골제로 라이트하우스 마이크로 플래시",
-      "url": "https://link.coupang.com/a/hFC6KNbgVE",
-      "shop": "coupang",
+      "url": "https://naver.me/F5si05iS",
+      "shop": "naver",
       "status": "unknown",
-      "af": "AF7202884",
-      "product_id": "6707525124",
-      "detail": "상품 페이지 확인 불가 (응답 403)"
+      "af": "",
+      "product_id": "6093727634",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1030635770244416?channelProductNo=6093727634"
+      ]
     },
     "item_6b785ba695": {
       "type": "items",
@@ -852,12 +858,15 @@
     "item_f392bfd1b3": {
       "type": "items",
       "name": "폴라리스 택티컬 프로",
-      "url": "https://link.coupang.com/a/hV7ZxqZr9U",
-      "shop": "coupang",
+      "url": "https://naver.me/xqbtGEUf",
+      "shop": "naver",
       "status": "unknown",
-      "af": "AF7202884",
-      "product_id": "8515149157",
-      "detail": "상품 페이지 확인 불가 (응답 403)"
+      "af": "",
+      "product_id": "10770233319",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1032273926578592?channelProductNo=10770233319"
+      ]
     },
     "item_afc1b02177": {
       "type": "items",
@@ -978,6 +987,117 @@
       "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
       "chain": [
         "https://brandconnect.naver.com/affiliates/1028564908295904?channelProductNo=12447845950"
+      ]
+    },
+    "item_1a06109c7c": {
+      "type": "items",
+      "name": "피스카스 도끼",
+      "url": "https://naver.me/xLNB2OHg",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "10075763744",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1030416408766368?channelProductNo=10075763744"
+      ]
+    },
+    "item_7e8934fcfd": {
+      "type": "items",
+      "name": "디얼스 지오에어4",
+      "url": "https://naver.me/5T0xuI79",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "13869718668",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1030416746264832?channelProductNo=13869718668"
+      ]
+    },
+    "item_3401166fa0": {
+      "type": "items",
+      "name": "네츄럴캠프 IGT 5유닛",
+      "url": "https://link.coupang.com/a/jF4nXdDkM8",
+      "shop": "coupang",
+      "status": "unknown",
+      "af": "AF7202884",
+      "product_id": "9126919642",
+      "detail": "상품 페이지 확인 불가 (응답 403)"
+    },
+    "item_b227be416e": {
+      "type": "items",
+      "name": "800도씨 티타늄 그리들",
+      "url": "https://naver.me/5wrQSDJX",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "11047661683",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1030633864207552?channelProductNo=11047661683"
+      ]
+    },
+    "item_3b0abf502a": {
+      "type": "items",
+      "name": "예티 호퍼 플립 18",
+      "url": "https://naver.me/xHEvMCps",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "8929663055",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1030634888023200?channelProductNo=8929663055"
+      ]
+    },
+    "item_94d3bbe6fa": {
+      "type": "items",
+      "name": "카멜로 누벅가죽 리베로",
+      "url": "https://link.coupang.com/a/jNhIQoXJn2",
+      "shop": "coupang",
+      "status": "unknown",
+      "af": "AF7202884",
+      "product_id": "4926306607",
+      "detail": "상품 페이지 확인 불가 (응답 403)"
+    },
+    "item_455cdbe176": {
+      "type": "items",
+      "name": "카쳐 OC3 Foldable 무선 세척기",
+      "url": "https://naver.me/5If8UeOa",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "9039714814",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1032133656121632?channelProductNo=9039714814"
+      ]
+    },
+    "item_4c45d8028f": {
+      "type": "items",
+      "name": "거버 스트롱암 나이프",
+      "url": "https://naver.me/x9Vy18sK",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "10614738900",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1032135014249184?channelProductNo=10614738900"
+      ]
+    },
+    "item_449dc590b6": {
+      "type": "items",
+      "name": "가디브 발열조끼",
+      "url": "https://naver.me/5PWoFvcv",
+      "shop": "naver",
+      "status": "unknown",
+      "af": "",
+      "product_id": "9210936741",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1009316370915584?channelProductNo=9210936741"
       ]
     },
     "food_6b6f5c2711": {
