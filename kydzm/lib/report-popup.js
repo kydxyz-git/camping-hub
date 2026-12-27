@@ -139,6 +139,24 @@
 .krb-line{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--soft,#f6f6f6);font-size:15px;line-height:1.5;font-weight:600}
 .krb-line .ic{flex:none}
 .krb-line.todo{border-left:4px solid var(--krp-c,#888)}
+/* 카드 누르면 세부 (사장님 261228 '각 카드 누르면 좀더 세부내용 나오게') */
+.krb-tap{cursor:pointer;color:inherit;font-family:inherit;width:100%;text-align:left;border:0;-webkit-tap-highlight-color:transparent}
+.krb-num.krb-tap{border:1px solid var(--line,#eee);background:none;text-align:center;position:relative}
+.krb-line.krb-tap .tx{flex:1;min-width:0}
+.krb-tap .ar{flex:none;font-size:11px;color:var(--muted,#888);transition:transform .15s}
+.krb-line .ar{align-self:center}
+.krb-num .ar{display:block;margin-top:4px;line-height:1}
+.krb-tap[aria-expanded=true] .ar{transform:rotate(180deg)}
+.krb-num.krb-tap[aria-expanded=true]{border-color:var(--krp-c,#888);box-shadow:inset 0 0 0 1px var(--krp-c,#888)}
+.krb-tap:focus-visible{outline:2px solid var(--krp-c,#888);outline-offset:2px}
+.krb-more{padding:10px 13px;border:1px solid var(--line,#eee);border-radius:12px;font-size:14px;line-height:1.6}
+.krb-more[hidden]{display:none}
+.krb-nums+.krb-more{margin:-6px 0 14px}
+.krb-more .it+.it{margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#eee)}
+.krb-more .hd{font-weight:800}
+.krb-more .sb{color:var(--muted,#888);font-size:13px}
+.krb-more .cells{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;font-size:13px;color:var(--muted,#888)}
+.krb-more .cells b{color:var(--text,#1a1a1a)}
 `;
     document.head.appendChild(st);
   }
@@ -173,12 +191,77 @@
     const line = (ic, t, c) => t ? `<div class="${cls}-line ${c}"><span class="ic">${ic}</span><span>${esc(t)}</span></div>` : '';
     return nums + `<div class="${cls}-lines">${line('👍', b.good, 'good')}${line('👎', b.bad, 'bad')}${line('👉', b.todo, 'todo')}</div>`;
   }
+  // 카드 누르면 세부 (261228) — 세부 글을 따로 적지 않고, 그 리포트 본문(kpis·sections·표)에서 누른 줄과 말·숫자가 겹치는 것만 골라 보여 줌
+  const grams = t => {
+    const out = new Set();
+    String(t || '').toLowerCase().split(/[^0-9a-z가-힣.,]+/).forEach(w => {
+      w = w.replace(/[.,]+$/g, '').replace(/,/g, '');
+      const num = w.match(/\d+(\.\d+)?/g) || [];
+      num.forEach(x => { if (x.length > 1) out.add('#' + x); });
+      w = w.replace(/[\d.]+/g, ' ');
+      w.split(' ').forEach(p => { for (let k = 0; k + 2 <= p.length; k++) out.add(p.slice(k, k + 2)); });
+    });
+    return out;
+  };
+  function moreItems(r, kind, text) {
+    const pool = [];
+    (r.kpis || []).forEach(k => pool.push({ t: 'kpi', k, g: grams(`${k.label} ${k.value} ${k.sub || ''}`), name: grams(k.label) }));
+    (r.sections || []).forEach(sec => {
+      const isTodo = /할 것|추천|제안|다음|규칙/.test(sec.title || '');
+      (sec.body || []).forEach(b => pool.push({ t: 'text', s: String(b), isTodo, g: grams(b) }));
+      if (sec.action) pool.push({ t: 'text', s: String(sec.action), isTodo: true, g: grams(sec.action) });
+      const tb = sec.table;
+      if (tb && tb.rows) tb.rows.forEach(row => pool.push({ t: 'row', h: tb.headers || [], row, g: grams(row.join(' ')) }));
+    });
+    String(r.oneLiner || '').split(/\.\s+/).forEach(x => { if (x.trim()) pool.push({ t: 'text', s: x.trim(), g: grams(x) }); });
+    const df = {};
+    pool.forEach(p => p.g.forEach(x => { df[x] = (df[x] || 0) + 1; }));
+    const q = grams(text), w = x => (x[0] === '#' ? 2.5 : 1) * Math.log(1 + pool.length / (df[x] || 1));
+    pool.forEach(p => {
+      let v = 0; q.forEach(x => { if (p.g.has(x)) v += w(x); });
+      if (kind === 'num' && p.t === 'kpi' && [...p.name].some(x => q.has(x))) v *= 2;
+      if (kind === 'todo') v *= p.isTodo ? 1.6 : 0.7;
+      if (kind === 'good' && /^(잘됨|잘된)/.test(p.s || '')) v *= 1.3;
+      if (kind === 'bad' && /^(아쉬움|안됨|안된|주의)/.test(p.s || '')) v *= 1.3;
+      p.v = v;
+    });
+    const top = pool.filter(p => p.v > 0).sort((a, b) => b.v - a.v);
+    return top.filter(p => p.v >= top[0].v * 0.5).slice(0, 3);
+  }
+  function moreHtml(r, kind, text) {
+    const its = moreItems(r, kind, text);
+    if (!its.length) return `<div class="it">${esc(r.oneLiner || '더 적힌 내용이 없어요')}</div>`;
+    return its.map(p => {
+      if (p.t === 'kpi') return `<div class="it"><span class="hd">${esc(p.k.label)} ${esc(p.k.value)}</span>${p.k.sub ? `<div class="sb">${esc(p.k.sub)}</div>` : ''}</div>`;
+      if (p.t === 'row') return `<div class="it"><span class="hd">${esc(p.row[0])}</span><div class="cells">${p.row.slice(1).map((c, j) => `<span>${esc(p.h[j + 1] || '')} <b>${esc(c)}</b></span>`).join('')}</div></div>`;
+      const k = p.s.indexOf(' — ');
+      return `<div class="it">${k > 0 ? `<span class="hd">${esc(p.s.slice(0, k))}</span><div class="sb">${esc(p.s.slice(k + 3))}</div>` : esc(p.s)}</div>`;
+    }).join('');
+  }
+  // 팝업용 세 줄 요약: 모양은 briefHtml과 같고 누르면 바로 밑에 펼쳐짐
+  function tapHtml(r) {
+    const b = briefOf(r), ar = '<span class="ar" aria-hidden="true">▼</span>';
+    const nums = b.nums.length ? `<div class="krb-nums">${b.nums.map(x => `<button type="button" class="krb-num krb-tap" aria-expanded="false" data-k="num" data-t="${esc(`${x.l} ${x.v}`)}"><div class="v">${esc(x.v)}</div><div class="l">${esc(x.l)}</div>${ar}</button>`).join('')}</div><div class="krb-more" hidden></div>` : '';
+    const line = (ic, t, c) => t ? `<button type="button" class="krb-line krb-tap ${c}" aria-expanded="false" data-k="${c}" data-t="${esc(t)}"><span class="ic">${ic}</span><span class="tx">${esc(t)}</span>${ar}</button><div class="krb-more" hidden></div>` : '';
+    return nums + `<div class="krb-lines">${line('👍', b.good, 'good')}${line('👎', b.bad, 'bad')}${line('👉', b.todo, 'todo')}</div>`;
+  }
+  function toggleMore(btn, r, root) {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    root.querySelectorAll('.krb-tap').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    root.querySelectorAll('.krb-more').forEach(x => { x.hidden = true; });
+    if (open) return;
+    const box = btn.classList.contains('krb-num') ? btn.parentNode.nextElementSibling : btn.nextElementSibling;
+    box.innerHTML = moreHtml(r, btn.dataset.k, btn.dataset.t);
+    box.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    box.scrollIntoView({ block: 'nearest' });
+  }
   function cardHtml(r, i, n) {
     return `
       <div class="krp-top"><span class="krp-ch">${esc(CH_LABEL[r.channel] || r.channel)}</span><b>${kindLabel(r)}</b> · ${esc(r.analyzedAt)}<span class="krp-cnt">${i + 1} / ${n}</span></div>
       <div class="krp-body">
         <div class="krp-title">${esc(r.title)}</div>
-        ${briefHtml(r, 'krb')}
+        ${tapHtml(r)}
       </div>`;
   }
 
@@ -212,6 +295,10 @@
         <button class="ok" data-a="ok">확인 완료</button>
         ${list.length > 1 ? '<button class="krp-nav" data-a="next" aria-label="다음">›</button>' : ''}`;
     };
+    main.addEventListener('click', e => {
+      const b = e.target.closest('.krb-tap');
+      if (b) toggleMore(b, list[i], main);
+    });
     foot.addEventListener('click', e => {
       const a = e.target.closest('[data-a]'); if (!a) return;
       const act = a.dataset.a;
@@ -225,5 +312,5 @@
     draw();
   }
 
-  window.kydzReports = { popup, seenSet, markSeen, loadReports, briefOf, briefHtml };
+  window.kydzReports = { popup, seenSet, markSeen, loadReports, briefOf, briefHtml, moreItems };
 })();
