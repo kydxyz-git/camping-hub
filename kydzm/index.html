@@ -2194,7 +2194,7 @@ async function loadAllData(force = false) {
   if (cache.loaded && !force) return cache;
   const files = ['config', 'series', 'foods', 'items', 'camps'];
   // 모두 한꺼번에 받음 (예전엔 뒤 3개를 하나씩 기다려서 느렸음, 261103)
-  const [results, linkCheck, siteStats, cpHome, cpChrome] = await Promise.all([
+  const [results, linkCheck, siteStats, cpHome, cpChrome, linkConf] = await Promise.all([
     Promise.all(files.map(fetchDataFile)),
     // 쿠팡 링크 점검 결과 (tools/check_links.py, 없으면 표시 안 함)
     fetchDataFile('link_check').catch(() => null),
@@ -2206,8 +2206,12 @@ async function loadAllData(force = false) {
     // 쿠팡 판매 여부 — PC 크롬 점검 결과 (비공개 cupas state/coupang_chrome_check.json, 매주 월 04:40). 깃허브 서버 점검(link_check)은 쿠팡이 막아 '확인 불가'가 대부분이라 이걸로 표시 (261124 사용자 '여기서 보여줘야 뭐가 잘못된지 확인이 되는데')
     cupasToken() ? ghFetchRaw('/repos/kydxyz-git/cupas/contents/state/coupang_chrome_check.json?ref=main',
       { headers: { Accept: 'application/vnd.github.raw+json' } }).then(r => r.json()).catch(() => null) : null,
+    // 링크 점검 화면에서 직접 누른 '품절' 표시 (비공개 cupas state/link_confirmed.json) — 목록 '품절' 필터용 (사장님 261228)
+    cupasToken() ? ghFetchRaw('/repos/kydxyz-git/cupas/contents/state/link_confirmed.json?ref=main',
+      { headers: { Accept: 'application/vnd.github.raw+json' } }).then(r => r.json()).catch(() => null) : null,
   ]);
   cache.cpChrome = cpChrome;
+  cache.linkConf = linkConf;
   cache.config = results[0];
   cache.series = results[1];
   cache.foods  = results[2];
@@ -8106,6 +8110,14 @@ function linkIssue(item) {
   return null;
 }
 
+// 링크 점검 화면에서 직접 '품절'로 표시한 것 (링크를 바꾸면 풀림 — links.html과 같은 기준)
+function markedSoldOut(item) {
+  const m = cache.linkConf && cache.linkConf.items && cache.linkConf.items[item.id];
+  return !!(m && m.soldout && m.url === String(item.url || '').trim());
+}
+// 품절 = 점검이 품절·판매 종료로 본 것 + 직접 표시한 것 (사장님 261228 '음식 장비에 품절 필터도 만들어')
+const isSoldOut = x => (linkIssue(x) || {}).status === 'soldout' || markedSoldOut(x);
+
 function productListItem(item, hrefPrefix, fallbackEmoji, dataAttrKey, opts) {
   opts = opts || {};
   const li = linkIssue(item);
@@ -8125,7 +8137,7 @@ function productListItem(item, hrefPrefix, fallbackEmoji, dataAttrKey, opts) {
         <div class="list-item-thumb">${thumb}</div>
         <div class="list-item-body">
           <div class="list-item-title">${escapeHtml(item.name)}</div>
-          <div class="list-item-meta">${stChip}${cpChip}${li ? `<span style="font-size:11px;color:#fff;background:#d93025;border-radius:4px;padding:1px 5px;margin-right:6px;" title="${escapeHtml(li.detail)}">⚠ ${escapeHtml(li.label || LINK_BAD[li.status])}</span>` : ''}${src}${escapeHtml(item.desc || '')}</div>
+          <div class="list-item-meta">${stChip}${cpChip}${li ? `<span style="font-size:11px;color:#fff;background:#d93025;border-radius:4px;padding:1px 5px;margin-right:6px;" title="${escapeHtml(li.detail)}">⚠ ${escapeHtml(li.label || LINK_BAD[li.status])}</span>` : markedSoldOut(item) ? '<span style="font-size:11px;color:#fff;background:#8a8f98;border-radius:4px;padding:1px 5px;margin-right:6px;" title="링크 점검에서 직접 품절로 표시함">품절</span>' : ''}${src}${escapeHtml(item.desc || '')}</div>
         </div>
       </a>
       <span class="pick-stars">${[1,2,3].map(n => `<button type="button"
@@ -8215,7 +8227,7 @@ let _cpSort = false;   // 장비·먹거리 목록 '클릭 많은 순' (쿠팡 �
 let _siteSort = false; // 장비·먹거리 목록 '홈페이지 클릭 많은 순' (홈페이지 자체 통계)
 // 목록 필터 (사용자 261125 "NEW인것만·별표순·쿠팡 네이버·미등록 필터해서 쉽게") — 상태 한 줄 + 출처 한 줄, 두 줄은 같이 걸림, 같은 버튼 다시 누르면 풀림
 const _pf = { items: { st: '', src: '' }, foods: { st: '', src: '' } };
-const PF_ST = [['new', '✨ NEW', x => !!x.is_new], ['pick', '★ 별표', x => !!x.pick], ['hidden', '미노출', x => x.published === false], ['nolink', '링크 없음', x => !(x.url || '').trim()]];
+const PF_ST = [['new', '✨ NEW', x => !!x.is_new], ['pick', '★ 별표', x => !!x.pick], ['hidden', '미노출', x => x.published === false], ['sold', '품절', x => isSoldOut(x)], ['nolink', '링크 없음', x => !(x.url || '').trim()]];
 const pickLv = x => x.pick === true ? 1 : (Number(x.pick) || 0);
 function prodFilterHtml(dataArr, type) {
   const pf = _pf[type];
