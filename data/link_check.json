@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T07:32:53+09:00",
+  "checked_at": "2026-12-28T15:22:49+09:00",
   "main_af": "AF7202884",
   "counts": {
     "unknown": 113,
@@ -267,12 +267,15 @@
     "item_85f4706603": {
       "type": "items",
       "name": "토리베 가위(KS-203)",
-      "url": "https://link.coupang.com/a/h2LDMmGuqq",
-      "shop": "coupang",
+      "url": "https://naver.me/GUTbmuAH",
+      "shop": "naver",
       "status": "unknown",
-      "af": "AF7202884",
-      "product_id": "9658617936",
-      "detail": "상품 페이지 확인 불가 (응답 403)"
+      "af": "",
+      "product_id": "13691475716",
+      "detail": "링크 살아 있음(브랜드 커넥트로 넘어감) · 상품 판매·캠페인 종료 여부는 확인 불가",
+      "chain": [
+        "https://brandconnect.naver.com/affiliates/1032649901031968?channelProductNo=13691475716"
+      ]
     },
     "item_7e65f604b9": {
       "type": "items",
