@@ -48,6 +48,9 @@
   .bb { flex:1; height:8px; background:var(--soft); border-radius:4px; overflow:hidden; } .bb i { display:block; height:100%; background:var(--brand); }
   .bc { flex:none; color:var(--muted); font-size:12px; }
   .card.open { border-color:var(--danger); }
+  .sug { display:flex; flex-direction:column; gap:6px; margin-top:6px; } .sug:empty { display:none; }
+  .sug button.sg { text-align:left; white-space:normal; border:1px solid var(--line); background:var(--soft); color:var(--text); border-radius:8px; padding:8px 10px; font:inherit; font-size:14px; cursor:pointer; }
+  .sug button.sg:hover, .sug button.sg.on { border-color:var(--brand); }
   .note { font-size:12px; margin-top:6px; cursor:pointer; }
   .nm { font-size:11px; background:var(--brand-soft); color:var(--text); border-radius:4px; padding:1px 4px; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .nb { color:var(--muted); padding:0 3px; cursor:pointer; }
@@ -319,6 +322,7 @@ async function loadKyd() {
   const view = gh(`${RP}/contents/state/ig_view.json?ref=main`, { raw: true, ok404: true }).then(t => t || gh(`${RP}/contents/state/ig_comments.json?ref=main`, { raw: true }));
   const [st, v, c, mu, no] = await Promise.all([view, readJson('state/ig_visits.json'), readJson('state/ig_comments_ctl.json'), readJson('state/ig_mutuals.json'), readJson('state/ig_notes.json')]);
   S.st = JSON.parse(st); S.visits = v.data.visits || {}; S.ctl = c.data; S.mut = mu.data.mutual || []; S.mutAt = mu.data.at || ''; S.notes = no.data.notes || {};
+  await loadSug().catch(e => console.warn('추천 답 읽기 실패', e));   // 추천 답을 못 읽어도 화면은 그대로 뜨게
   S.mtype = Object.fromEntries(Object.entries(S.st.media || {}).filter(([, m]) => m.type).map(([id, m]) => [id, m.type]));   // 릴스 표시용
 }
 
@@ -603,9 +607,55 @@ function renderPost(mid, cs) {
         ${(S.ctl.queue || {})[id] && !real.length ? `<div class="banner" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${(() => { const L = queueList(), k = L.findIndex(x => x.id === id); return k >= 0 ? `⏳ 줄에서 ${k + 1}번째 — ${esc(L[k].eta)}쯤 달릴 예정 (하나씩 3~9분 간격(평균 6분), 9~22시)` : '⏳ 줄에 올림 — 차례대로 달려요 (하나씩 3~9분 간격(평균 6분), 9~22시)'; })()}<br><span class="muted">${esc(edits[id] || c.reply || '')}</span></span><button class="btn sm" data-unqueue="${esc(id)}">줄에서 빼기</button></div>` : !real.length ? `${draft ? `<div class="muted">${c.status === 'check' ? `<span class="pill red">확인 필요 · ${esc(c.why || '')}</span>` : skip.has(id) ? '<span class="pill">건너뜀</span>' : ((S.ctl.auto_media || {})[c.media] && (S.ctl.edits || {})[id] ? `<span class="pill">✓ 고친 글 — ${esc(dayLabel(dayKey(c.due_at || new Date().toISOString())))} ${esc((c.due_at || '').slice(11, 16))}부터 차례대로</span>` : '<span class="pill red">AI 초안 — 확인하고 [댓글 달기]를 눌러야 달려요</span>')}</div>` : ''}
           ${autoOff(c) ? '<div class="muted"><span class="pill red">🙅 자동 제외(메모) — 직접 달기</span></div>' : ''}
           <textarea rows="2" data-edit="${esc(id)}" placeholder="답글 쓰기 (@${esc(c.user)}는 자동으로 붙어요)">${esc(edits[id] || (draft ? c.reply : '') || '')}</textarea>
-          <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn" data-skip="${esc(id)}">건너뛰기</button>${draft ? `<button class="btn" data-save="${esc(id)}">수정 저장</button>` : ''}<button class="btn pri" data-postnow="${esc(id)}" title="줄에 올려 자동과 같이 차례대로 달아요">댓글 달기</button></div>` : ''}
+          <div class="sug" data-sugbox="${esc(id)}">${sugHtml(id)}</div>
+          <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn" data-sug="${esc(id)}" style="margin-right:auto" ${sugWaiting(id) ? 'disabled' : ''}>${sugLabel(id)}</button><button class="btn" data-skip="${esc(id)}">건너뛰기</button>${draft ? `<button class="btn" data-save="${esc(id)}">수정 저장</button>` : ''}<button class="btn pri" data-postnow="${esc(id)}" title="줄에 올려 자동과 같이 차례대로 달아요">댓글 달기</button></div>` : ''}
         ${noteLine(c.user)}</div>`;
   }
+}
+
+// ── 추천 답 (사장님 261229) — 누를 때만 그 댓글 하나에 3개. cupas ig-suggest.yml이 집 PC에서 써서 state/ig_suggest.json에 넣음. 문장을 누르면 입력칸에만 들어가고, 다는 건 [댓글 달기]만 ──
+const SUG_WAIT_MS = 3 * 60e3;
+S.sug = {}; S.sugWait = {}; S.sugErr = {};
+async function loadSug() { S.sug = (await readJson('state/ig_suggest.json')).data.items || {}; }
+function sugWaiting(id) { return !!S.sugWait[id]; }
+function sugLabel(id) { return sugWaiting(id) ? '💡 쓰는 중…' : ((S.sug[id] || {}).list || []).length ? '💡 다시 추천' : '💡 추천 답'; }
+function sugHtml(id) {
+  if (sugWaiting(id)) return '<div class="muted">추천 답을 쓰고 있어요 — 보통 30초쯤 걸려요</div>';
+  const x = S.sug[id] || {}, err = S.sugErr[id] || x.err, L = x.list || [];
+  return (err ? `<div class="muted" style="color:var(--danger)">${esc(err)}</div>` : '')
+    + (x.note ? `<div class="muted">⚠️ ${esc(x.note)} 댓글로 보여요 — ${L.length ? '내용이 맞는지 보고 골라 주세요' : '직접 써 주세요'}</div>` : '')
+    + (L.length ? '<div class="muted">누르면 입력칸에 들어가요 — 고친 뒤 [댓글 달기]</div>' : '')
+    + L.map((t, i) => `<button type="button" class="sg" data-sugpick="${esc(id)}" data-i="${i}">${esc(t)}</button>`).join('');
+}
+function sugDraw(id) {   // 그 카드의 추천 칸만 다시 그림 — 다른 카드에 쓰던 글이 안 지워지게
+  const box = $(`[data-sugbox="${id}"]`), b = $(`[data-sug="${id}"]`);
+  if (box) { box.innerHTML = sugHtml(id); sugBind(box); }
+  if (b) { b.textContent = sugLabel(id); b.disabled = sugWaiting(id); }
+}
+function sugBind(root) {
+  root.querySelectorAll('[data-sugpick]').forEach(b => b.onclick = () => {
+    const id = b.dataset.sugpick, t = $(`[data-edit="${id}"]`), v = ((S.sug[id] || {}).list || [])[+b.dataset.i];
+    if (!t || !v) return;
+    const mine = t.value.trim();
+    if (mine && mine !== t.defaultValue.trim() && !S.sug[id].list.includes(mine) && !confirm('쓰던 답글을 추천 답으로 바꿀까요?')) return;
+    t.value = v; b.parentNode.querySelectorAll('.sg').forEach(x => x.classList.toggle('on', x === b));
+  });
+}
+async function sugAsk(id) {
+  if (sugWaiting(id)) return;
+  const before = (S.sug[id] || {}).at || '', t0 = Date.now();
+  S.sugWait[id] = t0; delete S.sugErr[id]; sugDraw(id);
+  try {
+    await gh(`${RP}/actions/workflows/ig-suggest.yml/dispatches`, { method: 'POST', body: { ref: 'main', inputs: { id } } });
+    while (Date.now() - t0 < SUG_WAIT_MS) {
+      await new Promise(r => setTimeout(r, 5000));
+      const got = await readJson('state/ig_suggest.json').catch(() => null);   // 한 번 못 읽어도 계속 기다림
+      const x = got && (got.data.items || {})[id];
+      if (x && x.at !== before) { S.sug[id] = x; return; }
+    }
+    S.sugErr[id] = '아직 답이 없어요 — 집 PC가 꺼졌거나 바쁠 수 있어요. 잠시 뒤 다시 눌러 주세요';
+  } catch (e) { S.sugErr[id] = e.message; }
+  finally { delete S.sugWait[id]; sugDraw(id); }
 }
 
 // ── 메모 (사용자 261126 '8번 좋다') — state/ig_notes.json ──
@@ -828,6 +878,8 @@ function render() {
     b.disabled = true;
     try { S.ctl = await writeJson('state/ig_comments_ctl.json', d => { (d.edits ||= {})[id] = t; d.skip = (d.skip || []).filter(x => x !== id); autoOn(d, id); }, 'ig(admin): 대댓글 수정'); b.textContent = '저장됨'; } catch (e) { alert(e.message); b.disabled = false; }
   });
+  $('#main').querySelectorAll('[data-sug]').forEach(b => b.onclick = () => sugAsk(b.dataset.sug));
+  sugBind($('#main'));
   // [써 둔 답글 모두 댓글 달기] (사장님 261221) — 화면 입력칸의 지금 글로, 오래된 댓글부터 줄에 올림. 한꺼번에 달리지 않고 평소처럼 하나씩
   $('#main').querySelectorAll('[data-bulkq]').forEach(b => b.onclick = async () => {
     const mid = b.dataset.bulkq, q0 = S.ctl.queue || {};
