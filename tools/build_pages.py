@@ -333,7 +333,7 @@ def track_js(path, title):
             + NENEP_KEYS)
 
 
-def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_type='article'):
+def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_type='article', back=None):
     """cta: (버튼 글자, 사이트 안 주소) — 본문 안 큰 버튼 + 화면 아래 고정 버튼. track: (통계 경로, 이름)"""
     ld = ''
     for obj in [PERSON] + list(jsonld or []):
@@ -360,7 +360,7 @@ def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a href="{SITE}/">← {BRAND}</a><a class="ig" href="{IG}" rel="noopener" target="_blank">@kyd_zm</a></div>
+<div class="top"><a href="{SITE}{(back or ("", "/"))[1]}">← {(back or (BRAND,))[0]}</a><a class="ig" href="{IG}" rel="noopener" target="_blank">@kyd_zm</a></div>
 {body}
 <div class="foot">
 <a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/foods/">먹거리</a><a href="{SITE}/menus/">캠핑요리</a><a href="{SITE}/series/">시리즈</a>
@@ -1014,6 +1014,7 @@ var n=document.createElement('b');n.textContent=x.name;A.appendChild(s);A.append
     if photo:
         ld['primaryImageOfPage'] = abs_img(photo)
     return page(title=f"{name} | {BRAND}", desc=desc, canonical=canonical, og_image=abs_img(photo) or OG_DEFAULT,
+                back=('캠핑요리', '/#menus'),  # 맨 위 ← 는 캠핑요리 목록으로(261231)
                 cta=('다른 캠핑요리 보기', '/?ref=search#menus'), track=(f"/search/menus/{m['id']}", name), body='\n'.join(body),
                 jsonld=[ld, breadcrumb([('홈', SITE + '/'), ('캠핑요리', SITE + '/menus/'), (name, canonical)])])
 
