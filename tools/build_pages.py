@@ -916,7 +916,7 @@ def menu_page(m, slug, menus, slugs, ep_pages):
             body.append(f'<p>{e(src["title"])}</p>')
         body.append(f'<a class="go" href="{e(clean_ig(src["url"]))}" rel="noopener" target="_blank">인스타그램에서 전체 보기</a>')
     if m.get('buy'):
-        body.append('<h2>재료 구하기</h2><ul class="buy">' + ''.join(
+        body.append('<h2>사용한 재료</h2><ul class="buy">' + ''.join(
             f'<li><a href="{e(b["url"])}" rel="noopener sponsored" target="_blank"><img src="{e(abs_img(b["thumb"]))}" alt="{e(b["name"])}" loading="lazy">'
             f'<span class="k">{e(b["label"])}</span><span class="n">{e(b["name"])}</span></a></li>' for b in m['buy']) + '</ul>'
             + '<p class="fine">' + (e(m["buy_note"]) + '<br>' if m.get('buy_note') else '')
