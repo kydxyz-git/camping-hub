@@ -957,6 +957,13 @@ def menu_page(m, slug, menus, slugs, ep_pages):
     body.append(f'<div class="badges">{"".join(badges)}</div>')
     if own:
         body.append(f'<p class="lead">{e(own)}</p>')
+    buy = []  # 구매 카드는 재료 글 바로 밑(261231 사장님 '바로 밑으로 올려')
+    if m.get('buy'):
+        buy.append('<h2>사용한 재료 구경하기</h2><ul class="buy">' + ''.join(
+            f'<li><a href="{e(b["url"])}" rel="noopener sponsored" target="_blank"><img src="{e(abs_img(b["thumb"]))}" alt="{e(b["name"])}" loading="lazy">'
+            f'<span class="k">{e(b["label"])}</span><span class="n">{e(b["name"])}</span></a></li>' for b in m['buy']) + '</ul>'
+            + '<p class="fine">' + (e(m["buy_note"]) + '<br>' if m.get('buy_note') else '')
+            + buy_notice(m['buy']) + '</p>')
     photo = m.get('photo') or m.get('thumb')
     if parts:
         body.append('<ul class="chips jump">' + ''.join(f'<li><a href="#m{i}">{e(p["name"])}</a></li>' for i, p in enumerate(parts, 1)) + '</ul>')
@@ -967,10 +974,15 @@ def menu_page(m, slug, menus, slugs, ep_pages):
                         + ''.join(menu_detail(p, p['name'], 'h3')) + '</section>')
     else:
         body.append(menu_media(m, name))
-        body += menu_detail(m, name, 'h2')
+        detail = menu_detail(m, name, 'h2')
+        if m.get('ingredients') and not m.get('used'):
+            detail[1:1] = buy  # detail[0] = '들어간 것'
+            buy = []
+        body += detail
     if m.get('used'):
         body.append('<h2>사용한 재료</h2><dl class="used">' + ''.join(
             f'<dt>{e(u["label"])}</dt><dd>{e(", ".join(u["items"]))}</dd>' for u in m['used']) + '</dl>')
+    body += buy
     srcs, seen = [], set()
     for s in ([f for p in parts for f in (p.get('froms') or [])] or m.get('froms') or [m.get('from') or {}]):
         if s.get('url') and clean_ig(s['url']) not in seen:
@@ -980,12 +992,6 @@ def menu_page(m, slug, menus, slugs, ep_pages):
         body.append('<h2>이 메뉴가 나온 편</h2><ul class="froms">' + ''.join(
             f'<li><a href="{e(clean_ig(s["url"]))}" rel="noopener" target="_blank">{e(re.sub(r"^또 해먹고 싶은 캠핑 음식 · ", "", s.get("title") or "인스타그램에서 보기"))}</a>'
             + (f' <b>{e(s["ad"])}</b>' if s.get('ad') else '') + '</li>' for s in srcs) + '</ul>')
-    if m.get('buy'):
-        body.append('<h2>사용한 재료 구경하기</h2><ul class="buy">' + ''.join(
-            f'<li><a href="{e(b["url"])}" rel="noopener sponsored" target="_blank"><img src="{e(abs_img(b["thumb"]))}" alt="{e(b["name"])}" loading="lazy">'
-            f'<span class="k">{e(b["label"])}</span><span class="n">{e(b["name"])}</span></a></li>' for b in m['buy']) + '</ul>'
-            + '<p class="fine">' + (e(m["buy_note"]) + '<br>' if m.get('buy_note') else '')
-            + buy_notice(m['buy']) + '</p>')
     rest = [x for x in menus if x['id'] != m['id']]
     # 무작위 3개 한 줄. 페이지에는 메뉴마다 정해진 3개를 넣어 두고(빌드마다 안 바뀌게), 열 때마다 스크립트가 새로 뽑아 바꾼다.
     import random as _r
