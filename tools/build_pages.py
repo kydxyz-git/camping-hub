@@ -959,16 +959,7 @@ def menu_page(m, slug, menus, slugs, ep_pages):
         if s.get('url') and clean_ig(s['url']) not in seen:
             seen.add(clean_ig(s['url']))
             srcs.append(s)
-    if len(srcs) == 1:
-        src = srcs[0]
-        inner = ep_pages.get(clean_ig(src['url']))
-        body.append('<h2>이 메뉴가 나온 편</h2>')
-        if inner:
-            body.append(f'<p><a href="{e(inner[1])}">{e(src.get("title") or inner[0])}</a></p>')
-        elif src.get('title'):
-            body.append(f'<p>{e(src["title"])}</p>')
-        body.append(f'<a class="go" href="{e(clean_ig(src["url"]))}" rel="noopener" target="_blank">인스타그램에서 전체 보기</a>')
-    elif srcs:
+    if srcs:  # 제목을 누르면 바로 인스타 게시물로(261231 사장님: 우리 시리즈 페이지로 보내지 않고 버튼도 없이)
         body.append('<h2>이 메뉴가 나온 편</h2><ul class="froms">' + ''.join(
             f'<li><a href="{e(clean_ig(s["url"]))}" rel="noopener" target="_blank">{e(s.get("title") or "인스타그램에서 보기")}</a>'
             + (f' <b>{e(s["ad"])}</b>' if s.get('ad') else '') + '</li>' for s in srcs) + '</ul>')
