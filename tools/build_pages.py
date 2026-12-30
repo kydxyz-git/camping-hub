@@ -898,6 +898,9 @@ def menu_page(m, slug, menus, slugs, ep_pages):
         body.append('<h2>만드는 순서</h2><ol class="steps">' + ''.join(
             f'<li><img src="{e(abs_img(s["img"]))}" alt="{e(name)} 만드는 순서 {i}: {e(s["text"])}" loading="lazy"><p><i>{i}</i>{e(s["text"])}</p></li>'
             for i, s in enumerate(m['steps'], 1)) + '</ol>')
+    if m.get('how') and not m.get('steps'):
+        body.append('<h2>대략 만드는 순서</h2><ol class="rcp">' + ''.join(f'<li>{e(x)}</li>' for x in m['how']) + '</ol>'
+                    '<p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p>')
     rc = m.get('recipe') or {}
     if rc.get('lines'):
         body.append(f'<h2>{e(rc.get("title") or "만드는 법")}</h2><ol class="rcp">' + ''.join(f'<li>{e(x)}</li>' for x in rc['lines']) + '</ol>')
