@@ -302,6 +302,7 @@ dt{font-weight:600}
 .mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
 .mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
 @media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
+.mcards.r3{grid-template-columns:repeat(3,1fr)}
 """
 
 
@@ -923,9 +924,20 @@ def menu_page(m, slug, menus, slugs, ep_pages):
             + '이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>')
     rest = [x for x in menus if x['id'] != m['id']]
     same = lambda x: (x.get('from') or {}).get('ep_id') == (m.get('from') or {}).get('ep_id')
-    sib = ([x for x in rest if same(x)] + [x for x in rest if not same(x)])[:12]
+    # 무작위 3개 한 줄. 페이지에는 메뉴마다 정해진 3개를 넣어 두고(빌드마다 안 바뀌게), 열 때마다 스크립트가 새로 뽑아 바꾼다.
+    import random as _r
+    sib = _r.Random(m['id']).sample(rest, min(3, len(rest)))
     if sib:
-        body.append('<h2>다른 캠핑요리</h2><div class="mcards">' + ''.join(menu_card(x, slugs) for x in sib) + '</div>')
+        body.append('<h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="' + e(m['id']) + '">'
+                    + ''.join(menu_card(x, slugs) for x in sib) + '</div>')
+        body.append('''<script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
+Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){
+var L=a[0].filter(function(x){return x.published!==false&&x.id!==b.dataset.id&&a[1][x.id]});
+for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}
+L=L.slice(0,3);if(L.length<3)return;b.textContent='';
+L.forEach(function(x){var A=document.createElement('a');A.href='/menus/'+encodeURIComponent(a[1][x.id])+'/';
+var s=document.createElement('span');s.className='th';var im=document.createElement('img');im.src=String(x.thumb||'').replace(/^\\.\\//,'/');im.alt='';im.loading='lazy';s.appendChild(im);
+var n=document.createElement('b');n.textContent=x.name;A.appendChild(s);A.appendChild(n);b.appendChild(A)})}).catch(function(){})})();</script>''')
     about = {'@type': 'Thing', 'name': name}
     if photo:
         about['image'] = abs_img(photo)
