@@ -189,13 +189,13 @@ dt{font-weight:600}
 .froms li{margin:8px 0;display:flex;align-items:center}
 .froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
-.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
 .mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
 .mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
 @media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.mcards.r3{grid-template-columns:repeat(3,1fr)}
+.mcards.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -210,7 +210,7 @@ dt{font-weight:600}
 <h2>먹어 보니</h2><p>불멍하면서 먹기 딱 좋은 야식 조합 🔥</p><p>얼큰한 국물 + 매콤한 닭발 = 계속 들어갑니다 😋</p>
 <h2>사용한 재료</h2><dl class="used"><dt>닭발 + 어묵탕</dt><dd>냉동 닭발, 치즈, 어묵</dd><dt>닭발 + 바지락탕 + 순대계란전</dt><dd>닭발, 바지락, 순대, 달걀</dd></dl>
 <h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DX5BnxlE6hr/" rel="noopener" target="_blank">EP.02 두릅 튀김, 등갈비 구이 등</a></li><li><a href="https://www.instagram.com/p/DcRziqkk2Zs/" rel="noopener" target="_blank">EP.06 무침회+납작만두, 대패비빔면 양파쌈 등</a></li></ul>
-<h2>사용한 재료 구경하기</h2><ul class="buy"><li><a href="https://link.coupang.com/a/jUpzclbAVo" rel="noopener sponsored" target="_blank"><img src="https://kydz.kr/images/menus/buy/5694524538.jpg?v=8dd6" alt="고래사어묵 가정용 꼬치어묵" loading="lazy"><span class="k">어묵꼬치</span><span class="n">고래사어묵 가정용 꼬치어묵</span></a></li></ul><p class="fine">제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.<br>이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<h2>사용한 재료 구경하기</h2><ul class="buy"><li><a href="https://link.coupang.com/a/jUpzclbAVo" rel="noopener sponsored" target="_blank"><img src="https://kydz.kr/images/menus/buy/5694524538.jpg?v=8dd6" alt="고래사어묵 가정용 꼬치어묵" loading="lazy"><span class="k">어묵꼬치</span><span class="n">고래사어묵 가정용 꼬치어묵</span></a></li><li><a href="https://lounge.kurly.com/link/BYvE-pAEb" rel="noopener sponsored" target="_blank"><img src="https://kydz.kr/images/products/cf9431dd7605.jpg?v=10a53" alt="[병천아우내] 순대 4종" loading="lazy"><span class="k">순대</span><span class="n">[병천아우내] 순대 4종</span></a></li></ul><p class="fine">제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다.<br>이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>컬리 링크도 제휴 링크로, 구매하시면 일정액의 수수료를 제공받을 수 있습니다.</p>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_67567b6244"><a href="https://kydz.kr/menus/%EB%AC%B4%ED%99%94%EA%B3%BC-%EC%98%A4%ED%94%88%EC%83%8C%EB%93%9C/"><span class="th"><img src="https://kydz.kr/images/menus/fig/thumb.jpg?v=1a73c" alt="" loading="lazy"></span><b>무화과 오픈샌드</b></a><a href="https://kydz.kr/menus/%EA%B7%B8%EB%A6%AD%EC%9A%94%EA%B1%B0%ED%8A%B8-%ED%8A%B8%EB%A6%AC/"><span class="th"><img src="https://kydz.kr/images/menus/tree/thumb.jpg?v=15ac4" alt="" loading="lazy"></span><b>그릭요거트 트리</b></a><a href="https://kydz.kr/menus/%EC%98%A4%EB%8F%8C%EB%BC%88-%EC%96%B4%EB%AC%B5%EA%BC%AC%EC%B9%98/"><span class="th"><img src="https://kydz.kr/images/menus/ep08-1/thumb.jpg?v=12ede" alt="" loading="lazy"></span><b>오돌뼈 + 어묵꼬치</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){
