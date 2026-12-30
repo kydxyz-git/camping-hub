@@ -4290,6 +4290,10 @@ function renderChrome(){
 .mn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
 .mn-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .mn-jump button{font:inherit;font-size:13px;font-weight:700;color:inherit;background:#fff;border:1px solid #D9DDD6;border-radius:999px;padding:8px 13px;cursor:pointer}
+.mn-jump button.on{background:#2F5D3A;border-color:#2F5D3A;color:#fff}
+html.is-mo .mn-jump{gap:5px}
+html.is-mo .mn-jump button{font-size:12.5px;padding:8px 10px;letter-spacing:-.03em;white-space:nowrap}
+.mn-sec[hidden]{display:none}
 .mn-sec{scroll-margin-top:110px;margin-top:26px}
 .mn-sec h3{font-size:18px;font-weight:800;letter-spacing:-.03em;margin:0}
 .mn-sec h3 small{font-size:13px;font-weight:600;color:#8A9089;margin-left:2px}
@@ -4336,10 +4340,14 @@ html.is-pc .mn-card:hover .mn-play,html.is-pc .mn-card:focus-visible .mn-play{op
     var groups=order.concat([etc]).map(function(g){return {g:g,l:list.filter(function(m){return (order.indexOf(m.meal)>=0?m.meal:etc)===g;})};}).filter(function(x){return x.l.length;});
     ['menu-grid','pc-menu-grid'].forEach(function(id){
       var el=document.getElementById(id);if(!el)return;
-      el.innerHTML='<div class="mn-jump">'+groups.map(function(x,i){return '<button type="button" data-i="'+i+'">'+esc(x.g)+'</button>';}).join('')+'</div>'
+      /* 구분 버튼 = 필터(261231): 누른 구분만 보이고, 같은 버튼을 다시 누르거나 '전체'면 모두 */
+      el.innerHTML='<div class="mn-jump"><button type="button" class="on" data-i="-1" aria-pressed="true">전체</button>'+groups.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+esc(x.g)+'</button>';}).join('')+'</div>'
         +groups.map(function(x){return '<section class="mn-sec"><h3>'+esc(x.g)+' <small>'+x.l.length+'</small></h3><div class="mn-grid">'+x.l.map(card).join('')+'</div></section>';}).join('');
       el.querySelector('.mn-jump').addEventListener('click',function(ev){
-        var b=ev.target.closest('button');if(b)el.querySelectorAll('.mn-sec')[+b.dataset.i].scrollIntoView({behavior:'smooth',block:'start'});
+        var b=ev.target.closest('button');if(!b)return;
+        var i=b.classList.contains('on')?-1:+b.dataset.i;
+        el.querySelectorAll('.mn-jump button').forEach(function(x){var on=+x.dataset.i===i;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+        el.querySelectorAll('.mn-sec').forEach(function(s,k){s.hidden=i>=0&&k!==i;});
       });
     });
     var c=document.getElementById('menu-count');if(c)c.textContent=list.length+'가지';

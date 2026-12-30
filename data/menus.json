@@ -220,7 +220,7 @@
         "thumb": "./images/menus/buy/4315940867.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_bc7021dbdf",
@@ -323,7 +323,7 @@
         "thumb": "./images/menus/buy/9055094650.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_67567b6244",
@@ -417,7 +417,7 @@
         "thumb": "./images/products/cf9431dd7605.jpg"
       }
     ],
-    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
+    "buy_note": ""
   },
   {
     "id": "menu_set_morning",
@@ -754,7 +754,7 @@
         "thumb": "./images/menus/brie/buy-nuts.jpg"
       }
     ],
-    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
+    "buy_note": ""
   },
   {
     "id": "menu_set_soup",
@@ -921,7 +921,7 @@
         "thumb": "./images/menus/buy/6415548692.jpg"
       }
     ],
-    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
+    "buy_note": ""
   },
   {
     "id": "menu_set_bunsik",
@@ -1149,7 +1149,7 @@
         "thumb": "./images/menus/buy/5694524538.jpg"
       }
     ],
-    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
+    "buy_note": ""
   },
   {
     "id": "menu_set_pasta",
@@ -1296,7 +1296,7 @@
         "thumb": "./images/menus/buy/8504992085.jpg"
       }
     ],
-    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
+    "buy_note": ""
   },
   {
     "id": "menu_set_bibim",
@@ -1416,7 +1416,7 @@
         "thumb": "./images/menus/buy/9069279280.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_set_toriya",
@@ -1793,7 +1793,7 @@
         "thumb": "./images/menus/buy/188172341.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_0a85281c4a",
@@ -1866,7 +1866,7 @@
         "thumb": "./images/menus/tree/buy-cracker.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "buy_note": "",
     "published": true,
     "created_at": "2026-12-30T04:16:33.000Z",
     "updated_at": "2026-12-30T04:16:33.000Z"
@@ -1943,7 +1943,7 @@
         "thumb": "./images/menus/wreath/buy-sprout.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "buy_note": "",
     "published": true,
     "created_at": "2026-12-30T04:16:33.000Z",
     "updated_at": "2026-12-30T04:16:33.000Z"
@@ -2018,7 +2018,7 @@
         "thumb": "./images/menus/gambas/buy-garlic.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "buy_note": "",
     "published": true,
     "created_at": "2026-12-30T04:16:33.000Z",
     "updated_at": "2026-12-30T04:16:33.000Z"
@@ -2080,7 +2080,7 @@
         "thumb": "./images/menus/brie/buy-nuts.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "buy_note": "",
     "published": true,
     "created_at": "2026-12-30T04:16:33.000Z",
     "updated_at": "2026-12-30T04:16:33.000Z"
@@ -2134,7 +2134,7 @@
         "thumb": "./images/menus/buy/2435235.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_48c9b59224",
@@ -2174,7 +2174,7 @@
         "thumb": "./images/menus/buy/8830227272.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_ce456bd9e4",
@@ -2216,7 +2216,7 @@
         "thumb": "./images/menus/buy/5694524538.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_ce39f2de0a",
@@ -2314,7 +2314,7 @@
         "thumb": "./images/menus/buy/9057331657.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_7835b3699d",
@@ -2364,7 +2364,7 @@
         "thumb": "./images/menus/buy/8636290571.jpg"
       }
     ],
-    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
+    "buy_note": ""
   },
   {
     "id": "menu_f2ba890537",
@@ -2402,7 +2402,7 @@
         "thumb": "./images/menus/buy/7216950686.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_096cb0f43b",
@@ -2485,7 +2485,7 @@
         "thumb": "./images/menus/buy/9374598879.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_928908d261",
@@ -2598,7 +2598,7 @@
         "thumb": "./images/menus/tree/buy-yogurt.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_0159df7547",
@@ -2687,7 +2687,7 @@
         "thumb": "./images/menus/buy/9069279280.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_246b1d2fbf",
@@ -2733,7 +2733,7 @@
         "thumb": "./images/menus/buy/6645018620.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_398b71fa68",
@@ -2803,7 +2803,7 @@
         "thumb": "./images/menus/buy/5202948727.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_9d407bad1f",
@@ -2847,7 +2847,7 @@
         "thumb": "./images/menus/buy/7522733692.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_7e55ef6c4e",
@@ -2925,7 +2925,7 @@
         "thumb": "./images/menus/buy/6572536828.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_7e50b308c3",
@@ -2966,7 +2966,7 @@
         "thumb": "./images/menus/buy/8232871294.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_3a1acf86ac",
@@ -3016,7 +3016,7 @@
         "thumb": "./images/menus/buy/6308597882.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_d2686bdaa3",
@@ -3107,7 +3107,7 @@
         "thumb": "./images/menus/buy/1275095619.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_450123d4d9",
@@ -3152,7 +3152,7 @@
         "thumb": "./images/menus/buy/8244032757.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_19cb3a2eeb",
@@ -3195,7 +3195,7 @@
         "thumb": "./images/menus/buy/4523044072.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_4e4de95648",
@@ -3237,7 +3237,7 @@
         "thumb": "./images/menus/buy/9640787153.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_e10f6e3141",
@@ -3291,7 +3291,7 @@
         "thumb": "./images/menus/brie/buy-nuts.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_397280cd8f",
@@ -3331,7 +3331,7 @@
         "thumb": "./images/menus/buy/6379812682.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_f0e03c5b7d",
@@ -3416,7 +3416,7 @@
         "thumb": "./images/menus/tree/buy-bacon.jpg"
       }
     ],
-    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
+    "buy_note": ""
   },
   {
     "id": "menu_5ae1773246",
