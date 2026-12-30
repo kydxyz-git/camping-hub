@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -210,7 +211,7 @@ dt{font-weight:600}
 <h2>리코타 치즈 만드는 법</h2><ol class="rcp"><li>그릭요거트를 유청 분리해 꾸덕하게 만들기</li><li>분리한 유청과 우유를 1:1 비율로 섞고 소금 2티스푼을 넣어 중약불에서 저어가며 끓이기</li><li>살짝 끓기 시작하면 레몬즙(or 식초)을 넣고 약불로 줄이기. 이때 두어 번만 젓고 그 뒤에는 절대 젓지 마세요 ❗</li><li>약불에서 3분 정도 더 끓이면 끝</li><li>완전히 식을 때까지 그대로 뒀다가 유청분리기나 면보로 꾹 짜주면 완성!</li></ol>
 <h2>사진 더 보기</h2><div class="shots"><img src="https://kydz.kr/images/menus/fig/p2.jpg?v=152c1" alt="무화과 오픈샌드" loading="lazy"><img src="https://kydz.kr/images/menus/fig/p3.jpg?v=1d7eb" alt="무화과 오픈샌드" loading="lazy"><img src="https://kydz.kr/images/menus/fig/p4.jpg?v=17999" alt="무화과 오픈샌드" loading="lazy"></div>
 <h2>먹어 보니</h2><p>요즘 무화과 철이라 진짜 달고</p><p>빵이나 샐러드 어디에나 잘 어울려요 🤤</p>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DckMURmEyRI/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · 무화과 오픈샌드, 아귀 꼬리 불고기</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DckMURmEyRI/" rel="noopener" target="_blank">무화과 오픈샌드, 아귀 꼬리 불고기</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_9f1579b5dc"><a href="https://kydz.kr/menus/%EC%A1%B0%EC%A1%B0%EC%B9%BC%EA%B5%AD%EC%88%98-%EC%A3%BC%EC%B2%9C%EB%AC%B5%EC%A7%91-%ED%95%9C%EC%83%81/"><span class="th"><img src="https://kydz.kr/images/menus/ep03-2/thumb.jpg?v=11aac" alt="" loading="lazy"></span><b>조조칼국수 + 주천묵집 한상</b></a><a href="https://kydz.kr/menus/%EB%A9%B8%EC%B9%98-%EA%B3%A0%EC%B6%94%EB%8B%A4%EC%A7%90%EC%9D%B4-%EA%B9%80%EB%B0%A5/"><span class="th"><img src="https://kydz.kr/images/menus/ep07-3/thumb.jpg?v=11ee8" alt="" loading="lazy"></span><b>멸치 고추다짐이 김밥</b></a><a href="https://kydz.kr/menus/%EA%B3%B1%EC%B0%BD%C2%B7%EB%A7%89%EC%B0%BD-%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/ep08-4/thumb.jpg?v=21e2c" alt="" loading="lazy"></span><b>곱창·막창 구이</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){

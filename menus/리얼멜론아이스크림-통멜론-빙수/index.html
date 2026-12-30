@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -210,7 +211,7 @@ dt{font-weight:600}
 <h2>더 맛있게 먹는 팁</h2><ol class="rcp"><li>바로 긁기 힘들다면 실온에서 잠깐 해동해 주세요.</li><li>씨에 붙은 과육은 체에 걸러 멜론 과즙만 우유와 함께 넣으면 멜론 맛이 더 진해져요.</li><li>당도가 부족하면 꿀이나 연유, 알룰로스를 조금 추가해 주세요</li><li>우유는 한 번에 많이 붓지 말고 긁어가며 조금씩 넣어야 빙수처럼 되요</li></ol>
 <h2>완성 사진</h2><div class="shots"><img src="https://kydz.kr/images/menus/melon/done.jpg?v=1262b" alt="리얼멜론아이스크림 (통멜론 빙수)" loading="lazy"><img src="https://kydz.kr/images/menus/melon/done2.jpg?v=103d8" alt="리얼멜론아이스크림 (통멜론 빙수)" loading="lazy"></div>
 <h2>먹어 보니</h2><p>간단하고 비주얼도 좋아서</p><p>여름 캠핑 디저트로 추천합니다🍈</p>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/Dbae7XSTvxx/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · 캠핑장에서 멜론아이스크림 만들기</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/Dbae7XSTvxx/" rel="noopener" target="_blank">캠핑장에서 멜론아이스크림 만들기</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_398b71fa68"><a href="https://kydz.kr/menus/%EC%96%91%EA%B0%88%EB%B9%84-%EC%A7%81%ED%99%94%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/ep03-1/thumb.jpg?v=15fe0" alt="" loading="lazy"></span><b>양갈비 직화구이</b></a><a href="https://kydz.kr/menus/%ED%86%A0%EB%A6%AC%EC%95%BC-%EA%BC%AC%EC%B9%98%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/toriya2-1/thumb.jpg?v=1a27f" alt="" loading="lazy"></span><b>토리야 꼬치구이</b></a><a href="https://kydz.kr/menus/%EB%AC%B4%ED%99%94%EA%B3%BC-%EC%98%A4%ED%94%88%EC%83%8C%EB%93%9C/"><span class="th"><img src="https://kydz.kr/images/menus/fig/thumb.jpg?v=1a73c" alt="" loading="lazy"></span><b>무화과 오픈샌드</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){

@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -209,7 +210,7 @@ dt{font-weight:600}
 <h2>간단 레시피</h2><ol class="rcp"><li>참외 껍질을 필러로 군데군데 벗기기</li><li>반으로 잘라 속을 파내기</li><li>파낸 속은 체에 걸러 참외즙 만들기</li><li>참외즙 + 올리브유 2T + 레몬즙 1T</li><li>소금 한 꼬집 + 꿀 1/2T 섞기</li><li>얇게 썬 참외에 드레싱 뿌리고</li><li>크림치즈, 견과류, 꿀 올리면 끝!</li></ol>
 <h2>사진 더 보기</h2><div class="shots"><img src="https://kydz.kr/images/menus/ep03-3/p2.jpg?v=11a0a" alt="참외 샐러드" loading="lazy"><img src="https://kydz.kr/images/menus/ep03-3/p3.jpg?v=142ce" alt="참외 샐러드" loading="lazy"></div>
 <h2>먹어 보니</h2><p>상큼하고 달달해서</p><p>고기 먹고 나서 입가심으로 딱 좋습니다.</p>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DYnZcRPE3Lb/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DYnZcRPE3Lb/" rel="noopener" target="_blank">EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_e10f6e3141"><a href="https://kydz.kr/menus/%EB%AA%A8%EB%91%A0%EC%83%9D%EC%84%A0%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/ep04-3/thumb.jpg?v=187e4" alt="" loading="lazy"></span><b>모둠생선구이</b></a><a href="https://kydz.kr/menus/%EA%B3%B1%EC%B0%BD%C2%B7%EB%A7%89%EC%B0%BD-%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/ep08-4/thumb.jpg?v=21e2c" alt="" loading="lazy"></span><b>곱창·막창 구이</b></a><a href="https://kydz.kr/menus/%ED%9B%88%EC%A0%9C%EC%98%A4%EB%A6%AC%EA%B3%A0%EA%B8%B0/"><span class="th"><img src="https://kydz.kr/images/menus/ep09-5/thumb.jpg?v=1d05f" alt="" loading="lazy"></span><b>훈제오리고기</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){

@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -208,7 +209,7 @@ dt{font-weight:600}
 <h2>대략 만드는 순서</h2><ol class="rcp"><li>달군 팬에 훈제오리를 올려 볶듯이 굽고</li><li>기름이 나오면 부추를 올려 숨이 죽을 정도만 익힙니다</li></ol><p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p>
 <h2>사진 더 보기</h2><div class="shots"><img src="https://kydz.kr/images/menus/ep09-5/p2.jpg?v=1ada0" alt="훈제오리고기" loading="lazy"></div>
 <h2>먹어 보니</h2><p>닭도 지겨울 땐 오리 드셔보세요ㅎㅎ</p>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/Dga8wjMEzg2/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/Dga8wjMEzg2/" rel="noopener" target="_blank">EP.09 겨울 캠핑 메뉴 8가지</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_48c9b59224"><a href="https://kydz.kr/menus/%EB%B8%8C%EB%A6%AC-%EC%B9%98%EC%A6%88-%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/brie/thumb.jpg?v=1260f" alt="" loading="lazy"></span><b>브리 치즈 구이</b></a><a href="https://kydz.kr/menus/%EC%A1%B0%EB%8F%8C%ED%83%95/"><span class="th"><img src="https://kydz.kr/images/menus/ep05-2/thumb.jpg?v=18ae8" alt="" loading="lazy"></span><b>조돌탕</b></a><a href="https://kydz.kr/menus/%EC%A1%B0%EC%A1%B0%EC%B9%BC%EA%B5%AD%EC%88%98-%EC%A3%BC%EC%B2%9C%EB%AC%B5%EC%A7%91-%ED%95%9C%EC%83%81/"><span class="th"><img src="https://kydz.kr/images/menus/ep03-2/thumb.jpg?v=11aac" alt="" loading="lazy"></span><b>조조칼국수 + 주천묵집 한상</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){

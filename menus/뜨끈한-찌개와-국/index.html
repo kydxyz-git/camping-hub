@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -209,7 +210,7 @@ dt{font-weight:600}
 <section class="mpart" id="m2"><h2>외할머니댁 차돌 된장찌개</h2><p class="lead">고기엔 된장, 국룰이죠!</p><figure class="hero v"><img src="https://kydz.kr/images/menus/ep09-6/p1.jpg?v=357e6" alt="외할머니댁 차돌 된장찌개"></figure><h3>대략 만드는 순서</h3><ol class="rcp"><li>냄비에 내용물을 넣고</li><li>한소끔 끓이면 끝</li></ol><p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p></section>
 <section class="mpart" id="m3"><h2>황태국</h2><p class="lead">철수 전날 해장용으로 최고입니다 끓이기도 쉽고, 속이 편안해지는 메뉴 👍</p><figure class="hero v"><img src="https://kydz.kr/images/menus/ep02-7/p1.jpg?v=21c7f" alt="황태국"></figure><h3>대략 만드는 순서</h3><ol class="rcp"><li>냄비에 참기름을 두르고 황태를 볶다가</li><li>물을 붓고 끓입니다</li><li>두부와 고추를 넣고 한소끔 더 끓입니다</li></ol><p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p></section>
 <h2>사용한 재료</h2><dl class="used"><dt>순두부찌개</dt><dd>순두부</dd><dt>차돌 된장찌개</dt><dd>외할머니댁 차돌 된장찌개</dd><dt>황태국</dt><dd>황태, 두부, 참기름, 고추</dd></dl>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DcRziqkk2Zs/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등</a></li><li><a href="https://www.instagram.com/p/Dga8wjMEzg2/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지</a></li><li><a href="https://www.instagram.com/p/DX5BnxlE6hr/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DcRziqkk2Zs/" rel="noopener" target="_blank">EP.06 무침회+납작만두, 대패비빔면 양파쌈 등</a></li><li><a href="https://www.instagram.com/p/Dga8wjMEzg2/" rel="noopener" target="_blank">EP.09 겨울 캠핑 메뉴 8가지</a></li><li><a href="https://www.instagram.com/p/DX5BnxlE6hr/" rel="noopener" target="_blank">EP.02 두릅 튀김, 등갈비 구이 등</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_set_soup"><a href="https://kydz.kr/menus/%EC%BA%A0%ED%95%91-%ED%8C%8C%EC%8A%A4%ED%83%80/"><span class="th"><img src="https://kydz.kr/images/menus/ep01-4/thumb.jpg?v=10798" alt="" loading="lazy"></span><b>캠핑 파스타</b></a><a href="https://kydz.kr/menus/%EC%96%91%EA%B0%88%EB%B9%84-%EC%A7%81%ED%99%94%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/ep03-1/thumb.jpg?v=15fe0" alt="" loading="lazy"></span><b>양갈비 직화구이</b></a><a href="https://kydz.kr/menus/%EA%B7%B8%EB%A6%AD%EC%9A%94%EA%B1%B0%ED%8A%B8-%ED%8A%B8%EB%A6%AC/"><span class="th"><img src="https://kydz.kr/images/menus/tree/thumb.jpg?v=15ac4" alt="" loading="lazy"></span><b>그릭요거트 트리</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){

@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -208,7 +209,7 @@ dt{font-weight:600}
 <h2>대략 만드는 순서</h2><ol class="rcp"><li>양념된 고기를 달군 팬에 올려 굽고</li><li>얇게 썬 양배추를 곁들입니다</li><li>유즈코쇼를 찍어 먹어도 잘 어울립니다</li></ol><p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p>
 <h2>완성 사진</h2><div class="shots"><img src="https://kydz.kr/images/menus/toriya1-2/p1.jpg?v=1244e" alt="토리야 쇼가야키" loading="lazy"><img src="https://kydz.kr/images/menus/toriya1-2/p2.jpg?v=15ff1" alt="토리야 쇼가야키" loading="lazy"><img src="https://kydz.kr/images/menus/toriya1-2/p3.jpg?v=14edf" alt="토리야 쇼가야키" loading="lazy"></div>
 <h2>먹어 보니</h2><p>양념이 되어 있어 굽기만 하면 끝!</p><p>2팩으로 나뉘어 있고, 한 팩이 400g이라 양도 넉넉해요👌</p><p>얇게 썬 양배추를 곁들이니 아삭해서 좋고,</p><p>함께 온 유즈코쇼도 꼬치와 쇼가야키 둘 다 잘 어울렸어요.</p>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DdmpsAAEyUT/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · 토리야 꼬치구이, 쇼가야끼</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DdmpsAAEyUT/" rel="noopener" target="_blank">토리야 꼬치구이, 쇼가야끼</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_928908d261"><a href="https://kydz.kr/menus/%EC%B0%B8%EC%99%B8-%EC%83%90%EB%9F%AC%EB%93%9C/"><span class="th"><img src="https://kydz.kr/images/menus/ep03-3/thumb.jpg?v=d14d" alt="" loading="lazy"></span><b>참외 샐러드</b></a><a href="https://kydz.kr/menus/%EB%8B%AD%EB%B0%9C/"><span class="th"><img src="https://kydz.kr/images/menus/ep02-5/thumb.jpg?v=13749" alt="" loading="lazy"></span><b>닭발</b></a><a href="https://kydz.kr/menus/%EC%82%BC%EA%B2%B9%EC%82%B4-%EA%B5%AC%EC%9D%B4%C2%B7%EC%88%98%EC%9C%A1/"><span class="th"><img src="https://kydz.kr/images/menus/ep09-2/thumb.jpg?v=13b59" alt="" loading="lazy"></span><b>삼겹살 구이·수육</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){

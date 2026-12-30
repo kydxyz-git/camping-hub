@@ -305,8 +305,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -932,14 +933,18 @@ def menu_page(m, slug, menus, slugs, ep_pages):
     """data/menus.json 한 건 → 페이지. 글은 데이터에 적힌 것만 쓴다(재료 양·순서를 지어 넣지 않기).
     parts가 있으면 여러 음식을 이름 하나로 묶은 메뉴(261231) — 음식마다 한 칸씩 이어서 보여 준다."""
     name, parts = m['name'], m.get('parts') or []
-    lead = (m.get('lead') or '').strip() or f"캠핑 가서 직접 만들어 먹은 {name}입니다."
+    own = (m.get('lead') or '').strip()
+    if own.startswith('캠핑 가서 직접 먹어보고 다음에 또 해먹고 싶은'):  # 여러 메뉴에 똑같이 붙는 인사 문장은 화면에 안 보임(261231)
+        own = ''
+    lead = own or f"캠핑 가서 직접 만들어 먹은 {name}입니다."  # 검색 설명용
     desc = f"{name} — 5년차 부부캠퍼 공대남자가 캠핑 가서 직접 만들어 먹은 메뉴. {lead}"[:150]
     canonical = url_of('menus', slug)
     body = [f'<p class="crumb"><a href="{SITE}/menus/">캠핑요리</a></p>', f'<h1>{e(name)}</h1>']
     badges = ([f'<span class="badge" style="background:#15181A">{e(m["ad"])}</span>'] if m.get('ad') else []) \
         + ['<span class="badge pick">캠핑요리</span>'] + [f'<span class="badge line">{e(x)}</span>' for x in (m.get('tags') or [])]
     body.append(f'<div class="badges">{"".join(badges)}</div>')
-    body.append(f'<p class="lead">{e(lead)}</p>')
+    if own:
+        body.append(f'<p class="lead">{e(own)}</p>')
     photo = m.get('photo') or m.get('thumb')
     if parts:
         body.append('<ul class="chips jump">' + ''.join(f'<li><a href="#m{i}">{e(p["name"])}</a></li>' for i, p in enumerate(parts, 1)) + '</ul>')
@@ -961,7 +966,7 @@ def menu_page(m, slug, menus, slugs, ep_pages):
             srcs.append(s)
     if srcs:  # 제목을 누르면 바로 인스타 게시물로(261231 사장님: 우리 시리즈 페이지로 보내지 않고 버튼도 없이)
         body.append('<h2>이 메뉴가 나온 편</h2><ul class="froms">' + ''.join(
-            f'<li><a href="{e(clean_ig(s["url"]))}" rel="noopener" target="_blank">{e(s.get("title") or "인스타그램에서 보기")}</a>'
+            f'<li><a href="{e(clean_ig(s["url"]))}" rel="noopener" target="_blank">{e(re.sub(r"^또 해먹고 싶은 캠핑 음식 · ", "", s.get("title") or "인스타그램에서 보기"))}</a>'
             + (f' <b>{e(s["ad"])}</b>' if s.get('ad') else '') + '</li>' for s in srcs) + '</ul>')
     if m.get('buy'):
         body.append('<h2>사용한 재료 구경하기</h2><ul class="buy">' + ''.join(

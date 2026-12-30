@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -208,7 +209,7 @@ dt{font-weight:600}
 <h2>대략 만드는 순서</h2><ol class="rcp"><li>숯불 그릴에 염통꼬치를 올려 돌려 가며 굽고</li><li>양념 소스에 푹 찍어 먹습니다</li></ol><p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p>
 <h2>사진 더 보기</h2><div class="shots"><img src="https://kydz.kr/images/menus/ep05-6/p2.jpg?v=281e6" alt="염통꼬치" loading="lazy"><img src="https://kydz.kr/images/menus/ep05-6/p3.jpg?v=190ec" alt="염통꼬치" loading="lazy"></div>
 <h2>먹어 보니</h2><p>요즘 유명한 꼬치들이 많지만</p><p>숯불 향 입힌 다음</p><p>양념 소스에 푹 찍어 먹는 염통꼬치,</p><p>이길 만한 게 있나 싶네요.</p><p>최근에 9,900원 무료배송하는</p><p>그릴에 구워봤는데 진짜 득템한 것 같아요.</p>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/Dai-Bugk-qb/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · EP.05 불닭냉면, 오징어감자전, 염통꼬치 등</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/Dai-Bugk-qb/" rel="noopener" target="_blank">EP.05 불닭냉면, 오징어감자전, 염통꼬치 등</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_7e50b308c3"><a href="https://kydz.kr/menus/%EC%82%BC%EA%B2%B9%EC%82%B4-%EA%B5%AC%EC%9D%B4%C2%B7%EC%88%98%EC%9C%A1/"><span class="th"><img src="https://kydz.kr/images/menus/ep09-2/thumb.jpg?v=13b59" alt="" loading="lazy"></span><b>삼겹살 구이·수육</b></a><a href="https://kydz.kr/menus/%EB%B6%88%EB%8B%AD%EB%83%89%EB%A9%B4/"><span class="th"><img src="https://kydz.kr/images/menus/ep05-3/thumb.jpg?v=1c00f" alt="" loading="lazy"></span><b>불닭냉면</b></a><a href="https://kydz.kr/menus/%EB%B8%8C%EB%A6%AC-%EC%B9%98%EC%A6%88-%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/brie/thumb.jpg?v=1260f" alt="" loading="lazy"></span><b>브리 치즈 구이</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){

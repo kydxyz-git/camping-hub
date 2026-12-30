@@ -186,8 +186,9 @@ dt{font-weight:600}
 .used dt{font-weight:800;margin:0}
 .used dd{margin:0;color:#46544B}
 .froms{list-style:none;padding:0;font-size:15px}
-.froms li{margin:8px 0}
-.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.froms li{margin:8px 0;display:flex;align-items:center}
+.froms a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;flex:none}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -209,7 +210,7 @@ dt{font-weight:600}
 <h2>대략 만드는 순서</h2><ol class="rcp"><li>칼국수를 끓이고</li><li>메밀전병과 감자전은 팬에 데워 같이 냅니다</li></ol><p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p>
 <h2>사진 더 보기</h2><div class="shots"><img src="https://kydz.kr/images/menus/ep03-2/p2.jpg?v=120d1" alt="조조칼국수 + 주천묵집 한상" loading="lazy"></div>
 <h2>먹어 보니</h2><p>대구 본점이 집 근처인데...</p><p>공구가가 시중가보다 훨씬 저렴해서 챙겨봤습니다.</p><p>같이 먹은 메밀전병, 감자전, 막걸리는</p><p>캠핑장 오는 길에 있는 영월 주천묵집에서 구매했는데</p><p>이 조합 진짜 강추예요.</p><p>영월 법흥계곡 쪽 캠핑 가시면</p><p>주천묵집은 꼭 한번 들러보세요!</p>
-<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DYnZcRPE3Lb/" rel="noopener" target="_blank">또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등</a></li></ul>
+<h2>이 메뉴가 나온 편</h2><ul class="froms"><li><a href="https://www.instagram.com/p/DYnZcRPE3Lb/" rel="noopener" target="_blank">EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등</a></li></ul>
 <h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_4e4de95648"><a href="https://kydz.kr/menus/%EB%B8%8C%EB%A6%AC-%EC%B9%98%EC%A6%88-%EA%B5%AC%EC%9D%B4/"><span class="th"><img src="https://kydz.kr/images/menus/brie/thumb.jpg?v=1260f" alt="" loading="lazy"></span><b>브리 치즈 구이</b></a><a href="https://kydz.kr/menus/%ED%95%AB%EC%83%8C%EB%93%9C%EC%9C%84%EC%B9%98-%EC%88%98%ED%94%84/"><span class="th"><img src="https://kydz.kr/images/menus/ep04-5/thumb.jpg?v=26f1f" alt="" loading="lazy"></span><b>핫샌드위치 + 수프</b></a><a href="https://kydz.kr/menus/%EC%AD%88%EA%BE%B8%EB%AF%B8-%EB%8C%80%ED%8C%A8%EC%82%BC%EA%B2%B9/"><span class="th"><img src="https://kydz.kr/images/menus/ep06-2/thumb.jpg?v=19d9a" alt="" loading="lazy"></span><b>쭈꾸미 대패삼겹</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){
