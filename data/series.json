@@ -347,6 +347,16 @@
     "sort": "random",
     "eps": [
       {
+        "id": "ep_5eda8c7a62",
+        "ep": 0,
+        "title": "특별편 - 크리스마스",
+        "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+        "thumb": "./images/series/foods-special-xmas-261230.jpg",
+        "published": true,
+        "created_at": "2026-12-30T02:09:44.000Z",
+        "updated_at": "2026-12-30T02:09:44.000Z"
+      },
+      {
         "id": "ep_fcface3feb",
         "ep": 0,
         "title": "인스타 먹잘알 천재들 영상 보고 따라 해 봤는데요!",
