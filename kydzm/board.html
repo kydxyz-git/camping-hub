@@ -363,9 +363,7 @@
   /* 올린 글 달력 — 플랫폼 3색만 (사용자 261117: 릴스·피드·롱폼·쇼츠 구분 말고 인스타/블로그/유튜브) */
   .ptype-ig { background: #7b3fe4; } .ptype-blog { background: #03c75a; } .ptype-yt { background: #ff0000; } .ptype-clip { background: #ff8a00; } .ptype-fb { background: #1877f2; } .ptype-tt { background: #111; }
   .pchip.pk-ig { background: rgba(123,63,228,.16); } .pchip.pk-blog { background: rgba(3,199,90,.16); } .pchip.pk-yt { background: rgba(255,0,0,.13); } .pchip.pk-clip { background: rgba(255,138,0,.18); } .pchip.pk-fb { background: rgba(24,119,242,.15); } .pchip.pk-tt { background: rgba(120,120,120,.18); }
-  .plegend span { white-space: nowrap; }
-  .plegend { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; font-weight: 700; margin-left: 8px; }
-  .plegend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .plegend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .plist { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
   .plist a { display: flex; gap: 10px; align-items: center; background: var(--bg); border-radius: 10px; padding: 8px; color: var(--text); text-decoration: none; font-size: 14px; }
   .plist .ph { width: auto; height: auto; padding: 1px 6px; font-size: 11px; }
@@ -391,6 +389,8 @@
   .pfrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
   .pfrow .pfb { border: 0; border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 700; background: var(--bg); color: var(--text); border-left: 0 !important; border-bottom: 0 !important; }
   .pfrow .pfb b { font-weight: 800; opacity: .7; }
+  .pfrow.plegend { margin: 0; } .pfrow .pfb { cursor: pointer; white-space: nowrap; } .plegend .pfb.on i { box-shadow: 0 0 0 1.5px #fff; } .plegend .pfb { box-shadow: inset 0 0 0 1px var(--line); }
+  @media (max-width: 700px) { .pfrow.plegend { gap: 4px; } .plegend .pfb { padding: 5px 8px; font-size: 12px; } .plegend .pfb i { width: 8px; height: 8px; margin-right: 3px; } }
   .pfrow .pfb.on { color: #fff; background: #555; } .pfrow .pfb.pk-ig.on { background: #7b3fe4; } .pfrow .pfb.pk-fb.on { background: #1877f2; } .pfrow .pfb.pk-blog.on { background: #03c75a; } .pfrow .pfb.pk-yt.on { background: #ff0000; } .pfrow .pfb.pk-clip.on { background: #ff8a00; } .pfrow .pfb.pk-tt.on { background: #111; }
   .mday { background: var(--bg); border-radius: 10px; padding: 8px; margin-bottom: 6px; }
   .mday.today { box-shadow: inset 0 0 0 2px rgba(255,200,0,.5); }
@@ -1217,13 +1217,18 @@ function postsHtml() {
   if (!S.posts) { if (!S.postsErr) loadPosts(); return `<div class="card">${S.postsErr ? '게시물 목록을 못 읽었어요: ' + esc(S.postsErr) : '올린 글 불러오는 중…'}</div>`; }
   const ym = S.postsMonth || (S.postsMonth = kstToday().slice(0, 7));
   loadThumbs(ym);
-  const all = S.postsAcct ? S.posts.filter(p => postAcct(p) === S.postsAcct) : S.posts;
+  const acctAll = S.postsAcct ? S.posts.filter(p => postAcct(p) === S.postsAcct) : S.posts;
   const COLS = ['yt', 'ig', 'fb', 'blog', 'clip', 'tt'].filter(c => !S.postsAcct || (S.postsAcct === 'simalseo' ? ['yt', 'ig'].includes(c) : S.postsAcct === 'blog2' ? c === 'blog' : c !== 'yt'));
+  // 채널 고르기 (사용자 261230 '각 채널별 필터링'): 위 버튼을 누르면 달력·아래 표·폰 목록이 같이 걸러짐. 켜진 걸 다시 누르면 전체
+  if (!COLS.includes(S.postsPf)) S.postsPf = '';
+  const pf = S.postsPf, all = pf ? acctAll.filter(p => postKind(p) === pf) : acctAll;
+  const monthAll = acctAll.filter(p => p.at.startsWith(ym)), cnt = k => k ? monthAll.filter(p => postKind(p) === k).length : monthAll.length;   // 버튼 숫자는 걸러도 그대로
+  const pfBtns = dot => ['', ...COLS].map(c => `<button class="pfb${c ? ' pk-' + c : ''}${pf === c ? ' on' : ''}" data-ppf="${c && pf === c ? '' : c}" aria-pressed="${pf === c}">${dot && c ? `<i class="ptype-${c}"></i>` : ''}${c ? POST_SRC[c] : '전체'} <b>${cnt(c)}</b></button>`).join('');
   const byDay = {};
   all.forEach(p => { const d = p.at.slice(0, 10); (byDay[d] = byDay[d] || []).push(p); });
   Object.values(byDay).forEach(a => a.sort((x, y) => x.at < y.at ? -1 : 1));
   const inMonth = all.filter(p => p.at.startsWith(ym)).sort((a, b) => a.at < b.at ? 1 : -1);
-  const cnt = k => inMonth.filter(p => postKind(p) === k).length, sp = inMonth.filter(p => p.sponsored).length;
+  const sp = inMonth.filter(p => p.sponsored).length;
   const [y, m] = ym.split('-').map(Number);
   const startWd = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
   const start = addDays(`${ym}-01`, -startWd), today = kstToday();
@@ -1232,7 +1237,7 @@ function postsHtml() {
   const ptab = (id, name) => `<button class="tab${(S.postsAcct || '') === id ? ' on' : ''}" data-pacct="${esc(id)}">${esc(name)} <span class="muted">${monthN(id)}</span></button>`;
   let h = (S.postAccts || []).length ? `<div class="tabs ptabs">${ptab('', '전체')}${S.postAccts.map(a => ptab(a.id, a.name)).join('')}</div>` : '';
   h += `<div class="cal-head"><button class="cal-nav" data-pm="-1" aria-label="이전 달">‹</button><span class="ttl">${y}년 ${m}월</span><button class="cal-nav" data-pm="1" aria-label="다음 달">›</button>`
-    + `<span class="plegend">${COLS.map(c => `<span><i class="ptype-${c}"></i>${POST_SRC[c]} ${cnt(c)}</span>`).join('')}</span>`
+    + `<span class="pfrow plegend">${pfBtns(true)}</span>`
     + `<span class="sum">${sp ? `협찬 ${sp}` : ''}${oldest ? `${sp ? ' · ' : ''}${oldest.slice(2, 4)}/${md(oldest)}부터 기록` : ''}</span></div>`;
   h += `<div class="cal">${WD.map(w => `<div class="wd">${w}</div>`).join('')}`;
   for (let i = 0; i < 42; i++) {
@@ -1244,17 +1249,13 @@ function postsHtml() {
   // 아래 표: 왼쪽 날짜(최근 위), 오른쪽 플랫폼별 칸 — 그날 올린 것만 채움 (사용자 261117)
   const days = [...new Set(inMonth.map(p => p.at.slice(0, 10)))].sort().reverse();
   h += `</div><div class="ptable-wrap">`;
-  if (!days.length) return h + '<div class="muted">이 달에 올린 글이 없어요.</div></div>';
+  if (!days.length) return h + `<div class="muted">이 달에 ${pf ? POST_SRC[pf] + '에 ' : ''}올린 글이 없어요.</div></div>`;
   // 폰: 표 대신 플랫폼 버튼 한 줄 → 고른 것만 날짜별로 (사용자 261117 '버튼 한 줄로')
   if (!isPc()) {
-    const pf = COLS.includes(S.postsPf) ? S.postsPf : '';
-    const n = c => inMonth.filter(p => postKind(p) === c).length;
-    h += `<div class="pfrow"><button class="pfb${pf ? '' : ' on'}" data-ppf="">전체 <b>${inMonth.length}</b></button>${COLS.map(c => `<button class="pfb pk-${c}${pf === c ? ' on' : ''}" data-ppf="${c}">${POST_SRC[c]} <b>${n(c)}</b></button>`).join('')}</div>`;
-    const ds = days.filter(d => (byDay[d] || []).some(p => !pf || postKind(p) === pf));
-    if (!ds.length) return h + `<div class="muted">이 달에 ${POST_SRC[pf]}에 올린 글이 없어요.</div></div>`;
-    ds.forEach(d => {
+    h += `<div class="pfrow">${pfBtns(false)}</div>`;
+    days.forEach(d => {
       const wd = WD[new Date(d + 'T00:00:00Z').getUTCDay()];
-      const list = (byDay[d] || []).filter(p => !pf || postKind(p) === pf).sort((x, y) => (POST_ORDER(x) - POST_ORDER(y)) || (x.at < y.at ? -1 : 1)).map(p => {
+      const list = (byDay[d] || []).slice().sort((x, y) => (POST_ORDER(x) - POST_ORDER(y)) || (x.at < y.at ? -1 : 1)).map(p => {
         const c = postKind(p), time = postTime(p) ? `<span class="pt">${postTime(p)}</span>` : '';
         const inner = `${pf ? '' : `<span class="ph ptype-${c}">${POST_SRC[c]}</span>`}${time}${igsTag(p)}${p.sponsored ? '<span class="sp">협</span>' : ''}<span class="t">${esc(p.title || '(제목 없음)')}</span>`;
         return p.permalink ? `<a class="mi pk-${c}${ytCls(p)}" href="${esc(p.permalink)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="mi pk-${c}${ytCls(p)}">${inner}</div>`;
@@ -1263,7 +1264,7 @@ function postsHtml() {
     });
     return h + `</div>`;
   }
-  h += `<table class="ptable"><thead><tr><th class="pd">날짜</th>${COLS.map(c => `<th><span class="ph ptype-${c}">${POST_SRC[c]}</span></th>`).join('')}</tr></thead><tbody>`;
+  h += `<table class="ptable"><thead><tr><th class="pd">날짜</th>${(pf ? [pf] : COLS).map(c => `<th><span class="ph ptype-${c}">${POST_SRC[c]}</span></th>`).join('')}</tr></thead><tbody>`;
   days.forEach(d => {
     const wd = WD[new Date(d + 'T00:00:00Z').getUTCDay()];
     const cell = c => (byDay[d] || []).filter(p => postKind(p) === c).map(p => {
@@ -1271,7 +1272,7 @@ function postsHtml() {
       const inner = `${time}${igsTag(p)}${p.sponsored ? '<span class="sp">협</span>' : ''}${esc(p.title || '(제목 없음)')}`;
       return p.permalink ? `<a class="pi pk-${c}${ytCls(p)}" href="${esc(p.permalink)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="pi pk-${c}${ytCls(p)}">${inner}</div>`;
     }).join('');
-    h += `<tr${d === today ? ' class="today"' : ''}><td class="pd">${md(d)} <span class="muted">${wd}</span></td>${COLS.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`;
+    h += `<tr${d === today ? ' class="today"' : ''}><td class="pd">${md(d)} <span class="muted">${wd}</span></td>${(pf ? [pf] : COLS).map(c => `<td>${cell(c)}</td>`).join('')}</tr>`;
   });
   return h + `</tbody></table></div>`;
 }
@@ -2234,7 +2235,7 @@ function bind() {
     if (aed) { openEditSheet(aed.dataset.aedit); return; }
     if (arow) { const o = S.autoOpen = S.autoOpen || {}; o[arow.dataset.aid] = !o[arow.dataset.aid]; render(); return; }
     const ppf = e.target.closest('[data-ppf]');
-    if (ppf) { S.postsPf = ppf.dataset.ppf; try { localStorage.setItem('kydz_posts_pf', S.postsPf); } catch (_) {} render(); return; }
+    if (ppf) { S.postsPf = ppf.dataset.ppf; render(); return; }
     const pm = e.target.closest('[data-pm]');
     if (pm) { S.postsMonth = addMonth(S.postsMonth || kstToday().slice(0, 7), +pm.dataset.pm); render(); return; }
     const tabBtn = e.target.closest('[data-tab]');
@@ -2476,7 +2477,7 @@ function isAuthed() { try { return sessionStorage.getItem(AUTH_KEY) === '1'; } c
 async function start() {
   $('#app').classList.add('is-active');
   $('#today-label').textContent = todayLabel();
-  try { S.tab = new URLSearchParams(location.search).get('tab') || (isPc() ? 'tasks' : localStorage.getItem(TAB_KEY)) || 'today'; /* PC는 주소대로(탭 기억 안 씀) */ S.pf = EMBED ? '' : (localStorage.getItem('kydz_board_pf') || '');   /* 대시보드 할일 장(embed)은 운영판에서 고른 프로젝트와 상관없이 전체 (사용자 261126 '협찬은 왜 0건') */ S.postsPf = localStorage.getItem('kydz_posts_pf') || ''; } catch (e) {}
+  try { S.tab = new URLSearchParams(location.search).get('tab') || (isPc() ? 'tasks' : localStorage.getItem(TAB_KEY)) || 'today'; /* PC는 주소대로(탭 기억 안 씀) */ S.pf = EMBED ? '' : (localStorage.getItem('kydz_board_pf') || '');   /* 대시보드 할일 장(embed)은 운영판에서 고른 프로젝트와 상관없이 전체 (사용자 261126 '협찬은 왜 0건') */ } catch (e) {}
   if (window.kydzNav) kydzNav.onView(v => { if (!v) return; closeSheet(true); S.tab = v.tab; S.project = null; setPf(v.pf, true); window.scrollTo(0, 0); }, { tab: S.tab, pf: S.pf });
   if (!getToken()) { render(); return; }
   $('#main').innerHTML = '<div class="card muted">불러오는 중...</div>';
