@@ -289,7 +289,7 @@ dt{font-weight:600}
 .rcp li{margin:6px 0}
 .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
-.buy{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;justify-items:stretch;text-align:left}
+.buy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;padding:0;justify-items:stretch;text-align:left}
 .buy li{margin:0}
 .buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
@@ -313,7 +313,7 @@ dt{font-weight:600}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
 .mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
 .mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
-@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mcards.r3{grid-template-columns:repeat(3,1fr)}
 """
 
