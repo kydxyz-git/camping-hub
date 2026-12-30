@@ -4307,6 +4307,7 @@ html.is-pc .mn-name{font-size:14px}
   Promise.all([fetch('./data/menus.json'+v).then(function(r){return r.json();}),fetch('./menus/slugs.json'+v).then(function(r){return r.json();})])
   .then(function(a){
     var slugs=a[1]||{}, list=(a[0]||[]).filter(function(x){return x.published!==false&&slugs[x.id];});
+    for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=list[i];list[i]=list[j];list[j]=tmp;} /* 열 때마다 순서 무작위(261230) */
     var html=list.map(function(m){
       return '<a class="mn-card" href="./menus/'+encodeURIComponent(slugs[m.id])+'/"><span class="mn-th"><img src="'+esc(m.thumb)+'" alt="'+esc(m.name)+'" loading="lazy">'
         +(m.video?'<span class="mn-play">▶</span>':'')+'</span><span class="mn-name">'+esc(m.name)+'</span></a>';
