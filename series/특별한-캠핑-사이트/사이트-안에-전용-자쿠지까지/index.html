@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -169,7 +195,7 @@ dt{font-weight:600}
 <h2>여기에 나온 캠핑장</h2><ul class="guide"><li><b><a href="https://kydz.kr/camps/%EC%BA%A0%ED%94%84627-%EA%B2%BD%ED%98%B8%EA%B0%95/">캠프627 경호강</a></b>경남 · 10회 방문<br>편백숲 사이로 경호강, 봄엔 벚꽃이 숨은 한 수</li></ul>
 <h2>특별한 캠핑 사이트 다른 편</h2><div class="reels"><a href="https://kydz.kr/series/%ED%8A%B9%EB%B3%84%ED%95%9C-%EC%BA%A0%ED%95%91-%EC%82%AC%EC%9D%B4%ED%8A%B8/%ED%95%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8%EC%97%90-%EC%84%B8-%EA%B0%80%EC%A1%B1%EA%B9%8C%EC%A7%80-%EB%A7%A4%EB%84%88%ED%83%80%EC%9E%84%EB%8F%84-%EC%97%86%EC%9D%8C/"><span class="th"><img src="https://kydz.kr/images/series/special-site-ep01.jpg?v=2b503" alt="한 사이트에 세 가족까지, 매너타임도 없음" loading="lazy"></span><b>EP.01 한 사이트에 세 가족까지, 매너타임도 없음</b></a><a href="https://kydz.kr/series/%ED%8A%B9%EB%B3%84%ED%95%9C-%EC%BA%A0%ED%95%91-%EC%82%AC%EC%9D%B4%ED%8A%B8/%EC%9D%BC%EC%9A%94%EC%9D%BC-%EC%98%A4%ED%9B%84-4%EC%8B%9C%EA%B9%8C%EC%A7%80-%EC%89%AC%EB%8A%94-%EC%86%8C%EB%82%98%EB%AC%B4%EC%88%B2-%EC%BA%A0%ED%95%91%EC%9E%A5/"><span class="th"><img src="https://kydz.kr/images/series/special-site-ep03.jpg?v=23b3f" alt="일요일 오후 4시까지 쉬는 소나무숲 캠핑장" loading="lazy"></span><b>EP.03 일요일 오후 4시까지 쉬는 소나무숲 캠핑장</b></a></div>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

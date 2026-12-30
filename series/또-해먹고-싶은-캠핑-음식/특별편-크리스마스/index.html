@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -168,7 +194,7 @@ dt{font-weight:600}
 <div class="story ep"><p>또 해먹고 싶은 캠핑 음식 🎄<br>특별편 - 크리스마스</p><p>이번 편은 10편이 아닌 특별편이에요!</p><p>매주 캠핑 가서 먹었던 음식들을 모아 보여드렸는데,<br>이번에는 지난주 크리스마스에 2박 3일 동안<br>먹었던 음식들만 모아봤습니다!</p><p>🎄 그릭요거트 트리<br>베이컨과 쪽파를 섞은 그릭요거트를 트리 모양으로 만들고<br>겉에 쪽파를 붙인 뒤 크래커를 빙 둘러주면 끝!<br>만들기는 쉬운데 상에 올려놓으면 분위기가 확 살아요.</p><p>🍊 귤 리스 샐러드<br>귤을 얇게 썰어 접시에 빙 둘러 놓고<br>새싹 채소, 치즈, 버섯을 올린 뒤 소스를 뿌려줍니다.<br>가운데를 비워주면 예쁜 리스 완성!</p><p>🦐 새우 감바스<br>기름에 마늘을 노릇하게 볶다가<br>버섯, 아스파라거스, 새우를 듬뿍 넣어줍니다.<br>남은 기름은 빵으로 싹싹 닦아 먹어야죠.</p><p>🧀 브리 치즈 구이<br>난로에 한 번 굽고 토치로 겉을 구운 뒤<br>견과류를 올려주면 와인 안주로 딱입니다 🍷</p><p>🍢 어묵탕·떡볶이·야채튀김<br>분식 국룰 조합!<br>야채튀김은 마트에서 산 건데 이게 진짜 맛있었어요.</p><p>🥩 소고기<br>캠핑은 고기서 소고기.<br>고소한 살치살과 담백한 토시살을 구웠고<br>굽다 남은 소고기는 라면에 올려 특식으로 🍜</p><p>🥞 난로에 구운 호떡<br>겨울철에는 역시 호떡이죠!</p><p>저장해 두셨다가 연말 캠핑 메뉴 고민될 때 참고하세요!</p><p class="hashtags">#크리스마스캠핑 #캠핑요리 #캠핑음식 #캠핑메뉴 #겨울캠핑</p></div>
 <h2>또 해먹고 싶은 캠핑 음식 다른 편</h2><div class="reels"><a href="https://kydz.kr/series/%EB%98%90-%ED%95%B4%EB%A8%B9%EA%B3%A0-%EC%8B%B6%EC%9D%80-%EC%BA%A0%ED%95%91-%EC%9D%8C%EC%8B%9D/%EC%9D%B8%EC%8A%A4%ED%83%80-%EB%A8%B9%EC%9E%98%EC%95%8C-%EC%B2%9C%EC%9E%AC%EB%93%A4-%EC%98%81%EC%83%81-%EB%B3%B4%EA%B3%A0-%EB%94%B0%EB%9D%BC-%ED%95%B4-%EB%B4%A4%EB%8A%94%EB%8D%B0%EC%9A%94/"><span class="th"><img src="https://kydz.kr/images/series/tips-mxs4yv6f.jpg?v=1042f" alt="인스타 먹잘알 천재들 영상 보고 따라 해 봤는데요!" loading="lazy"></span><b>인스타 먹잘알 천재들 영상 보고 따라 해 봤는데요!</b></a><a href="https://kydz.kr/series/%EB%98%90-%ED%95%B4%EB%A8%B9%EA%B3%A0-%EC%8B%B6%EC%9D%80-%EC%BA%A0%ED%95%91-%EC%9D%8C%EC%8B%9D/%EC%A7%81%EC%9E%A5%EC%9D%B8-%EC%BA%A0%ED%8D%BC-%ED%95%9C%EC%9A%B0%EB%93%B1%EC%8B%AC-%EA%B3%B5%EC%A7%9C%EB%A1%9C-%EB%A8%B9%EB%8A%94-%EB%B2%95/"><span class="th"><img src="https://kydz.kr/images/series/foods-mxe0scez.jpg?v=10eb8" alt="직장인 캠퍼, 한우등심 공짜로 먹는 법🥩" loading="lazy"></span><b>직장인 캠퍼, 한우등심 공짜로 먹는 법🥩</b></a><a href="https://kydz.kr/series/%EB%98%90-%ED%95%B4%EB%A8%B9%EA%B3%A0-%EC%8B%B6%EC%9D%80-%EC%BA%A0%ED%95%91-%EC%9D%8C%EC%8B%9D/%EA%B2%A8%EC%9A%B8-%EC%BA%A0%ED%95%91-%EB%A9%94%EB%89%B4-8%EA%B0%80%EC%A7%80/"><span class="th"><img src="https://kydz.kr/images/series/foods-ep09.jpg?v=1bef7" alt="겨울 캠핑 메뉴 8가지" loading="lazy"></span><b>EP.09 겨울 캠핑 메뉴 8가지</b></a><a href="https://kydz.kr/series/%EB%98%90-%ED%95%B4%EB%A8%B9%EA%B3%A0-%EC%8B%B6%EC%9D%80-%EC%BA%A0%ED%95%91-%EC%9D%8C%EC%8B%9D/%EC%88%A0%EC%9D%B4-%EC%88%A0%EC%88%A0-%EB%93%A4%EC%96%B4%EA%B0%80%EB%8A%94-%EC%88%A0%EC%95%88%EC%A3%BC%ED%8E%B8/"><span class="th"><img src="https://kydz.kr/images/series/foods-ep08.jpg?v=11a7f" alt="술이 술술 들어가는 술안주편" loading="lazy"></span><b>EP.08 술이 술술 들어가는 술안주편</b></a><a href="https://kydz.kr/series/%EB%98%90-%ED%95%B4%EB%A8%B9%EA%B3%A0-%EC%8B%B6%EC%9D%80-%EC%BA%A0%ED%95%91-%EC%9D%8C%EC%8B%9D/%ED%86%A0%EB%A6%AC%EC%95%BC-%EA%BC%AC%EC%B9%98-%EC%86%8C%EB%B0%94-%EC%BB%A4%EB%A6%AC/"><span class="th"><img src="https://kydz.kr/images/series/foods-muzifqxh.jpg?v=e7b2" alt="토리야 꼬치, 소바, 커리" loading="lazy"></span><b>토리야 꼬치, 소바, 커리</b></a><a href="https://kydz.kr/series/%EB%98%90-%ED%95%B4%EB%A8%B9%EA%B3%A0-%EC%8B%B6%EC%9D%80-%EC%BA%A0%ED%95%91-%EC%9D%8C%EC%8B%9D/%EA%B0%84%EB%8B%A8%ED%95%9C-%EB%B0%A5%EB%8F%84%EB%91%91%EB%B3%B4%EB%8B%A4-%EC%A0%9C%EC%B2%A0-%ED%95%B4%EC%82%B0%EB%AC%BC%EA%B9%8C%EC%A7%80/"><span class="th"><img src="https://kydz.kr/images/series/foods-ep07.jpg?v=1cd20" alt="간단한 밥도둑보다 제철 해산물까지" loading="lazy"></span><b>EP.07 간단한 밥도둑보다 제철 해산물까지</b></a></div>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

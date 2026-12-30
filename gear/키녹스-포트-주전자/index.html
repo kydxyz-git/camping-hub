@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -171,7 +197,7 @@ dt{font-weight:600}
 <h2>제품 스펙</h2><dl class="spec"><dt>용량</dt><dd>1,750ml(만수)</dd><dt>무게</dt><dd>550g</dd><dt>재질</dt><dd>STS304 스테인리스</dd></dl><p class="src">제조사·판매처 공개 자료 기준</p>
 <h2>주방용품 다른 용품</h2><ul class="cols"><li><a href="https://kydz.kr/gear/800%EB%8F%84%EC%94%A8-%ED%8B%B0%ED%83%80%EB%8A%84-%EA%B7%B8%EB%A6%AC%EB%93%A4/">800도씨 티타늄 그리들</a></li><li><a href="https://kydz.kr/gear/NIP-%ED%94%8C%EB%9E%AB%EB%B2%84%EB%84%88-IGT/">NIP 플랫버너(IGT)</a></li><li><a href="https://kydz.kr/gear/%EB%B8%8C%EB%A3%A8%ED%81%B4%EB%A6%B0%EC%9B%8D%EC%8A%A4-%EC%9B%8C%ED%84%B0%EC%A0%80%EA%B7%B8-3-8L/">브루클린웍스 워터저그 3.8L</a></li><li><a href="https://kydz.kr/gear/%EC%86%8C%ED%86%A0-%EB%A0%88%EA%B7%A4%EB%A0%88%EC%9D%B4%ED%84%B0-ST-310/">소토 레귤레이터(ST-310)</a></li><li><a href="https://kydz.kr/gear/%EC%86%8C%ED%86%A0-%EB%A0%88%EA%B7%A4%EB%A0%88%EC%9D%B4%ED%84%B0-ST-340/">소토 레귤레이터(ST-340)</a></li><li><a href="https://kydz.kr/gear/%EC%8A%A4%EB%85%B8%EC%9A%B0%ED%94%BC%ED%81%AC-%EC%8A%A4%ED%8B%B1-%ED%86%A0%EC%B9%98-GT-130/">스노우피크 스틱 토치 GT-130</a></li><li><a href="https://kydz.kr/gear/%EC%8A%A4%EB%85%B8%EC%9A%B0%ED%94%BC%ED%81%AC-%ED%94%BC%EC%B8%A0%ED%86%B5/">스노우피크 피츠통</a></li><li><a href="https://kydz.kr/gear/%EC%94%A8%ED%88%AC%EC%8D%A8%EB%B0%8B-%EC%97%91%EC%8A%A4-%EC%84%B8%ED%8A%B8/">씨투써밋 엑스 세트</a></li><li><a href="https://kydz.kr/gear/%EC%98%88%ED%8B%B0-%ED%98%B8%ED%8D%BC-%ED%94%8C%EB%A6%BD-18/">예티 호퍼 플립 18</a></li><li><a href="https://kydz.kr/gear/%EC%9C%A0%EB%8B%88%ED%94%84%EB%A0%88%EC%9E%84-%EC%9C%A0%EB%8B%88%EC%84%B8%EB%9D%BC/">유니프레임 유니세라</a></li><li><a href="https://kydz.kr/gear/%EC%BD%94%EB%B2%A0%EC%95%84-40%EC%A3%BC%EB%85%84-%EC%97%90%EB%94%94%EC%85%98-%EC%88%A0%EC%9E%94-SET/">코베아 40주년 에디션 술잔 SET</a></li><li><a href="https://kydz.kr/gear/%EC%BD%94%EB%B2%A0%EC%95%84-%EC%BA%A0%ED%94%841/">코베아 캠프1</a></li></ul>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

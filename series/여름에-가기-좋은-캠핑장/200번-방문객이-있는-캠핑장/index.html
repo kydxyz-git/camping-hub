@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -169,7 +195,7 @@ dt{font-weight:600}
 <h2>여기에 나온 캠핑장</h2><ul class="guide"><li><b><a href="https://kydz.kr/camps/%EC%83%81%EC%9A%B0%EB%86%8D%EC%9E%A5/">상우농장</a></b>강원 · 1회 방문<br>200번 온 가족도 있는 곳, 보 아래 천연 수영장</li></ul>
 <h2>여름에 가기 좋은 캠핑장 다른 편</h2><div class="reels"><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EA%B0%80%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BA%A0%ED%95%91%EC%9E%A5/%EC%A0%80%EC%9E%A5-%EC%95%88-%ED%95%98%EB%A9%B4-%ED%9B%84%ED%9A%8C%ED%95%A0-%EA%B3%84%EA%B3%A1/"><span class="th"><img src="https://kydz.kr/images/series/summer-ep04.jpg?v=2573e" alt="저장 안 하면 후회할 계곡" loading="lazy"></span><b>EP.04 저장 안 하면 후회할 계곡</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EA%B0%80%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BA%A0%ED%95%91%EC%9E%A5/4%EB%85%84-%EB%8F%99%EC%95%88-27%EB%B2%88-%EA%B0%84-%EC%9D%B4%EC%9C%A0/"><span class="th"><img src="https://kydz.kr/images/series/summer-ep03.jpg?v=2034b" alt="4년 동안 27번 간 이유?" loading="lazy"></span><b>EP.03 4년 동안 27번 간 이유?</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EA%B0%80%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BA%A0%ED%95%91%EC%9E%A5/%EB%AC%BC%EC%9D%B4-%EC%9D%B4%EB%A0%87%EA%B2%8C-%EB%A7%91%EB%8B%A4%EA%B3%A0/"><span class="th"><img src="https://kydz.kr/images/series/summer-ep02.jpg?v=1eb04" alt="물이 이렇게 맑다고?" loading="lazy"></span><b>EP.02 물이 이렇게 맑다고?</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EA%B0%80%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BA%A0%ED%95%91%EC%9E%A5/%EC%97%AC%EB%A6%84-%EC%BA%A0%ED%95%91-%EA%B3%A0%EB%AF%BC-%EB%90%A0-%EB%95%8C/"><span class="th"><img src="https://kydz.kr/images/series/summer-ep01.jpg?v=1f771" alt="여름 캠핑 고민 될 때" loading="lazy"></span><b>EP.01 여름 캠핑 고민 될 때</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EA%B0%80%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BA%A0%ED%95%91%EC%9E%A5/%EA%B0%80%EB%AD%84%EC%97%90%EB%8F%84-%EB%AC%BC-%EB%A7%8E%EC%95%98%EB%8D%98-8%EA%B3%B3/"><span class="th"><img src="https://kydz.kr/images/series/summer-ep10.jpg?v=21dbd" alt="가뭄에도 물 많았던 8곳" loading="lazy"></span><b>EP.10 가뭄에도 물 많았던 8곳</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EA%B0%80%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BA%A0%ED%95%91%EC%9E%A5/%ED%95%9C-%EB%8B%AC%EB%A7%8C%EC%97%90-%EB%98%90-%EC%98%A8-%EC%9D%B4%EC%9C%A0/"><span class="th"><img src="https://kydz.kr/images/series/summer-msci58co.jpg?v=1982f" alt="한 달만에 또 온 이유" loading="lazy"></span><b>한 달만에 또 온 이유</b></a></div>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

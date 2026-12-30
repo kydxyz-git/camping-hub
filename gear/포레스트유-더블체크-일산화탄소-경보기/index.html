@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -170,7 +196,7 @@ dt{font-weight:600}
 <h2>정보</h2><dl><dt>분류</dt><dd>화로·난방</dd><dt>판매처</dt><dd>네이버</dd></dl>
 <h2>화로·난방 다른 용품</h2><ul class="cols"><li><a href="https://kydz.kr/gear/800%EB%8F%84%EC%94%A8-%EA%B1%B0%EB%B6%81%EC%84%A0-%ED%99%94%EB%A1%9C%EB%8C%80/">800도씨 거북선 화로대</a></li><li><a href="https://kydz.kr/gear/%EB%A3%A8%EB%A9%94%EB%82%98-%EC%9B%8C%EB%A8%B8%ED%8C%9F-%ED%94%84%EB%A1%9C/">루메나 워머팟 프로</a></li><li><a href="https://kydz.kr/gear/%EB%AF%B8%EB%8B%88%EB%A7%A5%EC%8A%A4-MX9/">미니맥스 MX9</a></li><li><a href="https://kydz.kr/gear/%EB%AF%B8%EB%8B%88%EB%A7%A5%EC%8A%A4-%ED%83%80%EB%8B%A5/">미니맥스 타닥</a></li><li><a href="https://kydz.kr/gear/%EC%88%98%EC%82%B0%ED%99%88%ED%85%8D-COB-380V/">수산홈텍 COB-380V</a></li><li><a href="https://kydz.kr/gear/%EC%8B%A0%EC%9D%BC-%ED%8C%AC%ED%9E%88%ED%84%B0-1200-%EB%B8%94%EB%9E%99/">신일 팬히터 1200 블랙</a></li><li><a href="https://kydz.kr/gear/%EC%97%90%EC%BD%94%EC%A7%80%EC%95%88-%EC%97%90%EC%96%B4%EB%A1%9C%EC%A0%AF%EC%A0%9C%EB%A1%9C/">에코지안 에어로젯제로</a></li><li><a href="https://kydz.kr/gear/%EC%98%A4%EC%95%84-%ED%8F%AC%EA%B7%B8%EB%B0%8DL-%EC%BD%94%EB%93%80-%EC%A0%84%EA%B8%B0%EB%8B%B4%EC%9A%94/">오아 포그밍L 코듀 전기담요</a></li><li><a href="https://kydz.kr/gear/%EC%A7%80%EB%8B%89%EC%8A%A4-CD-S200/">지닉스 CD-S200</a></li><li><a href="https://kydz.kr/gear/%EC%BA%A0%ED%95%91%ED%88%AC%EA%B2%8C%EB%8D%94-%EC%97%A0%EC%8A%A4%ED%86%A0%EB%B8%8C-V3/">캠핑투게더 엠스토브 V3</a></li><li><a href="https://kydz.kr/gear/%EC%BA%A0%ED%95%91%ED%88%AC%EA%B2%8C%EB%8D%94-%EC%B9%B4%EC%8B%9C%EC%98%A4%ED%8E%98%EC%95%84-L/">캠핑투게더 카시오페아 (L)</a></li><li><a href="https://kydz.kr/gear/%EC%BA%A0%ED%95%91%ED%88%AC%EA%B2%8C%EB%8D%94-%EC%B9%B4%EC%8B%9C%EC%98%A4%ED%8E%98%EC%95%84-M/">캠핑투게더 카시오페아 (M)</a></li></ul>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

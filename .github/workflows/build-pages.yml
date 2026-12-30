@@ -8,6 +8,7 @@ on:
       - 'data/camps.json'
       - 'data/items.json'
       - 'data/foods.json'
+      - 'data/menus.json'
       - 'data/series.json'
       - 'data/series_story.json'
       - 'data/config.json'

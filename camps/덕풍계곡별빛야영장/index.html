@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -182,7 +208,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 <h2>다녀와서 남긴 메모</h2><ul><li>매너타임 23시~07시</li><li>반려동물·초대손님·캠핑카 불가</li><li>구명조끼 무료대여, 온수샤워 가능(개수대 온수 없음)</li><li>와이파이·비데·공동냉장고·탈수기 구비</li><li>계곡 유건바위 포인트까지 도보 5분</li></ul>
 <h2>사진</h2><div class="pics"><img src="https://kydz.kr/images/camps/1e18d2c1a752-2.jpg?v=211d7" alt="덕풍계곡별빛야영장 사진 2" loading="lazy"><img src="https://kydz.kr/images/camps/1e18d2c1a752-3.jpg?v=283e0" alt="덕풍계곡별빛야영장 사진 3" loading="lazy"><img src="https://kydz.kr/images/camps/1e18d2c1a752-4.jpg?v=1fe82" alt="덕풍계곡별빛야영장 사진 4" loading="lazy"><img src="https://kydz.kr/images/camps/1e18d2c1a752-5.jpg?v=26eb2" alt="덕풍계곡별빛야영장 사진 5" loading="lazy"><img src="https://kydz.kr/images/camps/1e18d2c1a752-6.jpg?v=23546" alt="덕풍계곡별빛야영장 사진 6" loading="lazy"><img src="https://kydz.kr/images/camps/1e18d2c1a752-7.jpg?v=23504" alt="덕풍계곡별빛야영장 사진 7" loading="lazy"><img src="https://kydz.kr/images/camps/1e18d2c1a752-8.jpg?v=23fec" alt="덕풍계곡별빛야영장 사진 8" loading="lazy"></div>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

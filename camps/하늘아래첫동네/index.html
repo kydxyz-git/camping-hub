@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -178,7 +204,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 <h2>예약·링크</h2><div class="btns"><a class="btn sub" href="https://cafe.naver.com/hahadongcamping/7" rel="nofollow noopener" target="_blank">예약 페이지 열기 →</a></div>
 <h2>사진</h2><div class="pics"><img src="https://kydz.kr/images/camps/85e8154c6527-2.jpg?v=22c7f" alt="하늘아래첫동네 사진 2" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-3.jpg?v=211bd" alt="하늘아래첫동네 사진 3" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-4.jpg?v=24a0f" alt="하늘아래첫동네 사진 4" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-5.jpg?v=15e4f" alt="하늘아래첫동네 사진 5" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-6.jpg?v=21fc8" alt="하늘아래첫동네 사진 6" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-7.jpg?v=163fe" alt="하늘아래첫동네 사진 7" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-8.jpg?v=21f55" alt="하늘아래첫동네 사진 8" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-9.jpg?v=15162" alt="하늘아래첫동네 사진 9" loading="lazy"><img src="https://kydz.kr/images/camps/85e8154c6527-10.jpg?v=9b0f" alt="하늘아래첫동네 사진 10" loading="lazy"></div>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

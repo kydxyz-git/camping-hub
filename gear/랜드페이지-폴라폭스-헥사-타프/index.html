@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -170,7 +196,7 @@ dt{font-weight:600}
 <h2>정보</h2><dl><dt>분류</dt><dd>타프</dd></dl>
 <h2>타프 다른 용품</h2><ul class="cols"><li><a href="https://kydz.kr/gear/N-I-P-%EB%A7%89%EB%8C%80%EC%8A%A4%ED%86%A0%ED%8D%BC/">N.I.P 막대스토퍼</a></li><li><a href="https://kydz.kr/gear/N-I-P-%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C%ED%8F%B4%EB%8C%80/">N.I.P 슬라이드폴대</a></li><li><a href="https://kydz.kr/gear/N-I-P-%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C%ED%8F%B4%EB%8C%80-%EA%B0%80%EB%B0%A9/">N.I.P 슬라이드폴대 가방</a></li><li><a href="https://kydz.kr/gear/N-I-P-%ED%83%80%ED%94%84-%EC%8A%A4%ED%8A%B8%EB%A7%81/">N.I.P 타프 스트링</a></li><li><a href="https://kydz.kr/gear/%EB%85%B8%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4-%EC%8A%A4%ED%83%80%ED%94%845/">노스페이스 스타프5</a></li><li><a href="https://kydz.kr/gear/%EC%96%B4%EB%B0%98%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8-%ED%97%A5%EC%82%AC%ED%83%80%ED%94%84/">어반포레스트 헥사타프</a></li><li><a href="https://kydz.kr/gear/%EC%B9%B4%EB%A7%88%ED%94%84-%EC%B9%B4%EB%9D%BC%EB%B9%84%EB%84%88D%ED%98%95/">카마프 카라비너D형</a></li><li><a href="https://kydz.kr/gear/%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%EC%9C%A0-%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%89%98%ED%84%B0/">포레스트유 파이어쉘터</a></li></ul>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

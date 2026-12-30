@@ -155,6 +155,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -168,7 +194,7 @@ dt{font-weight:600}
 <div class="story ep"><p>접근성 편한 계곡 찾으시는분👋<br>2026년 6월 28일 촬영한 영상입니다.</p><p>지리산 자락에 있는 중산리 계곡,<br>중산교 포인트 🌿</p><p>지도에서 ‘중산교’ 검색하시면 되고,</p><p>❗️한 장짜리 지도로 정리해뒀어요 🗺️</p><p>계곡 내 취사·야영은 금지라 🚫<br>물놀이 후 인근 식당 이용하시면 됩니다.</p><p>중산리 계곡은 이 포인트 말고도<br>유명한 포인트가 몇 군데 더 있는데,<br>다음 영상에서 보여드릴게요 ^^</p><p class="hashtags">#중산리 #계곡 #중산교 #계곡추천 #여름물놀이</p></div>
 <h2>여름에 물놀이 하기 좋은 곳 다른 편</h2><div class="reels"><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EB%AC%BC%EB%86%80%EC%9D%B4-%ED%95%98%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EA%B3%B3/%EC%A7%80%EA%B8%88-%EA%B0%80%EB%A9%B4-%EC%95%84%EC%89%AC%EC%9A%B8-%EC%88%98-%EC%9E%88%EC%96%B4%EC%9A%94/"><span class="th"><img src="https://kydz.kr/images/series/series-mr49xi13.jpg?v=2126c" alt="지금 가면 아쉬울 수 있어요" loading="lazy"></span><b>지금 가면 아쉬울 수 있어요</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EB%AC%BC%EB%86%80%EC%9D%B4-%ED%95%98%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EA%B3%B3/%EB%8D%95%ED%92%8D%EA%B3%84%EA%B3%A1-%EC%9C%A0%EA%B1%B4%EB%B0%94%EC%9C%84-%ED%8F%AC%EC%9D%B8%ED%8A%B8/"><span class="th"><img src="https://kydz.kr/images/series/series-mseol3db.jpg?v=212d8" alt="덕풍계곡 유건바위 포인트" loading="lazy"></span><b>덕풍계곡 유건바위 포인트</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EB%AC%BC%EB%86%80%EC%9D%B4-%ED%95%98%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EA%B3%B3/%EC%97%AC%EA%B8%B0-%EC%98%AC%EB%A0%A4%EB%8F%84-%EB%90%98%EB%82%98-%EA%B3%A0%EB%AF%BC%ED%95%98%EB%8B%A4%EA%B0%80-%EC%98%AC%EB%A6%AC%EB%8A%94-%EA%B3%B3/"><span class="th"><img src="https://kydz.kr/images/series/series-mrjvd3k5.jpg?v=15a3a" alt="여기 올려도 되나 고민하다가 올리는 곳" loading="lazy"></span><b>여기 올려도 되나 고민하다가 올리는 곳</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EB%AC%BC%EB%86%80%EC%9D%B4-%ED%95%98%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EA%B3%B3/%EC%97%AC%EA%B8%B0%EB%8A%94-%EA%B0%80%EB%8A%94%EA%B3%B3%EB%A7%88%EB%8B%A4-%EC%9D%B8%EC%83%9D-%EA%B3%84%EA%B3%A1%EC%9E%85%EB%8B%88%EB%8B%A4/"><span class="th"><img src="https://kydz.kr/images/series/series-mrged0a3.jpg?v=20cfe" alt="여기는 가는곳마다 인생 계곡입니다" loading="lazy"></span><b>여기는 가는곳마다 인생 계곡입니다</b></a><a href="https://kydz.kr/series/%EC%97%AC%EB%A6%84%EC%97%90-%EB%AC%BC%EB%86%80%EC%9D%B4-%ED%95%98%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EA%B3%B3/%EB%8D%95%EB%8F%99-%EA%B3%84%EA%B3%A1-%EB%AC%BC%EB%86%80%EC%9D%B4-%ED%8F%AC%EC%9D%B8%ED%8A%B8/"><span class="th"><img src="https://kydz.kr/images/series/series-mr4a1azg.jpg?v=24732" alt="덕동 계곡 물놀이 포인트" loading="lazy"></span><b>덕동 계곡 물놀이 포인트</b></a></div>
 <div class="foot">
-<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/series/">시리즈</a>
+<a href="https://kydz.kr/">홈</a><a href="https://kydz.kr/camps/">다녀온 캠핑장</a><a href="https://kydz.kr/gear/">캠핑용품</a><a href="https://kydz.kr/foods/">먹거리</a><a href="https://kydz.kr/menus/">캠핑요리</a><a href="https://kydz.kr/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>

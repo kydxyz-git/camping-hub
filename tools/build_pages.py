@@ -31,7 +31,7 @@ SITE = 'https://kydz.kr'
 BRAND = '공대남자의 캠핑이야기'
 OG_DEFAULT = SITE + '/images/refs/og-1278df5b.jpg'
 KST = datetime.timezone(datetime.timedelta(hours=9))
-OUT_DIRS = ['camps', 'gear', 'foods', 'series']
+OUT_DIRS = ['camps', 'gear', 'foods', 'series', 'menus']
 STATS_URL = 'https://kyd-stats.kydxyz.workers.dev/log'
 # 네넵이 앱(사장님 PC 화면) 안에서 열렸을 때만: ←→ 키를 바깥 네넵이 창에 알려 화면을 넘김(사용자 261206 '클릭 후에 키보드 누르면 화면 전환이 안돼'). 글 칸에선 안 보냄
 # F5(Ctrl+R)도 네넵이 앱 안에서만: 바깥 창 말고 이 화면만 새로고침(사용자 261211 '난 관리화면만 리플레쉬 하고 싶거든')
@@ -274,6 +274,32 @@ dt{font-weight:600}
 .foot a{color:var(--stone);text-decoration:none}
 .foot a:hover{color:#2F6B4F}
 }
+/* 캠핑요리(직접 만든 메뉴) 페이지 */
+.hero.v{max-width:480px}
+.hero.v video,.hero.v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero.v figcaption{font-size:12px;color:var(--stone);padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.buy li{margin:0}
+.buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.buy .k{display:inline-block;margin:10px 12px 2px;padding:1px 8px;border-radius:999px;background:var(--stamp);font-size:12px;font-weight:700}
+.buy .n{display:block;padding:0 12px 12px;font-size:14px;line-height:1.4}
+.fine{font-size:12px;color:var(--stone);margin-top:10px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcards a{text-decoration:none;display:block}
+.mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
+.mcards .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mcards b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-top:6px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.buy,.mcards{grid-template-columns:repeat(4,1fr)}}
 """
 
 
@@ -322,7 +348,7 @@ def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_
 <div class="top"><a href="{SITE}/">← {BRAND}</a><a class="ig" href="{IG}" rel="noopener" target="_blank">@kyd_zm</a></div>
 {body}
 <div class="foot">
-<a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/foods/">먹거리</a><a href="{SITE}/series/">시리즈</a>
+<a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/foods/">먹거리</a><a href="{SITE}/menus/">캠핑요리</a><a href="{SITE}/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>
@@ -838,6 +864,81 @@ def hub_page(*, hub, title, h1, lead, groups, redirect, slugs, extra=lambda x: '
                 jsonld=[breadcrumb([('홈', SITE + '/'), (h1, canonical)])])
 
 
+# ─── 캠핑요리 (직접 만든 메뉴) ───────────────────────────────────────
+def menu_card(m, slugs):
+    return (f'<a href="{url_of("menus", slugs[m["id"]])}"><span class="th"><img src="{e(abs_img(m.get("thumb")))}" alt="" loading="lazy">'
+            f'</span><b>{e(m["name"])}</b></a>')
+
+
+def menu_page(m, slug, menus, slugs, ep_pages):
+    """data/menus.json 한 건 → 페이지. 글은 데이터에 적힌 것만 쓴다(재료 양·순서를 지어 넣지 않기)."""
+    name = m['name']
+    lead = (m.get('lead') or '').strip() or f"캠핑 가서 직접 만들어 먹은 {name}입니다."
+    desc = f"{name} — 5년차 부부캠퍼 공대남자가 캠핑 가서 직접 만들어 먹은 메뉴. {lead}"[:150]
+    canonical = url_of('menus', slug)
+    body = [f'<p class="crumb"><a href="{SITE}/menus/">캠핑요리</a></p>', f'<h1>{e(name)}</h1>']
+    badges = ['<span class="badge pick">직접 만든 메뉴</span>'] + [f'<span class="badge line">{e(x)}</span>' for x in (m.get('tags') or [])]
+    body.append(f'<div class="badges">{"".join(badges)}</div>')
+    body.append(f'<p class="lead">{e(lead)}</p>')
+    photo = m.get('photo') or m.get('thumb')
+    if m.get('video'):
+        cap = f'<figcaption>{e(m["video_note"])}</figcaption>' if m.get('video_note') else ''
+        body.append(f'<figure class="hero v"><video src="{e(abs_img(m["video"]))}" poster="{e(abs_img(photo))}" autoplay muted loop playsinline '
+                    f'preload="metadata"></video>{cap}</figure>')
+    elif photo:
+        body.append(f'<figure class="hero v"><img src="{e(abs_img(photo))}" alt="{e(name)}"></figure>')
+    if m.get('ingredients'):
+        body.append('<h2>들어간 것</h2><ul class="chips">' + ''.join(f'<li>{e(x)}</li>' for x in m['ingredients']) + '</ul>')
+    if m.get('steps'):
+        body.append('<h2>만드는 순서</h2><ol class="steps">' + ''.join(
+            f'<li><img src="{e(abs_img(s["img"]))}" alt="{e(name)} 만드는 순서 {i}: {e(s["text"])}" loading="lazy"><p><i>{i}</i>{e(s["text"])}</p></li>'
+            for i, s in enumerate(m['steps'], 1)) + '</ol>')
+    shots = ([photo] if (photo and m.get('video')) else []) + list(m.get('photos') or [])
+    if shots:
+        body.append('<h2>완성 사진</h2><div class="shots">' + ''.join(
+            f'<img src="{e(abs_img(p))}" alt="{e(name)}" loading="lazy">' for p in shots) + '</div>')
+    if (m.get('story') or '').strip():
+        body.append('<h2>먹어 보니</h2>' + ''.join(f'<p>{e(p)}</p>' for p in m['story'].split('\n') if p.strip()))
+    src = m.get('from') or {}
+    if src.get('url'):
+        inner = ep_pages.get(clean_ig(src['url']))
+        body.append('<h2>이 메뉴가 나온 편</h2>')
+        if inner:
+            body.append(f'<p><a href="{e(inner[1])}">{e(src.get("title") or inner[0])}</a></p>')
+        elif src.get('title'):
+            body.append(f'<p>{e(src["title"])}</p>')
+        body.append(f'<a class="go" href="{e(clean_ig(src["url"]))}" rel="noopener" target="_blank">인스타그램에서 전체 보기</a>')
+    if m.get('buy'):
+        body.append('<h2>재료 구하기</h2><ul class="buy">' + ''.join(
+            f'<li><a href="{e(b["url"])}" rel="noopener sponsored" target="_blank"><img src="{e(abs_img(b["thumb"]))}" alt="{e(b["name"])}" loading="lazy">'
+            f'<span class="k">{e(b["label"])}</span><span class="n">{e(b["name"])}</span></a></li>' for b in m['buy']) + '</ul>'
+            + '<p class="fine">' + (e(m["buy_note"]) + '<br>' if m.get('buy_note') else '')
+            + '이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>')
+    sib = [x for x in menus if x['id'] != m['id']][:12]
+    if sib:
+        body.append('<h2>다른 캠핑요리</h2><div class="mcards">' + ''.join(menu_card(x, slugs) for x in sib) + '</div>')
+    about = {'@type': 'Thing', 'name': name}
+    if photo:
+        about['image'] = abs_img(photo)
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': name, 'url': canonical, 'description': desc, 'about': about}
+    if photo:
+        ld['primaryImageOfPage'] = abs_img(photo)
+    return page(title=f"{name} | {BRAND}", desc=desc, canonical=canonical, og_image=abs_img(photo) or OG_DEFAULT,
+                cta=('다른 캠핑요리 보기', '/?ref=search#menus'), track=(f"/search/menus/{m['id']}", name), body='\n'.join(body),
+                jsonld=[ld, breadcrumb([('홈', SITE + '/'), ('캠핑요리', SITE + '/menus/'), (name, canonical)])])
+
+
+def menus_hub(menus, slugs):
+    lead = f'캠핑 가서 직접 만들어 먹은 메뉴 {len(menus)}가지입니다. 만드는 영상과 순서를 같이 올립니다.'
+    body = ['<h1>캠핑요리</h1>', f'<p class="lead">{e(lead)}</p>',
+            f'<a class="go" href="{SITE}/#menus">공대남자의 캠핑이야기에서 보기</a>',
+            '<h2>직접 만든 메뉴</h2><div class="mcards">' + ''.join(menu_card(x, slugs) for x in menus) + '</div>']
+    canonical = f'{SITE}/menus/'
+    return page(title=f"캠핑요리 전체 목록 | {BRAND}", desc=lead[:150], canonical=canonical, og_image=OG_DEFAULT,
+                cta=('공대남자의 캠핑이야기에서 보기', '/#menus'), track=('/search/menus', '캠핑요리'), body='\n'.join(body),
+                og_type='website', jsonld=[breadcrumb([('홈', SITE + '/'), ('캠핑요리', canonical)])])
+
+
 def write(rel, text):
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -851,6 +952,8 @@ def main():
     foods = pub(load('foods'))
     series = pub(load('series'))
     cfg = load('config')
+    menus = pub(load('menus')) if os.path.exists(os.path.join(ROOT, 'data', 'menus.json')) else []
+    ms = assign_slugs(menus)
     cats = cfg.get('itemCats') or [{'key': 'camp', 'label': '캠핑용품'}]
     cat_label = {c['key']: c['label'] for c in cats}
     keys = [c['key'] for c in cats]
@@ -909,6 +1012,12 @@ def main():
     for x in foods:
         write(f"foods/{fs[x['id']]}/index.html", product_page(x, fs[x['id']], 'foods', '', foods, fs))
 
+    for m in menus:
+        write(f"menus/{ms[m['id']]}/index.html", menu_page(m, ms[m['id']], menus, ms, ep_pages))
+    if menus:
+        write('menus/index.html', menus_hub(menus, ms))
+        write('menus/slugs.json', json.dumps(ms, ensure_ascii=False, separators=(',', ':')) + '\n')
+
     camps_by_id = {c['id']: c for c in camps}
     for s in series:
         write(f"series/{ss[s['id']]}/index.html", series_page(
@@ -957,7 +1066,8 @@ def main():
            f'<h2><a href="{SITE}/camps/">다녀온 캠핑장 {len(camps)}곳</a></h2><p>{links("camps", camps, cs)}</p>'
            f'<h2><a href="{SITE}/gear/">캠핑용품 {len(items)}개</a></h2><p>{links("gear", items, gs)}</p>'
            f'<h2><a href="{SITE}/foods/">먹거리 {len(foods)}가지</a></h2><p>{links("foods", foods, fs)}</p>'
-           f'<h2><a href="{SITE}/series/">시리즈 {len(series)}개</a></h2><p>{links("series", series, ss)}</p>'
+           + (f'<h2><a href="{SITE}/menus/">캠핑요리 {len(menus)}가지</a></h2><p>{links("menus", menus, ms)}</p>' if menus else '')
+           + f'<h2><a href="{SITE}/series/">시리즈 {len(series)}개</a></h2><p>{links("series", series, ss)}</p>'
            f'</section>\n{MARK_END}')
     idx_path = os.path.join(ROOT, 'index.html')
     with open(idx_path, encoding='utf-8') as f:
@@ -980,6 +1090,9 @@ def main():
     urls += [(url_of('camps', cs[c['id']]), kst_date(c.get('updated_at')), '0.8') for c in camps]
     urls += [(url_of('gear', gs[x['id']]), kst_date(x.get('updated_at')), '0.6') for x in items]
     urls += [(url_of('foods', fs[x['id']]), kst_date(x.get('updated_at')), '0.5') for x in foods]
+    if menus:
+        urls.append((SITE + '/menus/', max(kst_date(x.get('updated_at')) for x in menus), '0.7'))
+        urls += [(url_of('menus', ms[x['id']]), kst_date(x.get('updated_at')), '0.6') for x in menus]
     urls += [(url_of('series', ss[s['id']]), ep_day[s['id']], '0.7') for s in series]
     urls += [(ep_url(ss[s['id']], es[s['id']][x['id']]), kst_date(x.get('updated_at') or x.get('created_at')), '0.7')
              for s in series for x in eps_of[s['id']] if x['id'] in es[s['id']]]

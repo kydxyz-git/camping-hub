@@ -1,0 +1,349 @@
+[
+  {
+    "id": "menu_0a85281c4a",
+    "name": "그릭요거트 트리",
+    "tags": [
+      "크리스마스 캠핑"
+    ],
+    "lead": "만들기는 쉬운데 상에 올려놓으면 분위기가 확 살아요.",
+    "thumb": "./images/menus/tree/thumb.jpg",
+    "photo": "./images/menus/tree/photo.jpg",
+    "video": "./images/menus/tree/v.mp4",
+    "video_note": "만드는 과정 · 소리 없음",
+    "ingredients": [
+      "그릭요거트",
+      "베이컨",
+      "쪽파",
+      "크래커"
+    ],
+    "steps": [
+      {
+        "img": "./images/menus/tree/s1.jpg",
+        "text": "베이컨과 쪽파를 섞은 그릭요거트를 접시에 올리고"
+      },
+      {
+        "img": "./images/menus/tree/s2.jpg",
+        "text": "트리 모양으로 만들어요"
+      },
+      {
+        "img": "./images/menus/tree/s3.jpg",
+        "text": "겉에 쪽파를 붙이고"
+      },
+      {
+        "img": "./images/menus/tree/s5.jpg",
+        "text": "크래커를 빙 둘러주면"
+      },
+      {
+        "img": "./images/menus/tree/s6.jpg",
+        "text": "그릭요거트 트리 완성!"
+      }
+    ],
+    "from": {
+      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+      "ep_id": "ep_5eda8c7a62"
+    },
+    "buy": [
+      {
+        "label": "그릭요거트",
+        "name": "셀렉더요그 그릭요거트 오리지널, 500g, 2개",
+        "url": "https://link.coupang.com/a/jTxJ7qJ17A",
+        "thumb": "./images/menus/tree/buy-yogurt.jpg"
+      },
+      {
+        "label": "베이컨",
+        "name": "곰곰 담백한 베이컨",
+        "url": "https://link.coupang.com/a/jTxL1MT4Ls",
+        "thumb": "./images/menus/tree/buy-bacon.jpg"
+      },
+      {
+        "label": "쪽파",
+        "name": "국내산 깐쪽파",
+        "url": "https://link.coupang.com/a/jTxNKOd2uO",
+        "thumb": "./images/menus/tree/buy-pa.jpg"
+      },
+      {
+        "label": "크래커",
+        "name": "크라운 참크래커 대용량 과자 크래커 비스킷 40개(개별포장)",
+        "url": "https://link.coupang.com/a/jTxPzyFsNE",
+        "thumb": "./images/menus/tree/buy-cracker.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "published": true,
+    "created_at": "2026-12-30T04:16:33.000Z",
+    "updated_at": "2026-12-30T04:16:33.000Z"
+  },
+  {
+    "id": "menu_33b71a5297",
+    "name": "귤 리스 샐러드",
+    "tags": [
+      "크리스마스 캠핑"
+    ],
+    "lead": "가운데를 비워주면 예쁜 리스 완성!",
+    "thumb": "./images/menus/wreath/thumb.jpg",
+    "photo": "./images/menus/wreath/photo.jpg",
+    "video": "./images/menus/wreath/v.mp4",
+    "video_note": "만드는 과정 · 소리 없음",
+    "ingredients": [
+      "귤",
+      "새싹 채소",
+      "치즈",
+      "버섯",
+      "소스"
+    ],
+    "steps": [
+      {
+        "img": "./images/menus/wreath/s1.jpg",
+        "text": "귤을 얇게 썰고"
+      },
+      {
+        "img": "./images/menus/wreath/s2.jpg",
+        "text": "접시에 빙 둘러 놓고"
+      },
+      {
+        "img": "./images/menus/wreath/s3.jpg",
+        "text": "새싹 채소를 얹고"
+      },
+      {
+        "img": "./images/menus/wreath/s4.jpg",
+        "text": "치즈를 올리고"
+      },
+      {
+        "img": "./images/menus/wreath/s5.jpg",
+        "text": "버섯을 올리고"
+      },
+      {
+        "img": "./images/menus/wreath/s6.jpg",
+        "text": "소스를 뿌리면"
+      },
+      {
+        "img": "./images/menus/wreath/s7.jpg",
+        "text": "가운데를 들어 올리면"
+      },
+      {
+        "img": "./images/menus/wreath/s8.jpg",
+        "text": "귤 리스 완성"
+      }
+    ],
+    "from": {
+      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+      "ep_id": "ep_5eda8c7a62"
+    },
+    "buy": [
+      {
+        "label": "귤",
+        "name": "[당도보장]귤담원 제주 제철 감귤, 13.감귤 10kg 중대과(L/2L), 1박스",
+        "url": "https://link.coupang.com/a/jTyZMHFs0i",
+        "thumb": "./images/menus/wreath/buy-gyul.jpg"
+      },
+      {
+        "label": "새싹 채소",
+        "name": "새싹 채소",
+        "url": "https://link.coupang.com/a/jTy1SWqAbA",
+        "thumb": "./images/menus/wreath/buy-sprout.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "published": true,
+    "created_at": "2026-12-30T04:16:33.000Z",
+    "updated_at": "2026-12-30T04:16:33.000Z"
+  },
+  {
+    "id": "menu_405b592e5f",
+    "name": "새우 감바스",
+    "tags": [
+      "크리스마스 캠핑"
+    ],
+    "lead": "남은 기름은 빵으로 싹싹 닦아 먹어야죠.",
+    "thumb": "./images/menus/gambas/thumb.jpg",
+    "photo": "./images/menus/gambas/photo.jpg",
+    "video": "./images/menus/gambas/v.mp4",
+    "video_note": "만드는 과정 · 소리 없음",
+    "ingredients": [
+      "새우",
+      "마늘",
+      "버섯",
+      "아스파라거스",
+      "빵"
+    ],
+    "steps": [
+      {
+        "img": "./images/menus/gambas/s1.jpg",
+        "text": "기름에 마늘을 넣고"
+      },
+      {
+        "img": "./images/menus/gambas/s2.jpg",
+        "text": "노릇하게 볶다가"
+      },
+      {
+        "img": "./images/menus/gambas/s3.jpg",
+        "text": "버섯·아스파라거스를 넣고"
+      },
+      {
+        "img": "./images/menus/gambas/s4.jpg",
+        "text": "새우를 넣고"
+      },
+      {
+        "img": "./images/menus/gambas/s5.jpg",
+        "text": "잘 섞어 익히면"
+      },
+      {
+        "img": "./images/menus/gambas/s6.jpg",
+        "text": "감바스 완성"
+      }
+    ],
+    "from": {
+      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+      "ep_id": "ep_5eda8c7a62"
+    },
+    "buy": [
+      {
+        "label": "새우",
+        "name": "팜앤푸드 꼬리 자른 생새우살 61~70입 (냉동)",
+        "url": "https://link.coupang.com/a/jTy3F17do4",
+        "thumb": "./images/menus/gambas/buy-shrimp.jpg"
+      },
+      {
+        "label": "아스파라거스",
+        "name": "프리미엄 아스파라거스",
+        "url": "https://link.coupang.com/a/jTy5wzgcq4",
+        "thumb": "./images/menus/gambas/buy-asparagus.jpg"
+      },
+      {
+        "label": "마늘",
+        "name": "국내산 깐마늘",
+        "url": "https://link.coupang.com/a/jTy7CFvlIq",
+        "thumb": "./images/menus/gambas/buy-garlic.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "published": true,
+    "created_at": "2026-12-30T04:16:33.000Z",
+    "updated_at": "2026-12-30T04:16:33.000Z"
+  },
+  {
+    "id": "menu_3cbf9cd1de",
+    "name": "브리 치즈 구이",
+    "tags": [
+      "크리스마스 캠핑"
+    ],
+    "lead": "견과류를 올려주면 와인 안주로 딱입니다.",
+    "thumb": "./images/menus/brie/thumb.jpg",
+    "photo": "./images/menus/brie/photo.jpg",
+    "video": "./images/menus/brie/v.mp4",
+    "video_note": "만드는 과정 · 소리 없음",
+    "ingredients": [
+      "브리 치즈",
+      "견과류"
+    ],
+    "steps": [
+      {
+        "img": "./images/menus/brie/s1.jpg",
+        "text": "포장을 벗기고"
+      },
+      {
+        "img": "./images/menus/brie/s2.jpg",
+        "text": "난로에 한 번 구운 후"
+      },
+      {
+        "img": "./images/menus/brie/s3.jpg",
+        "text": "토치로 겉을 굽고"
+      },
+      {
+        "img": "./images/menus/brie/s4.jpg",
+        "text": "잘라서 접시에 담고"
+      },
+      {
+        "img": "./images/menus/brie/s5.jpg",
+        "text": "견과류를 올리면 끝"
+      }
+    ],
+    "from": {
+      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+      "ep_id": "ep_5eda8c7a62"
+    },
+    "buy": [
+      {
+        "label": "브리 치즈",
+        "name": "엠보그 브리치즈",
+        "url": "https://link.coupang.com/a/jTy9pAYqfA",
+        "thumb": "./images/menus/brie/buy-brie.jpg"
+      },
+      {
+        "label": "견과류",
+        "name": "다맘 오리지널 믹스넛",
+        "url": "https://link.coupang.com/a/jTzbh5mnpA",
+        "thumb": "./images/menus/brie/buy-nuts.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다.",
+    "published": true,
+    "created_at": "2026-12-30T04:16:33.000Z",
+    "updated_at": "2026-12-30T04:16:33.000Z"
+  },
+  {
+    "id": "menu_61a39825db",
+    "name": "어묵탕·떡볶이·야채튀김",
+    "tags": [
+      "크리스마스 캠핑"
+    ],
+    "lead": "분식 국룰 조합!",
+    "thumb": "./images/menus/bunsik/thumb.jpg",
+    "photo": "./images/menus/bunsik/photo.jpg",
+    "video": "./images/menus/bunsik/v.mp4",
+    "video_note": "난로 위에서 끓인 어묵탕 · 소리 없음",
+    "story": "야채튀김은 마트에서 산 건데 이게 진짜 맛있었어요.",
+    "from": {
+      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+      "ep_id": "ep_5eda8c7a62"
+    },
+    "published": true,
+    "created_at": "2026-12-30T04:16:33.000Z",
+    "updated_at": "2026-12-30T04:16:33.000Z"
+  },
+  {
+    "id": "menu_320b0145d2",
+    "name": "살치살·토시살 구이와 소고기 라면",
+    "tags": [
+      "크리스마스 캠핑"
+    ],
+    "lead": "캠핑은 고기서 소고기.",
+    "thumb": "./images/menus/beef/thumb.jpg",
+    "photo": "./images/menus/beef/photo.jpg",
+    "photos": [
+      "./images/menus/beef/ramen.jpg"
+    ],
+    "story": "고소한 살치살과 담백한 토시살을 구웠고\n굽다 남은 소고기는 라면에 올려 특식으로 🍜",
+    "from": {
+      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+      "ep_id": "ep_5eda8c7a62"
+    },
+    "published": true,
+    "created_at": "2026-12-30T04:16:33.000Z",
+    "updated_at": "2026-12-30T04:16:33.000Z"
+  },
+  {
+    "id": "menu_0d7f83b71d",
+    "name": "난로에 구운 호떡",
+    "tags": [
+      "크리스마스 캠핑"
+    ],
+    "lead": "겨울철에는 역시 호떡이죠!",
+    "thumb": "./images/menus/hotteok/thumb.jpg",
+    "photo": "./images/menus/hotteok/photo.jpg",
+    "from": {
+      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+      "ep_id": "ep_5eda8c7a62"
+    },
+    "published": true,
+    "created_at": "2026-12-30T04:16:33.000Z",
+    "updated_at": "2026-12-30T04:16:33.000Z"
+  }
+]
