@@ -98,7 +98,16 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "모듬꼬치",
+        "name": "[토리야] 모듬꼬치",
+        "url": "https://naver.me/xrzyoskO",
+        "thumb": "./images/products/food-06.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_fcc9fa8d09",
@@ -202,7 +211,16 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "등갈비",
+        "name": "선진포크 한돈 등갈비 구이용",
+        "url": "https://link.coupang.com/a/jUpzb3FPjw",
+        "thumb": "./images/menus/buy/4315940867.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_bc7021dbdf",
@@ -290,7 +308,22 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "등심",
+        "name": "목우촌 국내산 소고기 등심 구이용",
+        "url": "https://link.coupang.com/a/jUpzb8k4Dk",
+        "thumb": "./images/menus/buy/202587395.jpg"
+      },
+      {
+        "label": "허브솔트",
+        "name": "백설 허브맛 솔트 오리지널",
+        "url": "https://link.coupang.com/a/jUpzceXGUK",
+        "thumb": "./images/menus/buy/9055094650.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_67567b6244",
@@ -369,7 +402,16 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "어묵꼬치",
+        "name": "고래사어묵 가정용 꼬치어묵",
+        "url": "https://link.coupang.com/a/jUpzclbAVo",
+        "thumb": "./images/menus/buy/5694524538.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_set_morning",
@@ -667,7 +709,34 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "크로와상 생지",
+        "name": "곰곰 미니 버터크로와상 생지",
+        "url": "https://link.coupang.com/a/hr7rKyATIG",
+        "thumb": "./images/products/9ab1f95d37a8.jpg"
+      },
+      {
+        "label": "꿀호떡",
+        "name": "[호떡당] 꿀호떡 (70g×5개)",
+        "url": "https://lounge.kurly.com/link/vGxr-LlQZ",
+        "thumb": "./images/products/7b1fe129d8c0.jpg"
+      },
+      {
+        "label": "그릭요거트",
+        "name": "셀렉더요그 그릭요거트 오리지널, 500g, 2개",
+        "url": "https://link.coupang.com/a/jTxJ7qJ17A",
+        "thumb": "./images/menus/tree/buy-yogurt.jpg"
+      },
+      {
+        "label": "보코치니",
+        "name": "상하치즈 후레쉬 모짜렐라 보코치니",
+        "url": "https://link.coupang.com/a/jUpzcpOxsy",
+        "thumb": "./images/menus/buy/8340154447.jpg"
+      }
+    ],
+    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
   },
   {
     "id": "menu_set_soup",
@@ -813,7 +882,28 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "된장찌개",
+        "name": "[외할머니댁] 차돌 된장찌개",
+        "url": "https://lounge.kurly.com/link/PJUP-ooVh",
+        "thumb": "./images/products/0678ba771b08.jpg"
+      },
+      {
+        "label": "순두부",
+        "name": "풀무원 특등급 국산콩 순두부",
+        "url": "https://link.coupang.com/a/jUpzcucbEi",
+        "thumb": "./images/menus/buy/227331335.jpg"
+      },
+      {
+        "label": "황태",
+        "name": "해맑은푸드 황태채",
+        "url": "https://link.coupang.com/a/jUpzczGpps",
+        "thumb": "./images/menus/buy/6415548692.jpg"
+      }
+    ],
+    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
   },
   {
     "id": "menu_set_bunsik",
@@ -1020,7 +1110,28 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "떡볶이",
+        "name": "상국이네 떡볶이",
+        "url": "https://link.coupang.com/a/dUsNdt7JxQ",
+        "thumb": "./images/products/6e41acce3d12.jpg"
+      },
+      {
+        "label": "김치만두",
+        "name": "[전주 베테랑] 김치만두",
+        "url": "https://lounge.kurly.com/link/tbku-uJpL",
+        "thumb": "./images/products/food-04.jpg"
+      },
+      {
+        "label": "어묵꼬치",
+        "name": "고래사어묵 가정용 꼬치어묵",
+        "url": "https://link.coupang.com/a/jUpzclbAVo",
+        "thumb": "./images/menus/buy/5694524538.jpg"
+      }
+    ],
+    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
   },
   {
     "id": "menu_set_pasta",
@@ -1152,7 +1263,22 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "크뽕",
+        "name": "[니뽕내뽕] 크뽕 (크림짬뽕)",
+        "url": "https://lounge.kurly.com/link/ThTI-lkYv",
+        "thumb": "./images/products/food-05.jpg"
+      },
+      {
+        "label": "페페론치노",
+        "name": "내츄럴스파이스 페페로치노 홀",
+        "url": "https://link.coupang.com/a/jUpzcHBUcu",
+        "thumb": "./images/menus/buy/8504992085.jpg"
+      }
+    ],
+    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
   },
   {
     "id": "menu_set_bibim",
@@ -1257,7 +1383,22 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "비빔면",
+        "name": "팔도 비빔면",
+        "url": "https://link.coupang.com/a/jUpzcONeUe",
+        "thumb": "./images/menus/buy/7075663719.jpg"
+      },
+      {
+        "label": "대패삼겹살",
+        "name": "곰곰 돌돌말이 무연골 대패 삼겹살",
+        "url": "https://link.coupang.com/a/jUpBDwhW3M",
+        "thumb": "./images/menus/buy/9069279280.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_set_toriya",
@@ -1368,7 +1509,22 @@
     "ad": "협찬",
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "야끼소바",
+        "name": "소바 토리야(전통 야끼소바)",
+        "url": "https://naver.me/xaT2fP8K",
+        "thumb": "./images/products/a0faa3af2500.jpg"
+      },
+      {
+        "label": "카레",
+        "name": "카리 토리야 (일본식 카레)",
+        "url": "https://naver.me/5nhroDKF",
+        "thumb": "./images/products/e78346185141.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_set_gopchang",
@@ -1493,7 +1649,22 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "소곱창",
+        "name": "소팔소곱창 260g 디핑소스 50g",
+        "url": "https://link.coupang.com/a/iVE0jWj3Js",
+        "thumb": "./images/products/88237c8f2ddf.jpg"
+      },
+      {
+        "label": "대구막창",
+        "name": "[미트클레버] 대구막창",
+        "url": "https://lounge.kurly.com/link/ZkAJ-GLef",
+        "thumb": "./images/products/f226ad5940fd.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_set_samgyeop",
@@ -1595,7 +1766,16 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-31T00:00:00.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "삼겹살",
+        "name": "도드람한돈 1등급 삼겹살 구이용",
+        "url": "https://link.coupang.com/a/jUpBDAUTAW",
+        "thumb": "./images/menus/buy/188172341.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_0a85281c4a",
@@ -1908,12 +2088,35 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "포장해 온 육수를 끓이고",
       "채소와 고기를 넣어 익혀 먹습니다",
       "라이스페이퍼를 적셔 고기와 채소를 싸면 월남쌈"
-    ]
+    ],
+    "ingredients": [
+      "포장해 온 육수",
+      "샤브샤브용 소고기",
+      "알배추",
+      "숙주",
+      "채소",
+      "라이스페이퍼"
+    ],
+    "buy": [
+      {
+        "label": "샤브 소고기",
+        "name": "호주산 소고기 샤브샤브용",
+        "url": "https://link.coupang.com/a/jUpBDNCKQu",
+        "thumb": "./images/menus/buy/8461448367.jpg"
+      },
+      {
+        "label": "라이스페이퍼",
+        "name": "몬 월남쌈 원형 라이스페이퍼",
+        "url": "https://link.coupang.com/a/jUpBDH8w5k",
+        "thumb": "./images/menus/buy/2435235.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_48c9b59224",
@@ -1936,11 +2139,24 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "달군 팬에 훈제오리를 올려 볶듯이 굽고",
       "기름이 나오면 부추를 올려 숨이 죽을 정도만 익힙니다"
-    ]
+    ],
+    "ingredients": [
+      "훈제오리",
+      "부추"
+    ],
+    "buy": [
+      {
+        "label": "훈제오리",
+        "name": "다향 훈제오리 슬라이스",
+        "url": "https://link.coupang.com/a/jUpBDSIgkS",
+        "thumb": "./images/menus/buy/8830227272.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_ce456bd9e4",
@@ -1964,11 +2180,25 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "오돌뼈는 팬에 볶아 데우고 주먹밥을 곁들입니다",
       "어묵꼬치는 주전자(포트)에 국물과 함께 넣어 끓입니다"
-    ]
+    ],
+    "ingredients": [
+      "오돌뼈",
+      "주먹밥",
+      "어묵꼬치"
+    ],
+    "buy": [
+      {
+        "label": "어묵꼬치",
+        "name": "고래사어묵 가정용 꼬치어묵",
+        "url": "https://link.coupang.com/a/jUpzclbAVo",
+        "thumb": "./images/menus/buy/5694524538.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_ce39f2de0a",
@@ -1992,12 +2222,31 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "화로대에 팬을 올리고 닭날개를 펼쳐 올립니다",
       "뒤집어 가며 속까지 익히고",
       "마지막에 양꼬치 시즈닝을 뿌립니다"
-    ]
+    ],
+    "ingredients": [
+      "닭날개",
+      "양꼬치 시즈닝"
+    ],
+    "buy": [
+      {
+        "label": "닭날개",
+        "name": "하림 자연실록 무항생제 인증 닭윙 아랫날개 (냉장)",
+        "url": "https://link.coupang.com/a/jaqDeFZOMu",
+        "thumb": "./images/products/a50f4969a308.jpg"
+      },
+      {
+        "label": "시즈닝",
+        "name": "곰곰 양꼬치 시즈닝",
+        "url": "https://link.coupang.com/a/ijiZZuZV6W",
+        "thumb": "./images/products/58df806a8d3c.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_28f1447acc",
@@ -2020,12 +2269,34 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "패티를 굽고 치즈를 올려 녹입니다",
       "빵에 양상추, 양파, 패티를 차곡차곡 쌓고",
       "꼬치로 고정하면 먹기 편합니다"
-    ]
+    ],
+    "ingredients": [
+      "햄버거 빵",
+      "패티",
+      "치즈",
+      "양상추",
+      "양파"
+    ],
+    "buy": [
+      {
+        "label": "패티",
+        "name": "더 와규 소고기 패티",
+        "url": "https://link.coupang.com/a/jUpBDYb0ge",
+        "thumb": "./images/menus/buy/8252139138.jpg"
+      },
+      {
+        "label": "햄버거 빵",
+        "name": "삼립 브리오쉬번",
+        "url": "https://link.coupang.com/a/jUpBD3H2Ye",
+        "thumb": "./images/menus/buy/9057331657.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_7835b3699d",
@@ -2050,12 +2321,32 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "밥에 고추다짐이를 넣어 섞고",
       "김 위에 얇게 펼쳐 돌돌 말아",
       "한입 크기로 썹니다"
-    ]
+    ],
+    "ingredients": [
+      "밥",
+      "멸치 고추다짐이",
+      "김"
+    ],
+    "buy": [
+      {
+        "label": "고추다짐이",
+        "name": "단디잇 매콤찬 고추다짐이",
+        "url": "https://link.coupang.com/a/hraNX5dn4K",
+        "thumb": "./images/products/3ccafd04b7c1.jpg"
+      },
+      {
+        "label": "김",
+        "name": "만전김 두번 구운 김밥용 김",
+        "url": "https://link.coupang.com/a/jUpBD8UFBk",
+        "thumb": "./images/menus/buy/8636290571.jpg"
+      }
+    ],
+    "buy_note": "제가 쓰거나 소개한 제품에, 나머지는 같은 종류로 골라 넣었습니다."
   },
   {
     "id": "menu_f2ba890537",
@@ -2075,12 +2366,25 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "손질한 꽃게에 마요네즈를 올리고",
       "숯불 석쇠에 올려",
       "껍데기가 붉어질 때까지 굽습니다"
-    ]
+    ],
+    "ingredients": [
+      "꽃게",
+      "마요네즈"
+    ],
+    "buy": [
+      {
+        "label": "꽃게",
+        "name": "바다미식회 국내산 손질꽃게",
+        "url": "https://link.coupang.com/a/jUpBEeznlQ",
+        "thumb": "./images/menus/buy/7216950686.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_096cb0f43b",
@@ -2103,13 +2407,26 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "석쇠에 올려 겉만 노릇하게 굽고",
       "먹기 좋게 썬 뒤",
       "토치로 한 번 더 구워 불맛을 입힙니다",
       "소스에 찍어 먹습니다"
-    ]
+    ],
+    "ingredients": [
+      "대왕 갑오징어",
+      "찍어 먹는 소스"
+    ],
+    "buy": [
+      {
+        "label": "갑오징어",
+        "name": "대왕 손질 갑오징어",
+        "url": "https://naver.me/56XT3QaX",
+        "thumb": "./images/products/c9408e751bad.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_cc20223ce3",
@@ -2133,11 +2450,24 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "남은 전과 명절 음식을 챙겨 가서",
       "팬에 올려 따뜻하게 데워 먹습니다"
-    ]
+    ],
+    "ingredients": [
+      "남은 전",
+      "명절 음식"
+    ],
+    "buy": [
+      {
+        "label": "모듬전",
+        "name": "사옹원 명품 모듬전",
+        "url": "https://link.coupang.com/a/jUpBEiUIKW",
+        "thumb": "./images/menus/buy/9374598879.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_928908d261",
@@ -2162,14 +2492,28 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "video": "./images/menus/toriya1-2/v.mp4",
     "video_note": "굽는 장면 · 소리 없음",
     "how": [
       "양념된 고기를 달군 팬에 올려 굽고",
       "얇게 썬 양배추를 곁들입니다",
       "유즈코쇼를 찍어 먹어도 잘 어울립니다"
-    ]
+    ],
+    "ingredients": [
+      "토리야 쇼가야키",
+      "양배추",
+      "유즈코쇼"
+    ],
+    "buy": [
+      {
+        "label": "쇼가야키",
+        "name": "[토리야] 쇼가야끼",
+        "url": "https://naver.me/xD8wDZ6K",
+        "thumb": "./images/products/b0f0d1cdda56.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_9f1579b5dc",
@@ -2211,11 +2555,32 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "빵에 그릭요거트를 바르고",
       "루꼴라, 무화과, 리코타 치즈 순으로 올립니다"
-    ]
+    ],
+    "buy": [
+      {
+        "label": "리코타 치즈",
+        "name": "덴마크 리코타 치즈",
+        "url": "https://link.coupang.com/a/jUpBEphyQ8",
+        "thumb": "./images/menus/buy/7558418551.jpg"
+      },
+      {
+        "label": "루꼴라",
+        "name": "국내산 와일드 루꼴라",
+        "url": "https://link.coupang.com/a/jUpBEsuZzM",
+        "thumb": "./images/menus/buy/6308597882.jpg"
+      },
+      {
+        "label": "그릭요거트",
+        "name": "셀렉더요그 그릭요거트 오리지널, 500g, 2개",
+        "url": "https://link.coupang.com/a/jTxJ7qJ17A",
+        "thumb": "./images/menus/tree/buy-yogurt.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_0159df7547",
@@ -2244,11 +2609,20 @@
     ],
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "아구꼬리살에 양파와 버섯을 넣고",
       "매콤한 양념으로 볶습니다"
-    ]
+    ],
+    "buy": [
+      {
+        "label": "아귀 꼬리",
+        "name": "아귀 꼬리 불고기",
+        "url": "https://link.coupang.com/a/gmcDlwE2OO",
+        "thumb": "./images/products/aeccd4f03b18.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_638a5e2972",
@@ -2271,12 +2645,31 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "팬 가장자리에 대패삼겹을 둘러 굽고",
       "가운데에 양념 쭈꾸미를 넣어 볶습니다",
       "고기와 쭈꾸미를 같이 집어 먹습니다"
-    ]
+    ],
+    "ingredients": [
+      "양념 쭈꾸미",
+      "대패삼겹살"
+    ],
+    "buy": [
+      {
+        "label": "쭈꾸미",
+        "name": "하남쭈꾸미 보통 매운맛",
+        "url": "https://link.coupang.com/a/jUpBEAqumO",
+        "thumb": "./images/menus/buy/7250917956.jpg"
+      },
+      {
+        "label": "대패삼겹살",
+        "name": "곰곰 돌돌말이 무연골 대패 삼겹살",
+        "url": "https://link.coupang.com/a/jUpBDwhW3M",
+        "thumb": "./images/menus/buy/9069279280.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_246b1d2fbf",
@@ -2298,12 +2691,31 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "납작만두를 팬에 노릇하게 굽고",
       "접시에 둘러 담은 뒤 가운데에 무침회를 올립니다",
       "만두에 무침회를 싸서 먹습니다"
-    ]
+    ],
+    "ingredients": [
+      "무침회",
+      "납작만두"
+    ],
+    "buy": [
+      {
+        "label": "무침회",
+        "name": "의성무침회 반고개 오징어무침회",
+        "url": "https://link.coupang.com/a/jUpBEIAhHw",
+        "thumb": "./images/menus/buy/7816349009.jpg"
+      },
+      {
+        "label": "납작만두",
+        "name": "성경순만두 대구 전통 납작만두",
+        "url": "https://link.coupang.com/a/jUpBEEueDQ",
+        "thumb": "./images/menus/buy/6645018620.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_398b71fa68",
@@ -2392,6 +2804,13 @@
       "감자는 가늘게 채 썰고 오징어는 얇게 썹니다",
       "전분과 소금을 넣어 섞고",
       "기름을 넉넉히 두른 팬에 얇게 펴서 노릇하게 부칩니다"
+    ],
+    "ingredients": [
+      "감자",
+      "오징어",
+      "전분",
+      "소금",
+      "식용유"
     ]
   },
   {
@@ -2419,6 +2838,9 @@
     "how": [
       "포장해 온 것을 냄비에 담고",
       "끓이기만 하면 끝"
+    ],
+    "ingredients": [
+      "포장해 온 조돌탕"
     ]
   },
   {
@@ -2447,6 +2869,11 @@
       "불닭볶음면을 삶아 찬물에 헹구고",
       "불닭소스에 먼저 비빈 뒤",
       "차가운 냉면 육수를 붓고 오이 같은 고명을 올립니다"
+    ],
+    "ingredients": [
+      "불닭볶음면",
+      "냉면 육수",
+      "오이"
     ]
   },
   {
@@ -2475,6 +2902,10 @@
     "how": [
       "숯불 그릴에 염통꼬치를 올려 돌려 가며 굽고",
       "양념 소스에 푹 찍어 먹습니다"
+    ],
+    "ingredients": [
+      "염통꼬치",
+      "양념 소스"
     ]
   },
   {
@@ -2498,12 +2929,34 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "방울토마토를 올리브유에 뭉근하게 익혀 콩피를 만들고 (집에서 미리 만들어 가면 편합니다)",
       "빵 위에 부라타치즈와 루꼴라를 올리고",
       "토마토 콩피를 얹습니다"
-    ]
+    ],
+    "ingredients": [
+      "방울토마토",
+      "올리브유",
+      "빵",
+      "부라타치즈",
+      "루꼴라"
+    ],
+    "buy": [
+      {
+        "label": "방울토마토",
+        "name": "스윗토 스테비아 대추방울토마토",
+        "url": "https://link.coupang.com/a/jUpBEU9cRw",
+        "thumb": "./images/menus/buy/4744789493.jpg"
+      },
+      {
+        "label": "루꼴라",
+        "name": "국내산 와일드 루꼴라",
+        "url": "https://link.coupang.com/a/jUpBEsuZzM",
+        "thumb": "./images/menus/buy/6308597882.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_d2686bdaa3",
@@ -2526,12 +2979,33 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "냄비에 알배추와 팽이버섯을 듬뿍 넣고",
       "미리 준비한 아롱사태 수육을 위에 올려 끓입니다",
       "병천순대를 곁들입니다"
-    ]
+    ],
+    "ingredients": [
+      "아롱사태 수육",
+      "알배추",
+      "팽이버섯",
+      "병천순대"
+    ],
+    "buy": [
+      {
+        "label": "아롱사태 수육",
+        "name": "[한식곳간] 아롱사태 수육전",
+        "url": "https://lounge.kurly.com/link/AqHZ-WVJr",
+        "thumb": "./images/products/accf19fdbdd9.jpg"
+      },
+      {
+        "label": "병천순대",
+        "name": "[병천아우내] 순대 4종",
+        "url": "https://lounge.kurly.com/link/BYvE-pAEb",
+        "thumb": "./images/products/cf9431dd7605.jpg"
+      }
+    ],
+    "buy_note": ""
   },
   {
     "id": "menu_8ec23ae0aa",
@@ -2559,6 +3033,11 @@
       "석쇠에 기름을 살짝 바르고",
       "고등어·옥돔·박대를 올려",
       "숯불에 노릇하게 굽습니다"
+    ],
+    "ingredients": [
+      "고등어",
+      "옥돔",
+      "박대"
     ]
   },
   {
@@ -2588,6 +3067,13 @@
       "식빵에 스팸, 치즈, 양배추를 넣고",
       "핫샌드메이커에 넣어 약불에서 천천히 눌러 굽습니다",
       "수프를 데워 같이 먹습니다"
+    ],
+    "ingredients": [
+      "식빵",
+      "스팸",
+      "치즈",
+      "양배추",
+      "수프"
     ]
   },
   {
@@ -2617,12 +3103,21 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "양갈비에 소금을 뿌리고",
       "화롯대 직화로 앞뒤를 굽습니다",
       "로즈마리와 양파를 곁들입니다"
-    ]
+    ],
+    "buy": [
+      {
+        "label": "양갈비",
+        "name": "고메프리미엄 호주산 램 숄더랙",
+        "url": "https://link.coupang.com/a/jUpBEODHIO",
+        "thumb": "./images/menus/buy/4523044072.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_4e4de95648",
@@ -2700,7 +3195,16 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z"
+    "updated_at": "2026-12-30T16:30:59.301Z",
+    "buy": [
+      {
+        "label": "견과류",
+        "name": "다맘 오리지널 믹스넛",
+        "url": "https://link.coupang.com/a/jTzbh5mnpA",
+        "thumb": "./images/menus/brie/buy-nuts.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_397280cd8f",
@@ -2795,13 +3299,28 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
+    "updated_at": "2026-12-30T16:30:59.301Z",
     "how": [
       "팬에 양파와 베이컨을 볶고",
       "토마토소스를 넣어 끓이다가",
       "달걀을 깨 넣고 치즈를 올려 약불로 익힙니다",
       "빵을 찍어 먹습니다"
-    ]
+    ],
+    "buy": [
+      {
+        "label": "보코치니",
+        "name": "상하치즈 후레쉬 모짜렐라 보코치니",
+        "url": "https://link.coupang.com/a/jUpzcpOxsy",
+        "thumb": "./images/menus/buy/8340154447.jpg"
+      },
+      {
+        "label": "베이컨",
+        "name": "곰곰 담백한 베이컨",
+        "url": "https://link.coupang.com/a/jTxL1MT4Ls",
+        "thumb": "./images/menus/tree/buy-bacon.jpg"
+      }
+    ],
+    "buy_note": "제가 쓴 것과 같은 제품은 아니고, 같은 종류로 고른 것입니다."
   },
   {
     "id": "menu_5ae1773246",

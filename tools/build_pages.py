@@ -929,6 +929,18 @@ def menu_detail(m, name, h):
     return out
 
 
+def buy_notice(cards):
+    """구매 카드 밑 제휴 안내 — 쿠팡은 정해진 문장 그대로, 네이버·컬리 링크가 섞이면 같이 적는다(261231)."""
+    urls = [c['url'] for c in cards]
+    out = []
+    if any('coupang.com' in u for u in urls):
+        out.append('이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.')
+    other = [n for k, n in (('naver.me', '네이버'), ('kurly.com', '컬리')) if any(k in u for u in urls)]
+    if other:
+        out.append(f'{"·".join(other)} 링크도 제휴 링크로, 구매하시면 일정액의 수수료를 제공받을 수 있습니다.')
+    return '<br>'.join(out)
+
+
 def menu_page(m, slug, menus, slugs, ep_pages):
     """data/menus.json 한 건 → 페이지. 글은 데이터에 적힌 것만 쓴다(재료 양·순서를 지어 넣지 않기).
     parts가 있으면 여러 음식을 이름 하나로 묶은 메뉴(261231) — 음식마다 한 칸씩 이어서 보여 준다."""
@@ -973,7 +985,7 @@ def menu_page(m, slug, menus, slugs, ep_pages):
             f'<li><a href="{e(b["url"])}" rel="noopener sponsored" target="_blank"><img src="{e(abs_img(b["thumb"]))}" alt="{e(b["name"])}" loading="lazy">'
             f'<span class="k">{e(b["label"])}</span><span class="n">{e(b["name"])}</span></a></li>' for b in m['buy']) + '</ul>'
             + '<p class="fine">' + (e(m["buy_note"]) + '<br>' if m.get('buy_note') else '')
-            + '이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>')
+            + buy_notice(m['buy']) + '</p>')
     rest = [x for x in menus if x['id'] != m['id']]
     # 무작위 3개 한 줄. 페이지에는 메뉴마다 정해진 3개를 넣어 두고(빌드마다 안 바뀌게), 열 때마다 스크립트가 새로 뽑아 바꾼다.
     import random as _r
