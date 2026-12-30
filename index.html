@@ -1055,11 +1055,11 @@ html.is-pc .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3
 html.is-pc .hero h1 em{font-style:normal;position:relative;white-space:nowrap}
 html.is-pc .hero h1 em::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.06em;height:.34em;background:var(--stamp);z-index:-1}
 html.is-pc .hero p{margin-top:18px;max-width:44ch;color:#4C524D;font-size:clamp(14px,1.6vw,16px)}
-html.is-pc .menu{display:grid;gap:clamp(10px,1.4vw,16px);grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(0,auto)}
+html.is-pc .menu{display:grid;gap:clamp(10px,1.4vw,16px);grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(0,auto)}
 html.is-pc .mcard{position:relative;overflow:hidden;border-radius:5px;background:#FBFBF9;display:block;isolation:isolate;
   border:1px solid var(--line)}
-html.is-pc .mcard.lg{grid-column:span 3;aspect-ratio:16/10}
-html.is-pc .mcard.sm{grid-column:span 2;aspect-ratio:4/3}
+html.is-pc .mcard.lg{grid-column:span 6;aspect-ratio:16/10}
+html.is-pc .mcard.sm{grid-column:span 3;aspect-ratio:4/3}
 html.is-pc .mcard .bg{position:absolute;inset:0;z-index:-2}
 html.is-pc .mcard .bg img{position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center top;
@@ -1324,6 +1324,7 @@ html.is-pc .foot-bot .sp{margin-left:0;width:100%}
 @media (max-width:900px){
 html.is-pc .pc-grid,html.is-pc .pc-grid.five{grid-template-columns:repeat(3,1fr)}
 html.is-pc .sgrid{grid-template-columns:repeat(2,1fr)}
+html.is-pc .mcard.sm{grid-column:span 6}
 
 }
 @media (max-width:620px){
@@ -1338,7 +1339,6 @@ html.is-pc .mcard.lg{grid-column:span 6;aspect-ratio:16/10}
 html.is-pc .mcard.sm{grid-column:span 3;aspect-ratio:4/3}
 html.is-pc .mcard h2{font-size:15px}
 html.is-pc .mcard .n{font-size:12.5px}
-html.is-pc .mcard.intro{grid-column:span 6;aspect-ratio:2.6/1}
 html.is-pc .mcard .bg .on{opacity:1}
 html.is-pc .mcard .bg .off{opacity:0}
 html.is-pc .hero .prof .pic .on{opacity:1}
@@ -1435,8 +1435,8 @@ async function loadData() {
     <button class="tab-btn active" data-tab="t1" id="tab-btn-1"></button>
     <button class="tab-btn" data-tab="t2" id="tab-btn-2"></button>
     <button class="tab-btn" data-tab="t4" id="tab-btn-4"></button>
-    <button class="tab-btn" data-tab="t3" id="tab-btn-3"></button>
     <button class="tab-btn" data-tab="t6" id="tab-btn-6">캠핑요리</button>
+    <button class="tab-btn" data-tab="t3" id="tab-btn-3"></button>
     <button class="tab-btn" data-tab="t5" id="tab-btn-5" style="display:none"></button>
   </nav>
 
@@ -3268,8 +3268,8 @@ if(document.documentElement.classList.contains('is-mo')) init();
       <a class="tab" href="#stories">영상모음</a>
       <a class="tab" href="#camps">다녀온 캠핑장</a>
       <a class="tab" href="#gear">캠핑용품</a>
-      <a class="tab" href="#food">먹거리</a>
       <a class="tab" href="#menus">캠핑요리</a>
+      <a class="tab" href="#food">추천 먹거리</a>
       <a class="tab alt" href="./collab.html" data-track-target="협업 문의">소개 · 협업</a>
     </div>
   </div>
@@ -3347,7 +3347,7 @@ if(document.documentElement.classList.contains('is-mo')) init();
   <section id="v-food" class="view">
     <div class="head">
       <div>
-        <h2>먹거리 <span class="sd">캠핑 가서 먹어 본 음식입니다. 다시 살 만했던 것만 올립니다.</span></h2>
+        <h2>추천 먹거리 <span class="sd">캠핑 가서 먹어 본 음식입니다. 다시 살 만했던 것만 올립니다.</span></h2>
       </div>
       <span class="count" id="food-count"></span>
     </div>
@@ -3398,7 +3398,8 @@ if(document.documentElement.classList.contains('is-mo')) init();
         <dl class="foot-col">
           <dt>PICK</dt>
           <a href="#gear">캠핑용품</a>
-          <a href="#food">먹거리</a>
+          <a href="#menus">캠핑요리</a>
+          <a href="#food">추천 먹거리</a>
         </dl>
         <dl class="foot-col">
           <dt>CONTACT</dt>
@@ -3553,8 +3554,10 @@ function renderMenu(){
      img:M+'camps.jpg',   color:M+'camps-color.jpg'},
     {cls:'sm',href:'#gear',   title:'캠핑용품',     n:nGear?nGear+'개':'',
      img:M+'gear.jpg',    color:M+'gear-color.jpg'},
-    {cls:'sm',href:'#food',   title:'먹거리',     n:nFood?nFood+'개':'',
+    {cls:'sm',href:'#menus',  title:'캠핑요리',    n:window.MENU_N?window.MENU_N+'가지':' ',
      img:M+'food.jpg',    color:M+'food-color.jpg'},
+    {cls:'sm',href:'#food',   title:'추천 먹거리',  n:nFood?nFood+'개':'',
+     img:M+'goods.jpg',   color:M+'goods-color.jpg'},
     {cls:'sm intro',href:'./collab.html',title:'소개 · 협업', n:'',
      img:'', desc:'캠핑장, 장비, 음식, 촬영 장비 협업을 받고 있습니다.'}
   ];
@@ -4351,6 +4354,7 @@ html.is-pc .mn-card:hover .mn-play,html.is-pc .mn-card:focus-visible .mn-play{op
       });
     });
     var c=document.getElementById('menu-count');if(c)c.textContent=list.length+'가지';
+    window.MENU_N=list.length;var h=document.querySelector('#menu a[href="#menus"] .n');if(h)h.textContent=list.length+'가지'; /* PC 첫 화면 캠핑요리 카드 */
   }).catch(function(){});
 })();
 </script>
