@@ -363,7 +363,7 @@ def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_
 <div class="top"><a href="{SITE}{(back or ("", "/"))[1]}">← {(back or (BRAND,))[0]}</a><a class="ig" href="{IG}" rel="noopener" target="_blank">@kyd_zm</a></div>
 {body}
 <div class="foot">
-<a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/foods/">먹거리</a><a href="{SITE}/menus/">캠핑요리</a><a href="{SITE}/series/">시리즈</a>
+<a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/menus/">캠핑요리</a><a href="{SITE}/foods/">추천 먹거리</a><a href="{SITE}/series/">시리즈</a>
 <p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>
@@ -652,7 +652,7 @@ GEAR_SPECS = None
 def product_page(p, slug, kind, cat_label, siblings, slugs):
     name = p['name']
     is_gear = kind == 'gear'
-    section_name = '캠핑용품' if is_gear else '먹거리'
+    section_name = '캠핑용품' if is_gear else '추천 먹거리'
     if is_gear:
         lead = f"공대남자가 캠핑에서 실제로 쓰는 {cat_label} 장비, {name}입니다."
         desc = f"{name} — 5년차 부부캠퍼 공대남자가 실제로 챙겨 다니는 {cat_label} 캠핑용품."
@@ -701,7 +701,7 @@ def product_page(p, slug, kind, cat_label, siblings, slugs):
         body.append(f'<h2>관련 영상</h2><p><a href="{e(clean_ig(p["video"]))}" rel="nofollow noopener" target="_blank">인스타그램에서 보기</a></p>')
     sib = [x for x in siblings if x['id'] != p['id']][:12]
     if sib:
-        head = f'{cat_label} 다른 용품' if is_gear else '다른 먹거리'
+        head = f'{cat_label} 다른 용품' if is_gear else '다른 추천 먹거리'
         body.append(f'<h2>{e(head)}</h2><ul class="cols">' + ''.join(
             f'<li><a href="{url_of(hub, slugs[x["id"]])}">{e(x["name"])}</a></li>' for x in sib) + '</ul>')
 
@@ -1157,9 +1157,9 @@ def main():
         lead=f'공대남자가 지금 실제로 챙겨 다니는 캠핑용품 {len(items)}개입니다. 분류별로 정리했습니다.',
         groups=[(cat_label[k], by_cat[k]) for k in keys], redirect='/#items', slugs=gs))
     write('foods/index.html', hub_page(
-        hub='foods', title='캠핑 먹거리 전체 목록', h1='먹거리',
+        hub='foods', title='캠핑 먹거리 전체 목록', h1='추천 먹거리',
         lead=f'캠핑 가서 먹어 본 음식 중 다시 살 만했던 {len(foods)}가지입니다.',
-        groups=[('먹거리', foods)], redirect='/#foods', slugs=fs))
+        groups=[('추천 먹거리', foods)], redirect='/#foods', slugs=fs))
     write('series/index.html', hub_page(
         hub='series', title='캠핑 시리즈 전체 목록', h1='시리즈',
         lead=f'공대남자가 주제별로 모은 캠핑 시리즈 {len(series)}개입니다.',
@@ -1173,7 +1173,7 @@ def main():
            f'<script>document.getElementById("prerender").remove()</script>'
            f'<h2><a href="{SITE}/camps/">다녀온 캠핑장 {len(camps)}곳</a></h2><p>{links("camps", camps, cs)}</p>'
            f'<h2><a href="{SITE}/gear/">캠핑용품 {len(items)}개</a></h2><p>{links("gear", items, gs)}</p>'
-           f'<h2><a href="{SITE}/foods/">먹거리 {len(foods)}가지</a></h2><p>{links("foods", foods, fs)}</p>'
+           f'<h2><a href="{SITE}/foods/">추천 먹거리 {len(foods)}가지</a></h2><p>{links("foods", foods, fs)}</p>'
            + (f'<h2><a href="{SITE}/menus/">캠핑요리 {len(menus)}가지</a></h2><p>{links("menus", menus, ms)}</p>' if menus else '')
            + f'<h2><a href="{SITE}/series/">시리즈 {len(series)}개</a></h2><p>{links("series", series, ss)}</p>'
            f'</section>\n{MARK_END}')
