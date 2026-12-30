@@ -294,7 +294,7 @@ dt{font-weight:600}
 .buy a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .buy img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
 .buy .k{display:inline-block;margin:6px 6px 2px;padding:0 6px;border-radius:999px;background:var(--stamp);font-size:11px;font-weight:700}
-.buy .n{padding:0 7px 8px;font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.buy .n{margin:0 7px 8px;font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fine{font-size:12px;color:var(--stone);margin-top:10px}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
