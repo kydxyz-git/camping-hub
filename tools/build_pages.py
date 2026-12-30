@@ -296,6 +296,17 @@ dt{font-weight:600}
 .buy .k{display:inline-block;margin:6px 6px 2px;padding:0 6px;border-radius:999px;background:var(--stamp);font-size:11px;font-weight:700}
 .buy .n{margin:0 7px 8px;font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fine{font-size:12px;color:var(--stone);margin-top:10px}
+.jump a{color:inherit;text-decoration:none}
+.mpart{scroll-margin-top:70px}
+.mpart h2 .badge{font-size:11px;padding:3px 9px;vertical-align:middle;letter-spacing:0}
+.mpart h3{font-size:16px;font-weight:800;margin:26px 0 10px}
+.mlab{font-size:14px;font-weight:800;color:#2F6B4F;margin:16px 0 4px}
+.used{margin:0;font-size:15px}
+.used dt{font-weight:800;margin:0}
+.used dd{margin:0;color:#46544B}
+.froms{list-style:none;padding:0;font-size:15px}
+.froms li{margin:8px 0}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -873,9 +884,54 @@ def menu_card(m, slugs):
             f'</span><b>{e(m["name"])}</b></a>')
 
 
+def menu_media(m, name):
+    """영상이 있으면 영상, 없으면 대표 사진 한 장."""
+    photo = m.get('photo') or m.get('thumb')
+    if m.get('video'):
+        cap = f'<figcaption>{e(m["video_note"])}</figcaption>' if m.get('video_note') else ''
+        ratio = f' style="aspect-ratio:{e(m["video_ratio"])}"' if m.get('video_ratio') else ''
+        return (f'<figure class="hero v"><video{ratio} src="{e(abs_img(m["video"]))}" poster="{e(abs_img(photo))}" autoplay muted loop playsinline '
+                f'preload="metadata"></video>{cap}</figure>')
+    return f'<figure class="hero v"><img src="{e(abs_img(photo))}" alt="{e(name)}"></figure>' if photo else ''
+
+
+def menu_detail(m, name, h):
+    """재료 → 순서 → 사진 → 먹어 보니. h = 제목 크기(한 메뉴 h2, 묶은 메뉴 안에서는 h3)."""
+    H = lambda t: f'<{h}>{e(t)}</{h}>'
+    fine = '<p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p>'
+    ol = lambda ls: '<ol class="rcp">' + ''.join(f'<li>{e(x)}</li>' for x in ls) + '</ol>'
+    out = []
+    if m.get('ingredients') and h == 'h2':
+        out.append(H('들어간 것') + '<ul class="chips">' + ''.join(f'<li>{e(x)}</li>' for x in m['ingredients']) + '</ul>')
+    if m.get('steps'):
+        out.append(H('만드는 순서') + '<ol class="steps">' + ''.join(
+            f'<li><img src="{e(abs_img(s["img"]))}" alt="{e(name)} 만드는 순서 {i}: {e(s["text"])}" loading="lazy"><p><i>{i}</i>{e(s["text"])}</p></li>'
+            for i, s in enumerate(m['steps'], 1)) + '</ol>')
+    if m.get('how_groups'):
+        out.append(H('대략 만드는 순서') + ''.join(f'<p class="mlab">{e(g["t"])}</p>' + ol(g['lines']) for g in m['how_groups']) + fine)
+    elif m.get('how') and not m.get('steps'):
+        out.append(H('대략 만드는 순서') + ol(m['how']) + fine)
+    rc = m.get('recipe') or {}
+    if rc.get('lines'):
+        out.append(H(rc.get('title') or '만드는 법') + ol(rc['lines']))
+    photo = m.get('photo') or m.get('thumb')
+    shots = ([photo] if (photo and m.get('video')) else []) + list(m.get('photos') or [])
+    if shots:
+        out.append(H('완성 사진' if (m.get('video') or m.get('steps')) else '사진 더 보기') + '<div class="shots">' + ''.join(
+            f'<img src="{e(abs_img(p))}" alt="{e(name)}" loading="lazy">' for p in shots) + '</div>')
+    if m.get('notes'):
+        many = len(m['notes']) > 1
+        out.append(H('먹어 보니') + ''.join((f'<p class="mlab">{e(n["t"])}</p>' if many else '') + ''.join(f'<p>{e(x)}</p>' for x in n['lines'])
+                                          for n in m['notes']))
+    elif (m.get('story') or '').strip():
+        out.append(H('먹어 보니') + ''.join(f'<p>{e(p)}</p>' for p in m['story'].split('\n') if p.strip()))
+    return out
+
+
 def menu_page(m, slug, menus, slugs, ep_pages):
-    """data/menus.json 한 건 → 페이지. 글은 데이터에 적힌 것만 쓴다(재료 양·순서를 지어 넣지 않기)."""
-    name = m['name']
+    """data/menus.json 한 건 → 페이지. 글은 데이터에 적힌 것만 쓴다(재료 양·순서를 지어 넣지 않기).
+    parts가 있으면 여러 음식을 이름 하나로 묶은 메뉴(261231) — 음식마다 한 칸씩 이어서 보여 준다."""
+    name, parts = m['name'], m.get('parts') or []
     lead = (m.get('lead') or '').strip() or f"캠핑 가서 직접 만들어 먹은 {name}입니다."
     desc = f"{name} — 5년차 부부캠퍼 공대남자가 캠핑 가서 직접 만들어 먹은 메뉴. {lead}"[:150]
     canonical = url_of('menus', slug)
@@ -885,33 +941,26 @@ def menu_page(m, slug, menus, slugs, ep_pages):
     body.append(f'<div class="badges">{"".join(badges)}</div>')
     body.append(f'<p class="lead">{e(lead)}</p>')
     photo = m.get('photo') or m.get('thumb')
-    if m.get('video'):
-        cap = f'<figcaption>{e(m["video_note"])}</figcaption>' if m.get('video_note') else ''
-        ratio = f' style="aspect-ratio:{e(m["video_ratio"])}"' if m.get('video_ratio') else ''
-        body.append(f'<figure class="hero v"><video{ratio} src="{e(abs_img(m["video"]))}" poster="{e(abs_img(photo))}" autoplay muted loop playsinline '
-                    f'preload="metadata"></video>{cap}</figure>')
-    elif photo:
-        body.append(f'<figure class="hero v"><img src="{e(abs_img(photo))}" alt="{e(name)}"></figure>')
-    if m.get('ingredients'):
-        body.append('<h2>들어간 것</h2><ul class="chips">' + ''.join(f'<li>{e(x)}</li>' for x in m['ingredients']) + '</ul>')
-    if m.get('steps'):
-        body.append('<h2>만드는 순서</h2><ol class="steps">' + ''.join(
-            f'<li><img src="{e(abs_img(s["img"]))}" alt="{e(name)} 만드는 순서 {i}: {e(s["text"])}" loading="lazy"><p><i>{i}</i>{e(s["text"])}</p></li>'
-            for i, s in enumerate(m['steps'], 1)) + '</ol>')
-    if m.get('how') and not m.get('steps'):
-        body.append('<h2>대략 만드는 순서</h2><ol class="rcp">' + ''.join(f'<li>{e(x)}</li>' for x in m['how']) + '</ol>'
-                    '<p class="fine">사진과 일반적인 방법을 참고해 대략 적은 순서입니다.</p>')
-    rc = m.get('recipe') or {}
-    if rc.get('lines'):
-        body.append(f'<h2>{e(rc.get("title") or "만드는 법")}</h2><ol class="rcp">' + ''.join(f'<li>{e(x)}</li>' for x in rc['lines']) + '</ol>')
-    shots = ([photo] if (photo and m.get('video')) else []) + list(m.get('photos') or [])
-    if shots:
-        body.append(f'<h2>{"완성 사진" if (m.get("video") or m.get("steps")) else "사진 더 보기"}</h2><div class="shots">' + ''.join(
-            f'<img src="{e(abs_img(p))}" alt="{e(name)}" loading="lazy">' for p in shots) + '</div>')
-    if (m.get('story') or '').strip():
-        body.append('<h2>먹어 보니</h2>' + ''.join(f'<p>{e(p)}</p>' for p in m['story'].split('\n') if p.strip()))
-    src = m.get('from') or {}
-    if src.get('url'):
+    if parts:
+        body.append('<ul class="chips jump">' + ''.join(f'<li><a href="#m{i}">{e(p["name"])}</a></li>' for i, p in enumerate(parts, 1)) + '</ul>')
+        for i, p in enumerate(parts, 1):
+            ad = ' <span class="badge" style="background:#15181A">협찬</span>' if p.get('ad') else ''
+            body.append(f'<section class="mpart" id="m{i}"><h2>{e(p["name"])}{ad}</h2>'
+                        + (f'<p class="lead">{e(p["lead"])}</p>' if p.get('lead') else '') + menu_media(p, p['name'])
+                        + ''.join(menu_detail(p, p['name'], 'h3')) + '</section>')
+    else:
+        body.append(menu_media(m, name))
+        body += menu_detail(m, name, 'h2')
+    if m.get('used'):
+        body.append('<h2>사용한 재료</h2><dl class="used">' + ''.join(
+            f'<dt>{e(u["label"])}</dt><dd>{e(", ".join(u["items"]))}</dd>' for u in m['used']) + '</dl>')
+    srcs, seen = [], set()
+    for s in ([f for p in parts for f in (p.get('froms') or [])] or m.get('froms') or [m.get('from') or {}]):
+        if s.get('url') and clean_ig(s['url']) not in seen:
+            seen.add(clean_ig(s['url']))
+            srcs.append(s)
+    if len(srcs) == 1:
+        src = srcs[0]
         inner = ep_pages.get(clean_ig(src['url']))
         body.append('<h2>이 메뉴가 나온 편</h2>')
         if inner:
@@ -919,6 +968,10 @@ def menu_page(m, slug, menus, slugs, ep_pages):
         elif src.get('title'):
             body.append(f'<p>{e(src["title"])}</p>')
         body.append(f'<a class="go" href="{e(clean_ig(src["url"]))}" rel="noopener" target="_blank">인스타그램에서 전체 보기</a>')
+    elif srcs:
+        body.append('<h2>이 메뉴가 나온 편</h2><ul class="froms">' + ''.join(
+            f'<li><a href="{e(clean_ig(s["url"]))}" rel="noopener" target="_blank">{e(s.get("title") or "인스타그램에서 보기")}</a>'
+            + (f' <b>{e(s["ad"])}</b>' if s.get('ad') else '') + '</li>' for s in srcs) + '</ul>')
     if m.get('buy'):
         body.append('<h2>사용한 재료 구경하기</h2><ul class="buy">' + ''.join(
             f'<li><a href="{e(b["url"])}" rel="noopener sponsored" target="_blank"><img src="{e(abs_img(b["thumb"]))}" alt="{e(b["name"])}" loading="lazy">'
@@ -926,7 +979,6 @@ def menu_page(m, slug, menus, slugs, ep_pages):
             + '<p class="fine">' + (e(m["buy_note"]) + '<br>' if m.get('buy_note') else '')
             + '이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>')
     rest = [x for x in menus if x['id'] != m['id']]
-    same = lambda x: (x.get('from') or {}).get('ep_id') == (m.get('from') or {}).get('ep_id')
     # 무작위 3개 한 줄. 페이지에는 메뉴마다 정해진 3개를 넣어 두고(빌드마다 안 바뀌게), 열 때마다 스크립트가 새로 뽑아 바꾼다.
     import random as _r
     sib = _r.Random(m['id']).sample(rest, min(3, len(rest)))
@@ -952,11 +1004,18 @@ var n=document.createElement('b');n.textContent=x.name;A.appendChild(s);A.append
                 jsonld=[ld, breadcrumb([('홈', SITE + '/'), ('캠핑요리', SITE + '/menus/'), (name, canonical)])])
 
 
+MEALS = ['아침·브런치', '점심', '저녁', '안주·디저트']  # 캠핑요리 구분(261231). index.html 목록과 같은 순서
+
+
 def menus_hub(menus, slugs):
     lead = f'캠핑 가서 직접 만들어 먹은 메뉴 {len(menus)}가지입니다. 만드는 영상과 순서를 같이 올립니다.'
     body = ['<h1>캠핑요리</h1>', f'<p class="lead">{e(lead)}</p>',
             f'<a class="go" href="{SITE}/#menus">공대남자의 캠핑이야기에서 보기</a>',
-            '<h2>직접 만든 메뉴</h2><div class="mcards">' + ''.join(menu_card(x, slugs) for x in menus) + '</div>']
+            ]
+    for g in MEALS + ['']:
+        rows = [x for x in menus if (x.get('meal') if x.get('meal') in MEALS else '') == g]
+        if rows:
+            body.append(f'<h2>{e(g or "그 밖의 메뉴")}</h2><div class="mcards">' + ''.join(menu_card(x, slugs) for x in rows) + '</div>')
     canonical = f'{SITE}/menus/'
     return page(title=f"캠핑요리 전체 목록 | {BRAND}", desc=lead[:150], canonical=canonical, og_image=OG_DEFAULT,
                 cta=('공대남자의 캠핑이야기에서 보기', '/#menus'), track=('/search/menus', '캠핑요리'), body='\n'.join(body),
@@ -1041,6 +1100,16 @@ def main():
     if menus:
         write('menus/index.html', menus_hub(menus, ms))
         write('menus/slugs.json', json.dumps(ms, ensure_ascii=False, separators=(',', ':')) + '\n')
+    # 합친 메뉴의 예전 주소 → 새 페이지의 그 음식 자리로 (sitemap에는 새 주소만)
+    for m in menus:
+        for o in m.get('old') or []:
+            if o['s'] in ms.values():
+                continue
+            to = url_of('menus', ms[m['id']]) + (f"#{o['a']}" if o.get('a') else '')
+            write(f"menus/{o['s']}/index.html",
+                  '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>옮긴 메뉴 | ' + BRAND + '</title>'
+                  f'<link rel="canonical" href="{e(url_of("menus", ms[m["id"]]))}"><meta http-equiv="refresh" content="0;url={e(to)}"></head>'
+                  f'<body><p>옮긴 메뉴입니다. <a href="{e(to)}">새 주소로 가기</a></p></body></html>\n')
 
     camps_by_id = {c['id']: c for c in camps}
     for s in series:

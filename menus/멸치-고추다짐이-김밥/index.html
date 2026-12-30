@@ -177,6 +177,17 @@ dt{font-weight:600}
 .buy .k{display:inline-block;margin:6px 6px 2px;padding:0 6px;border-radius:999px;background:var(--stamp);font-size:11px;font-weight:700}
 .buy .n{margin:0 7px 8px;font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fine{font-size:12px;color:var(--stone);margin-top:10px}
+.jump a{color:inherit;text-decoration:none}
+.mpart{scroll-margin-top:70px}
+.mpart h2 .badge{font-size:11px;padding:3px 9px;vertical-align:middle;letter-spacing:0}
+.mpart h3{font-size:16px;font-weight:800;margin:26px 0 10px}
+.mlab{font-size:14px;font-weight:800;color:#2F6B4F;margin:16px 0 4px}
+.used{margin:0;font-size:15px}
+.used dt{font-weight:800;margin:0}
+.used dd{margin:0;color:#46544B}
+.froms{list-style:none;padding:0;font-size:15px}
+.froms li{margin:8px 0}
+.froms b{font-size:11px;background:#15181A;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcards a{text-decoration:none;display:block}
 .mcards .th{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#EDEDE7}
@@ -200,7 +211,7 @@ dt{font-weight:600}
 <h2>이 메뉴가 나온 편</h2>
 <p><a href="https://kydz.kr/series/%EB%98%90-%ED%95%B4%EB%A8%B9%EA%B3%A0-%EC%8B%B6%EC%9D%80-%EC%BA%A0%ED%95%91-%EC%9D%8C%EC%8B%9D/%EA%B0%84%EB%8B%A8%ED%95%9C-%EB%B0%A5%EB%8F%84%EB%91%91%EB%B3%B4%EB%8B%A4-%EC%A0%9C%EC%B2%A0-%ED%95%B4%EC%82%B0%EB%AC%BC%EA%B9%8C%EC%A7%80/">또 해먹고 싶은 캠핑 음식 · EP.07 간단한 밥도둑보다 제철 해산물까지</a></p>
 <a class="go" href="https://www.instagram.com/p/Dd4xAclE245/" rel="noopener" target="_blank">인스타그램에서 전체 보기</a>
-<h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_7835b3699d"><a href="https://kydz.kr/menus/%ED%98%B8%EB%96%A1%EB%8B%B9-%EA%BF%80%ED%98%B8%EB%96%A1/"><span class="th"><img src="https://kydz.kr/images/menus/ep09-7/thumb.jpg?v=1494f" alt="" loading="lazy"></span><b>호떡당 꿀호떡</b></a><a href="https://kydz.kr/menus/%EC%88%98%EC%A0%9C-%ED%96%84%EB%B2%84%EA%B1%B0/"><span class="th"><img src="https://kydz.kr/images/menus/ep07-1/thumb.jpg?v=10829" alt="" loading="lazy"></span><b>수제 햄버거</b></a><a href="https://kydz.kr/menus/%EB%B4%84%EB%82%98%EB%AC%BC-%EB%B9%84%EB%B9%94%EB%A9%B4/"><span class="th"><img src="https://kydz.kr/images/menus/ep02-6/thumb.jpg?v=141af" alt="" loading="lazy"></span><b>봄나물 비빔면</b></a></div>
+<h2>다른 캠핑요리</h2><div class="mcards r3" id="more-menus" data-id="menu_7835b3699d"><a href="https://kydz.kr/menus/%EC%BA%A0%ED%95%91-%ED%8C%8C%EC%8A%A4%ED%83%80/"><span class="th"><img src="https://kydz.kr/images/menus/ep01-4/thumb.jpg?v=10798" alt="" loading="lazy"></span><b>캠핑 파스타</b></a><a href="https://kydz.kr/menus/%EC%82%BC%EA%B2%B9%EC%82%B4-%EA%B5%AC%EC%9D%B4%C2%B7%EC%88%98%EC%9C%A1/"><span class="th"><img src="https://kydz.kr/images/menus/ep09-2/thumb.jpg?v=13b59" alt="" loading="lazy"></span><b>삼겹살 구이·수육</b></a><a href="https://kydz.kr/menus/%EC%98%A4%EC%A7%95%EC%96%B4%EA%B0%90%EC%9E%90%EC%A0%84/"><span class="th"><img src="https://kydz.kr/images/menus/ep05-1/thumb.jpg?v=1ca77" alt="" loading="lazy"></span><b>오징어감자전</b></a></div>
 <script>(function(){var b=document.getElementById('more-menus');if(!b||!window.fetch)return;
 Promise.all([fetch('/data/menus.json').then(function(r){return r.json()}),fetch('/menus/slugs.json').then(function(r){return r.json()})]).then(function(a){
 var L=a[0].filter(function(x){return x.published!==false&&x.id!==b.dataset.id&&a[1][x.id]});

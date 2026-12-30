@@ -1,7 +1,1606 @@
 [
   {
+    "id": "menu_d32aeb2396",
+    "name": "토리야 꼬치구이",
+    "meal": "저녁",
+    "thumb": "./images/menus/toriya2-1/thumb.jpg",
+    "photo": "./images/menus/toriya2-1/p1.jpg",
+    "photos": [
+      "./images/menus/toriya2-1/p2.jpg",
+      "./images/menus/toriya2-1/p3.jpg",
+      "./images/menus/toriya1-1/p1.jpg",
+      "./images/menus/toriya1-1/p2.jpg",
+      "./images/menus/toriya1-1/p3.jpg",
+      "./images/menus/toriya1-1/p4.jpg",
+      "./images/menus/ep01-1/p1.jpg",
+      "./images/menus/ep01-1/p2.jpg",
+      "./images/menus/ep01-1/p3.jpg"
+    ],
+    "video": "./images/menus/toriya2-1/v.mp4",
+    "video_note": "숯불에 굽는 장면 · 소리 없음",
+    "notes": [
+      {
+        "t": "토리야 모듬꼬치",
+        "lines": [
+          "숯불에 노릇하게 구운 꼬치는 역시 🔥",
+          "평소 즐겨 먹는 토리야 꼬치에 야끼소바랑 카레까지 더해봤는데요.",
+          "점심은 야끼소바, 저녁은 꼬치, 아침은 카레까지.",
+          "1박 2일 캠핑이 든든하더라고요 😋"
+        ]
+      },
+      {
+        "t": "토리야 꼬치구이",
+        "lines": [
+          "요즘 같은 날씨엔 숯불에 요리하기 딱 좋죠🔥",
+          "평소에도 직접 사 먹는 토리야 꼬치,",
+          "함께 온 유즈코쇼도 꼬치와 쇼가야키 둘 다 잘 어울렸어요."
+        ]
+      },
+      {
+        "t": "꼬치구이",
+        "lines": [
+          "캠핑하면서 몇 번 해먹어봤는데 만족도가 정말 높았던 메뉴입니다.",
+          "숯에 구워 먹으면 캠핑 느낌도 제대로 나고",
+          "맛도 확실해서 후회 없는 메뉴였어요.",
+          "재료 : #야키토리토리야 구매"
+        ]
+      }
+    ],
+    "how": [
+      "숯불 위 석쇠에 꼬치를 올리고",
+      "타지 않게 자주 돌려 가며 굽습니다",
+      "유즈코쇼를 곁들입니다"
+    ],
+    "used": [
+      {
+        "label": "꼬치",
+        "items": [
+          "야키토리 토리야 꼬치"
+        ]
+      },
+      {
+        "label": "곁들인 것",
+        "items": [
+          "유즈코쇼"
+        ]
+      }
+    ],
+    "froms": [
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
+        "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
+        "ep_id": "ep_50ef68e449",
+        "ad": "협찬"
+      },
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치구이, 쇼가야끼",
+        "url": "https://www.instagram.com/p/DdmpsAAEyUT/?stkn=MXJyM2U5ZmZrdWJiYQ==",
+        "ep_id": "ep_095af5c90f",
+        "ad": "협찬"
+      },
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
+        "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+        "ep_id": "ep_a8b40077ca"
+      }
+    ],
+    "ad": "협찬 포함",
+    "old": [
+      {
+        "s": "토리야-모듬꼬치"
+      },
+      {
+        "s": "토리야-꼬치구이"
+      },
+      {
+        "s": "꼬치구이"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_fcc9fa8d09",
+    "name": "등갈비 구이",
+    "meal": "저녁",
+    "thumb": "./images/menus/ep08-2/thumb.jpg",
+    "photo": "./images/menus/ep08-2/p1.jpg",
+    "photos": [
+      "./images/menus/ep08-2/p2.jpg",
+      "./images/menus/ep08-2/p3.jpg",
+      "./images/menus/ep02-2/p1.jpg",
+      "./images/menus/ep02-2/p2.jpg",
+      "./images/menus/ep06-7/p1.jpg",
+      "./images/menus/ep06-7/p2.jpg"
+    ],
+    "notes": [
+      {
+        "t": "숯불 등갈비",
+        "lines": [
+          "한 번 삶아둔 등갈비를 숯불에 노릇하게.",
+          "제 맘대로 만들어본 소스에 푹 찍어 먹으니…👍",
+          "최근에 소개해드린 카시오페아 화로대에서 구웠어요.",
+          "소스는 모짜렐라와 체다 치즈에",
+          "매운 고추를 쫑쫑 썰어 넣고 불닭소스를 조금 🌶️"
+        ]
+      },
+      {
+        "t": "훈제등갈비",
+        "lines": [
+          "캠핑은 숯요리가 제맛이지만… 귀찮죠 😂",
+          "꾸버스 훈제박스 하나면 그냥 해결입니다",
+          "간장양념에 재워서 넣어주면 끝!"
+        ]
+      }
+    ],
+    "how_groups": [
+      {
+        "t": "숯불에 구울 때",
+        "lines": [
+          "등갈비를 미리 한 번 삶아 두고",
+          "숯불에 올려 겉이 노릇해질 때까지 굽습니다",
+          "소스는 모짜렐라와 체다 치즈에 매운 고추를 썰어 넣고 불닭소스를 조금 넣어 녹입니다",
+          "구운 등갈비를 소스에 푹 찍어 먹습니다"
+        ]
+      },
+      {
+        "t": "훈제박스로 할 때",
+        "lines": [
+          "등갈비를 간장양념에 재워 두고",
+          "훈제박스에 넣어 익힙니다"
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "숯불 등갈비",
+        "items": [
+          "등갈비",
+          "모짜렐라 치즈",
+          "체다 치즈",
+          "매운 고추",
+          "불닭소스"
+        ]
+      },
+      {
+        "label": "훈제등갈비",
+        "items": [
+          "등갈비",
+          "간장양념",
+          "꾸버스 훈제박스"
+        ]
+      }
+    ],
+    "froms": [
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · EP.08 술이 술술 들어가는 술안주편",
+        "url": "https://www.instagram.com/p/DfLXUm3E4CM/?dlrf=bHp5aGlrMW90ZW53",
+        "ep_id": "ep_1a9dc5534b"
+      },
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
+        "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
+        "ep_id": "ep_c2e684a351"
+      },
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+        "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+        "ep_id": "ep_2e981e7834"
+      }
+    ],
+    "old": [
+      {
+        "s": "숯불-등갈비"
+      },
+      {
+        "s": "훈제등갈비"
+      },
+      {
+        "s": "등갈비구이"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_bc7021dbdf",
+    "name": "소고기 구이",
+    "meal": "저녁",
+    "thumb": "./images/menus/ep01-2/thumb.jpg",
+    "photo": "./images/menus/ep01-2/p1.jpg",
+    "photos": [
+      "./images/menus/ep01-2/p2.jpg",
+      "./images/menus/beef/photo.jpg",
+      "./images/menus/beef/ramen.jpg"
+    ],
+    "notes": [
+      {
+        "t": "소고기 직화구이",
+        "lines": [
+          "버너에 구워도 맛있지만 화롯대에 구우면 불맛이 더해져서 훨씬 좋더라구요.",
+          "가끔은 이렇게 한 번씩 기분 내기에도 좋은 메뉴입니다 :)"
+        ]
+      },
+      {
+        "t": "살치살·토시살 구이와 소고기 라면",
+        "lines": [
+          "캠핑은 고기서 소고기.",
+          "고소한 살치살과 담백한 토시살을 구웠고",
+          "굽다 남은 소고기는 라면에 올려 특식으로 🍜"
+        ]
+      }
+    ],
+    "how_groups": [
+      {
+        "t": "직화로 구울 때",
+        "lines": [
+          "소고기에 허브솔트를 뿌리고",
+          "화롯대 직화로 앞뒤를 굽습니다",
+          "버터를 올려 마무리합니다"
+        ]
+      },
+      {
+        "t": "팬에 굽고 라면까지",
+        "lines": [
+          "달군 팬에 살치살과 토시살을 올려 앞뒤로 굽습니다",
+          "먹기 좋게 잘라 먹고",
+          "라면을 끓여 굽고 남은 소고기를 올리면 소고기 라면"
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "직화구이",
+        "items": [
+          "소고기(등심)",
+          "버터",
+          "허브솔트"
+        ]
+      },
+      {
+        "label": "팬 구이·라면",
+        "items": [
+          "살치살",
+          "토시살",
+          "라면"
+        ]
+      }
+    ],
+    "froms": [
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
+        "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+        "ep_id": "ep_a8b40077ca"
+      },
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+        "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+        "ep_id": "ep_5eda8c7a62"
+      }
+    ],
+    "old": [
+      {
+        "s": "소고기-직화구이"
+      },
+      {
+        "s": "살치살·토시살-구이와-소고기-라면"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_67567b6244",
+    "name": "닭발",
+    "meal": "안주·디저트",
+    "thumb": "./images/menus/ep02-5/thumb.jpg",
+    "photo": "./images/menus/ep02-5/p1.jpg",
+    "photos": [
+      "./images/menus/ep06-6/p1.jpg",
+      "./images/menus/ep06-6/p2.jpg"
+    ],
+    "notes": [
+      {
+        "t": "닭발 + 어묵탕",
+        "lines": [
+          "불멍하면서 먹기 딱 좋은 야식 조합 🔥",
+          "얼큰한 국물 + 매콤한 닭발 = 계속 들어갑니다 😋"
+        ]
+      }
+    ],
+    "how_groups": [
+      {
+        "t": "닭발 + 어묵탕",
+        "lines": [
+          "냉동 닭발을 팬에 볶아 데우고 치즈를 올립니다",
+          "어묵은 국물에 넣어 끓입니다"
+        ]
+      },
+      {
+        "t": "닭발 + 바지락탕 + 순대계란전",
+        "lines": [
+          "닭발은 팬에 볶아 데우고",
+          "바지락은 물에 넣어 입이 벌어질 때까지 끓입니다",
+          "순대는 달걀물을 입혀 팬에 부칩니다"
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "닭발 + 어묵탕",
+        "items": [
+          "냉동 닭발",
+          "치즈",
+          "어묵"
+        ]
+      },
+      {
+        "label": "닭발 + 바지락탕 + 순대계란전",
+        "items": [
+          "닭발",
+          "바지락",
+          "순대",
+          "달걀"
+        ]
+      }
+    ],
+    "froms": [
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
+        "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
+        "ep_id": "ep_c2e684a351"
+      },
+      {
+        "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+        "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+        "ep_id": "ep_2e981e7834"
+      }
+    ],
+    "old": [
+      {
+        "s": "닭발-어묵탕"
+      },
+      {
+        "s": "닭발-바지락탕-순대계란전"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_morning",
+    "name": "아침에 먹기 좋은 간식",
+    "meal": "아침·브런치",
+    "lead": "커피 한 잔이랑 가볍게 먹기 좋은 간식 6가지예요.",
+    "thumb": "./images/menus/set/morning.jpg",
+    "photo": "./images/menus/set/morning.jpg",
+    "parts": [
+      {
+        "id": "menu_6d56f6f76f",
+        "name": "크로플",
+        "tags": [
+          "EP.07"
+        ],
+        "lead": "와플팬에 노릇하게 구운 크로플 🥐",
+        "thumb": "./images/menus/ep07-2/thumb.jpg",
+        "photo": "./images/menus/ep07-2/p1.jpg",
+        "photos": [
+          "./images/menus/ep07-2/p2.jpg"
+        ],
+        "story": "바삭바삭하게 굽는 데 오래 걸리지만\n아침에 커피랑 같이 먹으면 여기가 고급 브런치 가게♥️",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.07 간단한 밥도둑보다 제철 해산물까지",
+          "url": "https://www.instagram.com/p/Dd4xAclE245/?stkn=Y3F6bHB4YzIwbG00",
+          "ep_id": "ep_6204817193"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "크루아상 반죽을 와플팬에 넣고",
+          "약한 불에서 앞뒤로 뒤집어 가며",
+          "바삭해질 때까지 천천히 굽습니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.07 간단한 밥도둑보다 제철 해산물까지",
+            "url": "https://www.instagram.com/p/Dd4xAclE245/?stkn=Y3F6bHB4YzIwbG00",
+            "ep_id": "ep_6204817193"
+          }
+        ]
+      },
+      {
+        "id": "menu_0d7f83b71d",
+        "name": "호떡",
+        "thumb": "./images/menus/hotteok/thumb.jpg",
+        "photo": "./images/menus/hotteok/photo.jpg",
+        "photos": [
+          "./images/menus/ep09-7/p1.jpg",
+          "./images/menus/ep09-7/p2.jpg"
+        ],
+        "notes": [
+          {
+            "t": "난로에 구운 호떡",
+            "lines": [
+              "겨울철에는 역시 호떡이죠!"
+            ]
+          },
+          {
+            "t": "호떡당 꿀호떡",
+            "lines": [
+              "아침은 커피랑 간편하게!",
+              "최근에 진짜 괜찮다는 호떡 밀키트를 봤는데",
+              "다음에는 그거 먹어볼게요!"
+            ]
+          }
+        ],
+        "how": [
+          "호떡을 난로 위에 올려 한 번 굽고",
+          "토치로 겉을 한 번 더 구워 바삭하게 만듭니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+            "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+            "ep_id": "ep_5eda8c7a62"
+          },
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+            "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+            "ep_id": "ep_49e0b007d4"
+          }
+        ]
+      },
+      {
+        "id": "menu_7b37f5a212",
+        "name": "딸기 그릭요거트",
+        "tags": [
+          "EP.06"
+        ],
+        "thumb": "./images/menus/ep06-4/thumb.jpg",
+        "photo": "./images/menus/ep06-4/p1.jpg",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+          "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+          "ep_id": "ep_2e981e7834"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "그릭요거트를 그릇에 담고",
+          "딸기를 곁들여 올립니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+            "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+            "ep_id": "ep_2e981e7834"
+          }
+        ]
+      },
+      {
+        "id": "menu_ae245a0db4",
+        "name": "참외그릭요거트",
+        "tags": [
+          "EP.05"
+        ],
+        "lead": "맛도 좋고, 예쁘고, 만들기도 쉽고.",
+        "thumb": "./images/menus/ep05-4/thumb.jpg",
+        "photo": "./images/menus/ep05-4/p1.jpg",
+        "photos": [
+          "./images/menus/ep05-4/p2.jpg"
+        ],
+        "story": "참외 씨 파낸 자리에\n그릭요거트 채우고\n올리브오일만 둘러주면 끝.\n마땅히 세팅할 그릇이 없어서\n최근에 산 그리들에 올려봤는데\n잘 어울리나요?ㅎㅎ",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.05 불닭냉면, 오징어감자전, 염통꼬치 등",
+          "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
+          "ep_id": "ep_9032e63bcd"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "참외를 반으로 갈라 씨를 파내고",
+          "그 자리에 그릭요거트를 채웁니다",
+          "썰어서 담고 올리브오일을 두릅니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.05 불닭냉면, 오징어감자전, 염통꼬치 등",
+            "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
+            "ep_id": "ep_9032e63bcd"
+          }
+        ]
+      },
+      {
+        "id": "menu_a1c0f70ab4",
+        "name": "토마토치즈샐러드 + 그릭요거트",
+        "tags": [
+          "EP.01"
+        ],
+        "lead": "아침에 가볍게 먹기 좋은 메뉴입니다.",
+        "thumb": "./images/menus/ep01-6/thumb.jpg",
+        "photo": "./images/menus/ep01-6/p1.jpg",
+        "ingredients": [
+          "샐러드",
+          "방울토마토",
+          "보코치니치즈",
+          "올리브오일",
+          "그릭요거트",
+          "꿀",
+          "견과류"
+        ],
+        "story": "그릭요거트는 집에서 만들어 가져가도 괜찮아서\n간단하게 챙겨 먹기 좋더라구요.",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
+          "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+          "ep_id": "ep_a8b40077ca"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "샐러드 채소에 방울토마토와 보코치니치즈를 올리고 올리브오일을 두릅니다",
+          "그릭요거트에는 꿀과 견과류를 올립니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
+            "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+            "ep_id": "ep_a8b40077ca"
+          }
+        ]
+      },
+      {
+        "id": "menu_36a8985c84",
+        "name": "군고구마",
+        "tags": [
+          "EP.09"
+        ],
+        "lead": "역시 겨울 하면 군고구마죠~",
+        "thumb": "./images/menus/ep09-8/thumb.jpg",
+        "photo": "./images/menus/ep09-8/p1.jpg",
+        "story": "불멍하면서 고구마 하나 까먹으면 🥰",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+          "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+          "ep_id": "ep_49e0b007d4"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "고구마를 포일에 싸서",
+          "난로나 숯불 곁에 두고 가끔 돌려 줍니다",
+          "젓가락이 쑥 들어가면 완성"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+            "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+            "ep_id": "ep_49e0b007d4"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "크로플",
+        "items": [
+          "크루아상 반죽"
+        ]
+      },
+      {
+        "label": "호떡",
+        "items": [
+          "호떡당 꿀호떡"
+        ]
+      },
+      {
+        "label": "딸기 그릭요거트",
+        "items": [
+          "그릭요거트",
+          "딸기"
+        ]
+      },
+      {
+        "label": "참외그릭요거트",
+        "items": [
+          "참외",
+          "그릭요거트",
+          "올리브오일"
+        ]
+      },
+      {
+        "label": "토마토치즈샐러드 + 그릭요거트",
+        "items": [
+          "샐러드",
+          "방울토마토",
+          "보코치니치즈",
+          "올리브오일",
+          "그릭요거트",
+          "꿀",
+          "견과류"
+        ]
+      },
+      {
+        "label": "군고구마",
+        "items": [
+          "고구마"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "크로플",
+        "a": "m1"
+      },
+      {
+        "s": "난로에-구운-호떡",
+        "a": "m2"
+      },
+      {
+        "s": "호떡당-꿀호떡",
+        "a": "m2"
+      },
+      {
+        "s": "딸기-그릭요거트",
+        "a": "m3"
+      },
+      {
+        "s": "참외그릭요거트",
+        "a": "m4"
+      },
+      {
+        "s": "토마토치즈샐러드-그릭요거트",
+        "a": "m5"
+      },
+      {
+        "s": "군고구마",
+        "a": "m6"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_soup",
+    "name": "뜨끈한 찌개와 국",
+    "meal": "아침·브런치",
+    "lead": "캠핑장에서 끓여 먹은 찌개와 국 3가지예요.",
+    "thumb": "./images/menus/set/soup.jpg",
+    "photo": "./images/menus/set/soup.jpg",
+    "parts": [
+      {
+        "id": "menu_6667181047",
+        "name": "순두부찌개",
+        "tags": [
+          "EP.06"
+        ],
+        "thumb": "./images/menus/ep06-1/thumb.jpg",
+        "photo": "./images/menus/ep06-1/p1.jpg",
+        "photos": [
+          "./images/menus/ep06-1/p2.jpg"
+        ],
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+          "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+          "ep_id": "ep_2e981e7834"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "냄비에 양념과 물을 넣고 끓이다가",
+          "순두부를 넣고 한소끔 더 끓입니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+            "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+            "ep_id": "ep_2e981e7834"
+          }
+        ]
+      },
+      {
+        "id": "menu_a3977b6d86",
+        "name": "외할머니댁 차돌 된장찌개",
+        "tags": [
+          "EP.09"
+        ],
+        "lead": "고기엔 된장, 국룰이죠!",
+        "thumb": "./images/menus/ep09-6/thumb.jpg",
+        "photo": "./images/menus/ep09-6/p1.jpg",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+          "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+          "ep_id": "ep_49e0b007d4"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "냄비에 내용물을 넣고",
+          "한소끔 끓이면 끝"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+            "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+            "ep_id": "ep_49e0b007d4"
+          }
+        ]
+      },
+      {
+        "id": "menu_ff80ee5b37",
+        "name": "황태국",
+        "tags": [
+          "EP.02"
+        ],
+        "lead": "철수 전날 해장용으로 최고입니다 끓이기도 쉽고, 속이 편안해지는 메뉴 👍",
+        "thumb": "./images/menus/ep02-7/thumb.jpg",
+        "photo": "./images/menus/ep02-7/p1.jpg",
+        "ingredients": [
+          "황태",
+          "두부",
+          "참기름",
+          "고추"
+        ],
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
+          "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
+          "ep_id": "ep_c2e684a351"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "냄비에 참기름을 두르고 황태를 볶다가",
+          "물을 붓고 끓입니다",
+          "두부와 고추를 넣고 한소끔 더 끓입니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
+            "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
+            "ep_id": "ep_c2e684a351"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "순두부찌개",
+        "items": [
+          "순두부"
+        ]
+      },
+      {
+        "label": "차돌 된장찌개",
+        "items": [
+          "외할머니댁 차돌 된장찌개"
+        ]
+      },
+      {
+        "label": "황태국",
+        "items": [
+          "황태",
+          "두부",
+          "참기름",
+          "고추"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "순두부찌개",
+        "a": "m1"
+      },
+      {
+        "s": "외할머니댁-차돌-된장찌개",
+        "a": "m2"
+      },
+      {
+        "s": "황태국",
+        "a": "m3"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_bunsik",
+    "name": "캠핑 분식",
+    "meal": "점심",
+    "lead": "떡볶이에 어묵꼬치, 라면에 만두까지 캠핑장에서 먹은 분식이에요.",
+    "thumb": "./images/menus/set/bunsik.jpg",
+    "photo": "./images/menus/set/bunsik.jpg",
+    "parts": [
+      {
+        "id": "menu_61a39825db",
+        "name": "어묵탕·떡볶이·야채튀김",
+        "tags": [
+          "크리스마스 캠핑"
+        ],
+        "lead": "분식 국룰 조합!",
+        "thumb": "./images/menus/bunsik/thumb.jpg",
+        "photo": "./images/menus/bunsik/photo.jpg",
+        "video": "./images/menus/bunsik/v.mp4",
+        "video_note": "난로 위에서 끓인 어묵탕 · 소리 없음",
+        "story": "야채튀김은 마트에서 산 건데 이게 진짜 맛있었어요.",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+          "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+          "ep_id": "ep_5eda8c7a62"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:16:33.000Z",
+        "updated_at": "2026-12-30T04:16:33.000Z",
+        "how": [
+          "어묵을 꼬치에 꽂아 국물에 넣고 끓입니다",
+          "떡볶이는 옆에서 따로 끓이고",
+          "야채튀김을 곁들여 떡볶이 국물에 찍어 먹습니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
+            "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
+            "ep_id": "ep_5eda8c7a62"
+          }
+        ]
+      },
+      {
+        "id": "menu_83938a15b9",
+        "name": "어묵꼬치 쉽게 꽂기",
+        "tags": [
+          "꿀팁"
+        ],
+        "lead": "납작한 오뎅 하나하나 끼울 필요 없이 겹쳐서 꼬치 꽂고 칼로 자르면 끝!",
+        "thumb": "./images/menus/odeng/thumb.jpg",
+        "photo": "./images/menus/odeng/p7.jpg",
+        "photos": [
+          "./images/menus/odeng/p4.jpg",
+          "./images/menus/odeng/p6.jpg",
+          "./images/menus/odeng/p8.jpg"
+        ],
+        "story": "가운데 컵 하나 꾹 눌러주면\n꼬치도 쓰러지지 않고 정말 간편하네요 🍢",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · 인스타 먹잘알 천재들 영상 보고 따라 해 봤는데요!",
+          "url": "https://www.instagram.com/reel/DhEJeadhWo1/",
+          "ep_id": "ep_fcface3feb"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "steps": [
+          {
+            "img": "./images/menus/odeng/p1.jpg",
+            "text": "납작한 오뎅을 겹쳐서 꼬치를 꽂고"
+          },
+          {
+            "img": "./images/menus/odeng/p2.jpg",
+            "text": "칼로 자르면 끝!"
+          },
+          {
+            "img": "./images/menus/odeng/p5.jpg",
+            "text": "가운데 컵 하나 꾹 눌러주면 꼬치도 쓰러지지 않아요"
+          }
+        ],
+        "video": "./images/menus/odeng/v.mp4",
+        "video_ratio": "9/16",
+        "video_note": "올린 릴스 · 소리 없음",
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · 인스타 먹잘알 천재들 영상 보고 따라 해 봤는데요!",
+            "url": "https://www.instagram.com/reel/DhEJeadhWo1/",
+            "ep_id": "ep_fcface3feb"
+          }
+        ]
+      },
+      {
+        "id": "menu_644a8e7ccf",
+        "name": "상국이네 떡볶이",
+        "tags": [
+          "EP.03"
+        ],
+        "lead": "부산 해운대 40년 전통 맛집 떡볶이를 캠핑장에서 간편하게 먹을 수 있어서 좋았어요.",
+        "thumb": "./images/menus/ep03-4/thumb.jpg",
+        "photo": "./images/menus/ep03-4/p1.jpg",
+        "photos": [
+          "./images/menus/ep03-4/p2.jpg"
+        ],
+        "ingredients": [
+          "상국이네 떡볶이 밀키트",
+          "어묵꼬치"
+        ],
+        "story": "쿠팡에서 구매했는데 가성비도 괜찮고,\n매운맛 좋아하시는 분들께 추천합니다.\n14일 숙성 소스라 그런지\n맛이 진하고 꽤 중독적이었어요.\n어묵꼬치까지 같이 먹으면\n캠핑 분식 느낌 제대로 납니다.",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등",
+          "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
+          "ep_id": "ep_d7955f38a0"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "밀키트의 떡과 소스를 넣고 끓이고",
+          "어묵꼬치를 곁들입니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등",
+            "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
+            "ep_id": "ep_d7955f38a0"
+          }
+        ]
+      },
+      {
+        "id": "menu_edcf37f8f5",
+        "name": "컵라면 + 베테랑 김치만두",
+        "tags": [
+          "EP.03"
+        ],
+        "lead": "물놀이 후 라면은 국룰이죠 🤤",
+        "thumb": "./images/menus/ep03-5/thumb.jpg",
+        "photo": "./images/menus/ep03-5/p1.jpg",
+        "ingredients": [
+          "농심 육개장",
+          "베테랑 김치만두"
+        ],
+        "story": "이날은 농심 육개장에\n전주 베테랑칼국수 김치만두를 같이 먹었는데\n조합이 진짜 좋았어요.\n베테랑 만두는 개인적으로\n고기만두보다 김치만두가 훨씬 맛있어서\n김치만두로 추천드립니다.",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등",
+          "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
+          "ep_id": "ep_d7955f38a0"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "컵라면에 끓는 물을 붓고",
+          "김치만두를 데워 같이 먹습니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등",
+            "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
+            "ep_id": "ep_d7955f38a0"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "어묵탕·떡볶이·야채튀김",
+        "items": [
+          "어묵",
+          "떡볶이",
+          "야채튀김"
+        ]
+      },
+      {
+        "label": "상국이네 떡볶이",
+        "items": [
+          "상국이네 떡볶이 밀키트",
+          "어묵꼬치"
+        ]
+      },
+      {
+        "label": "컵라면 + 김치만두",
+        "items": [
+          "농심 육개장",
+          "베테랑 김치만두"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "어묵탕·떡볶이·야채튀김",
+        "a": "m1"
+      },
+      {
+        "s": "어묵꼬치-쉽게-꽂기",
+        "a": "m2"
+      },
+      {
+        "s": "상국이네-떡볶이",
+        "a": "m3"
+      },
+      {
+        "s": "컵라면-베테랑-김치만두",
+        "a": "m4"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_pasta",
+    "name": "캠핑 파스타",
+    "meal": "점심",
+    "lead": "크림짬뽕파스타와 알리올리오, 캠핑장에서 해 먹은 파스타예요.",
+    "thumb": "./images/menus/ep01-4/thumb.jpg",
+    "photo": "./images/menus/ep01-4/p1.jpg",
+    "parts": [
+      {
+        "id": "menu_61c8c87110",
+        "name": "크림짬뽕파스타",
+        "thumb": "./images/menus/ep01-4/thumb.jpg",
+        "photo": "./images/menus/ep01-4/p1.jpg",
+        "photos": [
+          "./images/menus/ep01-4/p2.jpg",
+          "./images/menus/ep09-4/p1.jpg",
+          "./images/menus/ep09-4/p2.jpg"
+        ],
+        "notes": [
+          {
+            "t": "크림짬뽕파스타",
+            "lines": [
+              "짬뽕면 특유의 식감에 크림의 부드러운 맛이 더해져서 은근 잘 어울립니다.",
+              "조금 더 칼칼하게 드시고 싶으시면",
+              "페페론치노 추가도 추천드려요🔥",
+              "재료 : 컬리에서 #크뽕 구매"
+            ]
+          },
+          {
+            "t": "니뽕내뽕 크뽕",
+            "lines": [
+              "크리미하면서도 칼칼한 맛!",
+              "짬뽕과 크림 스파게티의 중간쯤?!",
+              "이번이 세 번째인데 이 메뉴는 진짜 강추!"
+            ]
+          }
+        ],
+        "how": [
+          "팬에 소스와 면을 넣고",
+          "저어 가며 끓이면 끝",
+          "칼칼하게 먹고 싶으면 페페론치노를 더합니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
+            "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+            "ep_id": "ep_a8b40077ca"
+          },
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+            "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+            "ep_id": "ep_49e0b007d4"
+          }
+        ]
+      },
+      {
+        "id": "menu_9649f48188",
+        "name": "알리올리오 파스타",
+        "tags": [
+          "EP.01"
+        ],
+        "lead": "집에서도 자주 해먹는 메뉴인데 캠핑장에서도 간단하게 해먹기 좋아서 자주 먹게 됩니다.",
+        "thumb": "./images/menus/ep01-5/thumb.jpg",
+        "photo": "./images/menus/ep01-5/p1.jpg",
+        "ingredients": [
+          "파스타면",
+          "올리브오일",
+          "페페론치노",
+          "허브",
+          "소금",
+          "후추"
+        ],
+        "story": "재료도 어렵지 않아서 준비하기 편한 메뉴예요.",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
+          "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+          "ep_id": "ep_a8b40077ca"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "파스타면을 삶고",
+          "팬에 올리브오일과 페페론치노를 넣어 향을 냅니다",
+          "면을 넣어 볶고 소금·후추·허브로 간합니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
+            "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
+            "ep_id": "ep_a8b40077ca"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "크림짬뽕파스타",
+        "items": [
+          "니뽕내뽕 크뽕"
+        ]
+      },
+      {
+        "label": "알리올리오 파스타",
+        "items": [
+          "파스타면",
+          "올리브오일",
+          "페페론치노",
+          "허브",
+          "소금",
+          "후추"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "크림짬뽕파스타",
+        "a": "m1"
+      },
+      {
+        "s": "니뽕내뽕-크뽕",
+        "a": "m1"
+      },
+      {
+        "s": "알리올리오-파스타",
+        "a": "m2"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_bibim",
+    "name": "비빔면",
+    "meal": "점심",
+    "lead": "비빔면에 봄나물이나 대패삼겹살을 더해 먹은 두 가지예요.",
+    "thumb": "./images/menus/ep02-6/thumb.jpg",
+    "photo": "./images/menus/ep02-6/p1.jpg",
+    "parts": [
+      {
+        "id": "menu_9a5961e0b5",
+        "name": "봄나물 비빔면",
+        "tags": [
+          "EP.02"
+        ],
+        "lead": "남은 봄나물 처리용으로 이거만한 게 없습니다 비빔면이랑 같이 먹으면 조합 미쳤어요 👍",
+        "thumb": "./images/menus/ep02-6/thumb.jpg",
+        "photo": "./images/menus/ep02-6/p1.jpg",
+        "ingredients": [
+          "비빔면",
+          "두릅"
+        ],
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
+          "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
+          "ep_id": "ep_c2e684a351"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "비빔면을 삶아 찬물에 헹궈 비비고",
+          "두릅을 올립니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
+            "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
+            "ep_id": "ep_c2e684a351"
+          }
+        ]
+      },
+      {
+        "id": "menu_f852a3357b",
+        "name": "대패비빔면 양파쌈",
+        "tags": [
+          "EP.06"
+        ],
+        "thumb": "./images/menus/ep06-5/thumb.jpg",
+        "photo": "./images/menus/ep06-5/p1.jpg",
+        "photos": [
+          "./images/menus/ep06-5/p2.jpg"
+        ],
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+          "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+          "ep_id": "ep_2e981e7834"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "대패삼겹살을 굽고",
+          "비빔면을 삶아 찬물에 헹궈 비빕니다",
+          "양파에 고기와 비빔면을 올려 싸 먹습니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
+            "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
+            "ep_id": "ep_2e981e7834"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "봄나물 비빔면",
+        "items": [
+          "비빔면",
+          "두릅"
+        ]
+      },
+      {
+        "label": "대패비빔면 양파쌈",
+        "items": [
+          "비빔면",
+          "대패삼겹살",
+          "양파"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "봄나물-비빔면",
+        "a": "m1"
+      },
+      {
+        "s": "대패비빔면-양파쌈",
+        "a": "m2"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_toriya",
+    "name": "토리야 야끼소바·카레",
+    "meal": "점심",
+    "lead": "점심엔 야끼소바, 아침엔 카레로 먹었어요.",
+    "thumb": "./images/menus/toriya2-2/thumb.jpg",
+    "photo": "./images/menus/toriya2-2/p1.jpg",
+    "parts": [
+      {
+        "id": "menu_e2f7670dd4",
+        "name": "토리야 야끼소바",
+        "tags": [
+          "토리야"
+        ],
+        "lead": "야끼소바는 2인분인데 양도 넉넉하고, 일본에서는 빵에도 넣어 먹길래 따라 해봤더니 이것도 별미네요 🤍",
+        "thumb": "./images/menus/toriya2-2/thumb.jpg",
+        "photo": "./images/menus/toriya2-2/p1.jpg",
+        "ad": "협찬",
+        "photos": [
+          "./images/menus/toriya2-2/p2.jpg",
+          "./images/menus/toriya2-2/p3.jpg"
+        ],
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
+          "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
+          "ep_id": "ep_50ef68e449"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "팬에 면과 재료를 넣어 볶다가",
+          "소스를 넣고 한 번 더 볶습니다",
+          "빵 사이에 넣어 먹어도 별미"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
+            "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
+            "ep_id": "ep_50ef68e449",
+            "ad": "협찬"
+          }
+        ]
+      },
+      {
+        "id": "menu_74e389eac3",
+        "name": "토리야 카레",
+        "tags": [
+          "토리야"
+        ],
+        "lead": "카레는 전자레인지에 돌려도 되지만 저는 화목난로 위에서 중탕으로 보글보글.",
+        "thumb": "./images/menus/toriya2-3/thumb.jpg",
+        "photo": "./images/menus/toriya2-3/p1.jpg",
+        "ad": "협찬",
+        "photos": [
+          "./images/menus/toriya2-3/p2.jpg"
+        ],
+        "story": "밥에 붓고 계란프라이 하나 올리면 끝 🍛",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
+          "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
+          "ep_id": "ep_50ef68e449"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "카레를 화목난로 위에서 중탕으로 데우고",
+          "밥에 붓고 계란프라이를 하나 올립니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
+            "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
+            "ep_id": "ep_50ef68e449",
+            "ad": "협찬"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "야끼소바",
+        "items": [
+          "토리야 야끼소바"
+        ]
+      },
+      {
+        "label": "카레",
+        "items": [
+          "토리야 카레",
+          "밥",
+          "달걀"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "토리야-야끼소바",
+        "a": "m1"
+      },
+      {
+        "s": "토리야-카레",
+        "a": "m2"
+      }
+    ],
+    "ad": "협찬",
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_gopchang",
+    "name": "곱창·막창 구이",
+    "meal": "저녁",
+    "lead": "노릇하게 구운 소곱창과 대구막창이에요.",
+    "thumb": "./images/menus/ep08-4/thumb.jpg",
+    "photo": "./images/menus/ep08-4/p1.jpg",
+    "parts": [
+      {
+        "id": "menu_a10934933c",
+        "name": "소곱창",
+        "thumb": "./images/menus/ep08-4/thumb.jpg",
+        "photo": "./images/menus/ep08-4/p1.jpg",
+        "photos": [
+          "./images/menus/ep08-4/p2.jpg",
+          "./images/menus/ep04-4/p1.jpg"
+        ],
+        "notes": [
+          {
+            "t": "소곱창",
+            "lines": [
+              "곱창에 막창까지 노릇하게 구워서 한 점씩 먹다 보면 술이 술술~",
+              "소곱창은 제가 먹어본 것 중엔",
+              "소팔소곱창이 제일 괜찮더라고요."
+            ]
+          },
+          {
+            "t": "곱창구이 한판",
+            "lines": [
+              "곱창을 돌돌 말아 먼저 구워준 다음, 나온 곱창기름에 감자 · 버섯 · 양파 · 부추 순으로 구우면 끝!",
+              "곱창은 소팔소 제품 사시면",
+              "실패할 일이 거의 없습니다 😆",
+              "기름에 구운 감자랑 버섯이 진짜 맛있어요."
+            ]
+          }
+        ],
+        "how": [
+          "곱창을 돌돌 말아 먼저 굽고",
+          "나온 곱창기름에 감자·버섯·양파·부추 순으로 굽습니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.08 술이 술술 들어가는 술안주편",
+            "url": "https://www.instagram.com/p/DfLXUm3E4CM/?dlrf=bHp5aGlrMW90ZW53",
+            "ep_id": "ep_1a9dc5534b"
+          },
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.04 토마토콩피 샌드위치, 아롱사태 수육 등",
+            "url": "https://www.instagram.com/p/DZa-Rr4k8JH/?igsh=b2d4eGxxNjc4eWd1",
+            "ep_id": "ep_17f905660e"
+          }
+        ]
+      },
+      {
+        "id": "menu_a55ad21ba9",
+        "name": "미트클레버 대구막창",
+        "tags": [
+          "EP.09"
+        ],
+        "lead": "제가 대구 사람이라 막부심이 좀 있는데 요 제품 좀 괜찮더라고요?!",
+        "thumb": "./images/menus/ep09-1/thumb.jpg",
+        "photo": "./images/menus/ep09-1/p1.jpg",
+        "photos": [
+          "./images/menus/ep09-1/p2.jpg"
+        ],
+        "story": "잡내 없이 깔끔한 맛! 양은 쬐금 적어요\n겁부부님 영상에서 추천하길래 사봤는데 역시 👍",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+          "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+          "ep_id": "ep_49e0b007d4"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "달군 팬이나 석쇠에 막창을 올리고",
+          "자주 뒤집어 가며 노릇해질 때까지 굽습니다",
+          "채소를 같이 구워 곁들입니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+            "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+            "ep_id": "ep_49e0b007d4"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "소곱창",
+        "items": [
+          "곱창",
+          "막창",
+          "부추",
+          "감자",
+          "버섯",
+          "양파"
+        ]
+      },
+      {
+        "label": "대구막창",
+        "items": [
+          "미트클레버 대구막창"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "소곱창",
+        "a": "m1"
+      },
+      {
+        "s": "곱창구이-한판",
+        "a": "m1"
+      },
+      {
+        "s": "미트클레버-대구막창",
+        "a": "m2"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
+    "id": "menu_set_samgyeop",
+    "name": "삼겹살 구이·수육",
+    "meal": "저녁",
+    "lead": "팬에 구운 삼겹살과 난로에 올려 둔 수육이에요.",
+    "thumb": "./images/menus/ep09-2/thumb.jpg",
+    "photo": "./images/menus/ep09-2/p1.jpg",
+    "parts": [
+      {
+        "id": "menu_1d7b42ce5a",
+        "name": "삼겹살",
+        "tags": [
+          "EP.05"
+        ],
+        "lead": "설명이 필요한가요.",
+        "thumb": "./images/menus/ep05-5/thumb.jpg",
+        "photo": "./images/menus/ep05-5/p1.jpg",
+        "photos": [
+          "./images/menus/ep05-5/p2.jpg"
+        ],
+        "story": "캠핑은 고기서 고기죠 🥩",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.05 불닭냉면, 오징어감자전, 염통꼬치 등",
+          "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
+          "ep_id": "ep_9032e63bcd"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "달군 팬에 삼겹살을 올려 앞뒤로 굽고",
+          "양파 같은 채소를 같이 굽습니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.05 불닭냉면, 오징어감자전, 염통꼬치 등",
+            "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
+            "ep_id": "ep_9032e63bcd"
+          }
+        ]
+      },
+      {
+        "id": "menu_1969d37c27",
+        "name": "삼겹수육",
+        "tags": [
+          "EP.09"
+        ],
+        "lead": "가끔 요리하기 귀찮을 때 있잖아요...",
+        "thumb": "./images/menus/ep09-2/thumb.jpg",
+        "photo": "./images/menus/ep09-2/p1.jpg",
+        "story": "그냥 화목난로에 올려두고 불멍하세요ㅎㅎ\n그러면 어느 순간 완성!",
+        "from": {
+          "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+          "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+          "ep_id": "ep_49e0b007d4"
+        },
+        "published": true,
+        "created_at": "2026-12-30T04:39:04.000Z",
+        "updated_at": "2026-12-30T04:44:15.000Z",
+        "how": [
+          "냄비에 삼겹살을 담아 화목난로 위에 올려 두고",
+          "속까지 푹 익으면 꺼내서",
+          "먹기 좋게 썹니다"
+        ],
+        "froms": [
+          {
+            "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
+            "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
+            "ep_id": "ep_49e0b007d4"
+          }
+        ]
+      }
+    ],
+    "used": [
+      {
+        "label": "삼겹살 구이",
+        "items": [
+          "삼겹살",
+          "양파"
+        ]
+      },
+      {
+        "label": "삼겹수육",
+        "items": [
+          "삼겹살"
+        ]
+      }
+    ],
+    "old": [
+      {
+        "s": "삼겹살",
+        "a": "m1"
+      },
+      {
+        "s": "삼겹수육",
+        "a": "m2"
+      }
+    ],
+    "published": true,
+    "created_at": "2026-12-31T00:00:00.000Z",
+    "updated_at": "2026-12-31T00:00:00.000Z"
+  },
+  {
     "id": "menu_0a85281c4a",
     "name": "그릭요거트 트리",
+    "meal": "안주·디저트",
     "tags": [
       "크리스마스 캠핑"
     ],
@@ -77,6 +1676,7 @@
   {
     "id": "menu_33b71a5297",
     "name": "귤 리스 샐러드",
+    "meal": "안주·디저트",
     "tags": [
       "크리스마스 캠핑"
     ],
@@ -153,6 +1753,7 @@
   {
     "id": "menu_405b592e5f",
     "name": "새우 감바스",
+    "meal": "안주·디저트",
     "tags": [
       "크리스마스 캠핑"
     ],
@@ -227,6 +1828,7 @@
   {
     "id": "menu_3cbf9cd1de",
     "name": "브리 치즈 구이",
+    "meal": "안주·디저트",
     "tags": [
       "크리스마스 캠핑"
     ],
@@ -286,175 +1888,9 @@
     "updated_at": "2026-12-30T04:16:33.000Z"
   },
   {
-    "id": "menu_61a39825db",
-    "name": "어묵탕·떡볶이·야채튀김",
-    "tags": [
-      "크리스마스 캠핑"
-    ],
-    "lead": "분식 국룰 조합!",
-    "thumb": "./images/menus/bunsik/thumb.jpg",
-    "photo": "./images/menus/bunsik/photo.jpg",
-    "video": "./images/menus/bunsik/v.mp4",
-    "video_note": "난로 위에서 끓인 어묵탕 · 소리 없음",
-    "story": "야채튀김은 마트에서 산 건데 이게 진짜 맛있었어요.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
-      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
-      "ep_id": "ep_5eda8c7a62"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:16:33.000Z",
-    "updated_at": "2026-12-30T04:16:33.000Z",
-    "how": [
-      "어묵을 꼬치에 꽂아 국물에 넣고 끓입니다",
-      "떡볶이는 옆에서 따로 끓이고",
-      "야채튀김을 곁들여 떡볶이 국물에 찍어 먹습니다"
-    ]
-  },
-  {
-    "id": "menu_320b0145d2",
-    "name": "살치살·토시살 구이와 소고기 라면",
-    "tags": [
-      "크리스마스 캠핑"
-    ],
-    "lead": "캠핑은 고기서 소고기.",
-    "thumb": "./images/menus/beef/thumb.jpg",
-    "photo": "./images/menus/beef/photo.jpg",
-    "photos": [
-      "./images/menus/beef/ramen.jpg"
-    ],
-    "story": "고소한 살치살과 담백한 토시살을 구웠고\n굽다 남은 소고기는 라면에 올려 특식으로 🍜",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
-      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
-      "ep_id": "ep_5eda8c7a62"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:16:33.000Z",
-    "updated_at": "2026-12-30T04:16:33.000Z",
-    "how": [
-      "달군 팬에 살치살과 토시살을 올려 앞뒤로 굽습니다",
-      "먹기 좋게 잘라 먹고",
-      "라면을 끓여 굽고 남은 소고기를 올리면 소고기 라면"
-    ]
-  },
-  {
-    "id": "menu_0d7f83b71d",
-    "name": "난로에 구운 호떡",
-    "tags": [
-      "크리스마스 캠핑"
-    ],
-    "lead": "겨울철에는 역시 호떡이죠!",
-    "thumb": "./images/menus/hotteok/thumb.jpg",
-    "photo": "./images/menus/hotteok/photo.jpg",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 특별편 - 크리스마스",
-      "url": "https://www.instagram.com/p/DhjGc6eo5Gr/",
-      "ep_id": "ep_5eda8c7a62"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:16:33.000Z",
-    "updated_at": "2026-12-30T04:16:33.000Z",
-    "how": [
-      "호떡을 난로 위에 올려 한 번 굽고",
-      "토치로 겉을 한 번 더 구워 바삭하게 만듭니다"
-    ]
-  },
-  {
-    "id": "menu_83938a15b9",
-    "name": "어묵꼬치 쉽게 꽂기",
-    "tags": [
-      "꿀팁"
-    ],
-    "lead": "납작한 오뎅 하나하나 끼울 필요 없이 겹쳐서 꼬치 꽂고 칼로 자르면 끝!",
-    "thumb": "./images/menus/odeng/thumb.jpg",
-    "photo": "./images/menus/odeng/p7.jpg",
-    "photos": [
-      "./images/menus/odeng/p4.jpg",
-      "./images/menus/odeng/p6.jpg",
-      "./images/menus/odeng/p8.jpg"
-    ],
-    "story": "가운데 컵 하나 꾹 눌러주면\n꼬치도 쓰러지지 않고 정말 간편하네요 🍢",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 인스타 먹잘알 천재들 영상 보고 따라 해 봤는데요!",
-      "url": "https://www.instagram.com/reel/DhEJeadhWo1/",
-      "ep_id": "ep_fcface3feb"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "steps": [
-      {
-        "img": "./images/menus/odeng/p1.jpg",
-        "text": "납작한 오뎅을 겹쳐서 꼬치를 꽂고"
-      },
-      {
-        "img": "./images/menus/odeng/p2.jpg",
-        "text": "칼로 자르면 끝!"
-      },
-      {
-        "img": "./images/menus/odeng/p5.jpg",
-        "text": "가운데 컵 하나 꾹 눌러주면 꼬치도 쓰러지지 않아요"
-      }
-    ],
-    "video": "./images/menus/odeng/v.mp4",
-    "video_ratio": "9/16",
-    "video_note": "올린 릴스 · 소리 없음"
-  },
-  {
-    "id": "menu_a55ad21ba9",
-    "name": "미트클레버 대구막창",
-    "tags": [
-      "EP.09"
-    ],
-    "lead": "제가 대구 사람이라 막부심이 좀 있는데 요 제품 좀 괜찮더라고요?!",
-    "thumb": "./images/menus/ep09-1/thumb.jpg",
-    "photo": "./images/menus/ep09-1/p1.jpg",
-    "photos": [
-      "./images/menus/ep09-1/p2.jpg"
-    ],
-    "story": "잡내 없이 깔끔한 맛! 양은 쬐금 적어요\n겁부부님 영상에서 추천하길래 사봤는데 역시 👍",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
-      "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
-      "ep_id": "ep_49e0b007d4"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "달군 팬이나 석쇠에 막창을 올리고",
-      "자주 뒤집어 가며 노릇해질 때까지 굽습니다",
-      "채소를 같이 구워 곁들입니다"
-    ]
-  },
-  {
-    "id": "menu_1969d37c27",
-    "name": "삼겹수육",
-    "tags": [
-      "EP.09"
-    ],
-    "lead": "가끔 요리하기 귀찮을 때 있잖아요...",
-    "thumb": "./images/menus/ep09-2/thumb.jpg",
-    "photo": "./images/menus/ep09-2/p1.jpg",
-    "story": "그냥 화목난로에 올려두고 불멍하세요ㅎㅎ\n그러면 어느 순간 완성!",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
-      "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
-      "ep_id": "ep_49e0b007d4"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "냄비에 삼겹살을 담아 화목난로 위에 올려 두고",
-      "속까지 푹 익으면 꺼내서",
-      "먹기 좋게 썹니다"
-    ]
-  },
-  {
     "id": "menu_a4d7d8b6a7",
     "name": "샤브샤브 & 월남쌈",
+    "meal": "저녁",
     "tags": [
       "EP.09"
     ],
@@ -480,34 +1916,9 @@
     ]
   },
   {
-    "id": "menu_37628d2b5a",
-    "name": "니뽕내뽕 크뽕",
-    "tags": [
-      "EP.09"
-    ],
-    "lead": "크리미하면서도 칼칼한 맛!",
-    "thumb": "./images/menus/ep09-4/thumb.jpg",
-    "photo": "./images/menus/ep09-4/p1.jpg",
-    "photos": [
-      "./images/menus/ep09-4/p2.jpg"
-    ],
-    "story": "짬뽕과 크림 스파게티의 중간쯤?!\n이번이 세 번째인데 이 메뉴는 진짜 강추!",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
-      "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
-      "ep_id": "ep_49e0b007d4"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "팬에 소스와 면을 넣고",
-      "저어 가며 끓이면 끝"
-    ]
-  },
-  {
     "id": "menu_48c9b59224",
     "name": "훈제오리고기",
+    "meal": "저녁",
     "tags": [
       "EP.09"
     ],
@@ -532,80 +1943,9 @@
     ]
   },
   {
-    "id": "menu_a3977b6d86",
-    "name": "외할머니댁 차돌 된장찌개",
-    "tags": [
-      "EP.09"
-    ],
-    "lead": "고기엔 된장, 국룰이죠!",
-    "thumb": "./images/menus/ep09-6/thumb.jpg",
-    "photo": "./images/menus/ep09-6/p1.jpg",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
-      "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
-      "ep_id": "ep_49e0b007d4"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "냄비에 내용물을 넣고",
-      "한소끔 끓이면 끝"
-    ]
-  },
-  {
-    "id": "menu_61b82e2d51",
-    "name": "호떡당 꿀호떡",
-    "tags": [
-      "EP.09"
-    ],
-    "lead": "아침은 커피랑 간편하게!",
-    "thumb": "./images/menus/ep09-7/thumb.jpg",
-    "photo": "./images/menus/ep09-7/p1.jpg",
-    "photos": [
-      "./images/menus/ep09-7/p2.jpg"
-    ],
-    "story": "최근에 진짜 괜찮다는 호떡 밀키트를 봤는데\n다음에는 그거 먹어볼게요!",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
-      "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
-      "ep_id": "ep_49e0b007d4"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "팬이나 난로 위에 호떡을 올리고",
-      "앞뒤로 뒤집어 가며 따뜻하게 굽습니다"
-    ]
-  },
-  {
-    "id": "menu_36a8985c84",
-    "name": "군고구마",
-    "tags": [
-      "EP.09"
-    ],
-    "lead": "역시 겨울 하면 군고구마죠~",
-    "thumb": "./images/menus/ep09-8/thumb.jpg",
-    "photo": "./images/menus/ep09-8/p1.jpg",
-    "story": "불멍하면서 고구마 하나 까먹으면 🥰",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.09 겨울 캠핑 메뉴 8가지",
-      "url": "https://www.instagram.com/p/Dga8wjMEzg2/?dmpr=YWNuZGZoenFmZjkx",
-      "ep_id": "ep_49e0b007d4"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "고구마를 포일에 싸서",
-      "난로나 숯불 곁에 두고 가끔 돌려 줍니다",
-      "젓가락이 쑥 들어가면 완성"
-    ]
-  },
-  {
     "id": "menu_ce456bd9e4",
     "name": "오돌뼈 + 어묵꼬치",
+    "meal": "안주·디저트",
     "tags": [
       "EP.08"
     ],
@@ -631,37 +1971,9 @@
     ]
   },
   {
-    "id": "menu_fcc9fa8d09",
-    "name": "숯불 등갈비",
-    "tags": [
-      "EP.08"
-    ],
-    "lead": "한 번 삶아둔 등갈비를 숯불에 노릇하게.",
-    "thumb": "./images/menus/ep08-2/thumb.jpg",
-    "photo": "./images/menus/ep08-2/p1.jpg",
-    "photos": [
-      "./images/menus/ep08-2/p2.jpg",
-      "./images/menus/ep08-2/p3.jpg"
-    ],
-    "story": "제 맘대로 만들어본 소스에 푹 찍어 먹으니…👍\n최근에 소개해드린 카시오페아 화로대에서 구웠어요.\n소스는 모짜렐라와 체다 치즈에\n매운 고추를 쫑쫑 썰어 넣고 불닭소스를 조금 🌶️",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.08 술이 술술 들어가는 술안주편",
-      "url": "https://www.instagram.com/p/DfLXUm3E4CM/?dlrf=bHp5aGlrMW90ZW53",
-      "ep_id": "ep_1a9dc5534b"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "등갈비를 미리 한 번 삶아 두고",
-      "숯불에 올려 겉이 노릇해질 때까지 굽습니다",
-      "소스는 모짜렐라와 체다 치즈에 매운 고추를 썰어 넣고 불닭소스를 조금 넣어 녹입니다",
-      "구운 등갈비를 소스에 푹 찍어 먹습니다"
-    ]
-  },
-  {
     "id": "menu_ce39f2de0a",
     "name": "닭날개 직화구이",
+    "meal": "안주·디저트",
     "tags": [
       "EP.08"
     ],
@@ -688,120 +2000,9 @@
     ]
   },
   {
-    "id": "menu_a10934933c",
-    "name": "소곱창",
-    "tags": [
-      "EP.08"
-    ],
-    "lead": "곱창에 막창까지 노릇하게 구워서 한 점씩 먹다 보면 술이 술술~",
-    "thumb": "./images/menus/ep08-4/thumb.jpg",
-    "photo": "./images/menus/ep08-4/p1.jpg",
-    "photos": [
-      "./images/menus/ep08-4/p2.jpg"
-    ],
-    "story": "소곱창은 제가 먹어본 것 중엔\n소팔소곱창이 제일 괜찮더라고요.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.08 술이 술술 들어가는 술안주편",
-      "url": "https://www.instagram.com/p/DfLXUm3E4CM/?dlrf=bHp5aGlrMW90ZW53",
-      "ep_id": "ep_1a9dc5534b"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "달군 팬에 곱창과 막창을 올려 노릇하게 굽고",
-      "부추를 올려 같이 익혀 먹습니다"
-    ]
-  },
-  {
-    "id": "menu_d32aeb2396",
-    "name": "토리야 모듬꼬치",
-    "tags": [
-      "토리야"
-    ],
-    "lead": "숯불에 노릇하게 구운 꼬치는 역시 🔥",
-    "thumb": "./images/menus/toriya2-1/thumb.jpg",
-    "photo": "./images/menus/toriya2-1/p1.jpg",
-    "ad": "협찬",
-    "photos": [
-      "./images/menus/toriya2-1/p2.jpg",
-      "./images/menus/toriya2-1/p3.jpg"
-    ],
-    "story": "평소 즐겨 먹는 토리야 꼬치에 야끼소바랑 카레까지 더해봤는데요.\n점심은 야끼소바, 저녁은 꼬치, 아침은 카레까지.\n1박 2일 캠핑이 든든하더라고요 😋",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
-      "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
-      "ep_id": "ep_50ef68e449"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "video": "./images/menus/toriya2-1/v.mp4",
-    "video_note": "숯불에 굽는 장면 · 소리 없음",
-    "how": [
-      "숯불 위 석쇠에 꼬치를 올리고",
-      "타지 않게 자주 돌려 가며 굽습니다",
-      "유즈코쇼를 곁들입니다"
-    ]
-  },
-  {
-    "id": "menu_e2f7670dd4",
-    "name": "토리야 야끼소바",
-    "tags": [
-      "토리야"
-    ],
-    "lead": "야끼소바는 2인분인데 양도 넉넉하고, 일본에서는 빵에도 넣어 먹길래 따라 해봤더니 이것도 별미네요 🤍",
-    "thumb": "./images/menus/toriya2-2/thumb.jpg",
-    "photo": "./images/menus/toriya2-2/p1.jpg",
-    "ad": "협찬",
-    "photos": [
-      "./images/menus/toriya2-2/p2.jpg",
-      "./images/menus/toriya2-2/p3.jpg"
-    ],
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
-      "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
-      "ep_id": "ep_50ef68e449"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "팬에 면과 재료를 넣어 볶다가",
-      "소스를 넣고 한 번 더 볶습니다",
-      "빵 사이에 넣어 먹어도 별미"
-    ]
-  },
-  {
-    "id": "menu_74e389eac3",
-    "name": "토리야 카레",
-    "tags": [
-      "토리야"
-    ],
-    "lead": "카레는 전자레인지에 돌려도 되지만 저는 화목난로 위에서 중탕으로 보글보글.",
-    "thumb": "./images/menus/toriya2-3/thumb.jpg",
-    "photo": "./images/menus/toriya2-3/p1.jpg",
-    "ad": "협찬",
-    "photos": [
-      "./images/menus/toriya2-3/p2.jpg"
-    ],
-    "story": "밥에 붓고 계란프라이 하나 올리면 끝 🍛",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치, 소바, 커리",
-      "url": "https://www.instagram.com/p/DeKwSVWk4Cp/?stkn=MXJvODB3NXVzaDVyZw==",
-      "ep_id": "ep_50ef68e449"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "카레를 화목난로 위에서 중탕으로 데우고",
-      "밥에 붓고 계란프라이를 하나 올립니다"
-    ]
-  },
-  {
     "id": "menu_28f1447acc",
     "name": "수제 햄버거",
+    "meal": "점심",
     "tags": [
       "EP.07"
     ],
@@ -827,35 +2028,9 @@
     ]
   },
   {
-    "id": "menu_6d56f6f76f",
-    "name": "크로플",
-    "tags": [
-      "EP.07"
-    ],
-    "lead": "와플팬에 노릇하게 구운 크로플 🥐",
-    "thumb": "./images/menus/ep07-2/thumb.jpg",
-    "photo": "./images/menus/ep07-2/p1.jpg",
-    "photos": [
-      "./images/menus/ep07-2/p2.jpg"
-    ],
-    "story": "바삭바삭하게 굽는 데 오래 걸리지만\n아침에 커피랑 같이 먹으면 여기가 고급 브런치 가게♥️",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.07 간단한 밥도둑보다 제철 해산물까지",
-      "url": "https://www.instagram.com/p/Dd4xAclE245/?stkn=Y3F6bHB4YzIwbG00",
-      "ep_id": "ep_6204817193"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "크루아상 반죽을 와플팬에 넣고",
-      "약한 불에서 앞뒤로 뒤집어 가며",
-      "바삭해질 때까지 천천히 굽습니다"
-    ]
-  },
-  {
     "id": "menu_7835b3699d",
     "name": "멸치 고추다짐이 김밥",
+    "meal": "점심",
     "tags": [
       "EP.07"
     ],
@@ -885,6 +2060,7 @@
   {
     "id": "menu_f2ba890537",
     "name": "꽃게구이",
+    "meal": "저녁",
     "tags": [
       "EP.07"
     ],
@@ -909,6 +2085,7 @@
   {
     "id": "menu_096cb0f43b",
     "name": "대왕 갑오징어",
+    "meal": "안주·디저트",
     "tags": [
       "EP.07"
     ],
@@ -937,6 +2114,7 @@
   {
     "id": "menu_cc20223ce3",
     "name": "추석 음식",
+    "meal": "저녁",
     "tags": [
       "EP.07"
     ],
@@ -962,38 +2140,9 @@
     ]
   },
   {
-    "id": "menu_8bd2f0b81c",
-    "name": "토리야 꼬치구이",
-    "tags": [
-      "토리야"
-    ],
-    "lead": "요즘 같은 날씨엔 숯불에 요리하기 딱 좋죠🔥",
-    "thumb": "./images/menus/toriya1-1/thumb.jpg",
-    "photo": "./images/menus/toriya1-1/p1.jpg",
-    "ad": "협찬",
-    "photos": [
-      "./images/menus/toriya1-1/p2.jpg",
-      "./images/menus/toriya1-1/p3.jpg",
-      "./images/menus/toriya1-1/p4.jpg"
-    ],
-    "story": "평소에도 직접 사 먹는 토리야 꼬치,\n함께 온 유즈코쇼도 꼬치와 쇼가야키 둘 다 잘 어울렸어요.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · 토리야 꼬치구이, 쇼가야끼",
-      "url": "https://www.instagram.com/p/DdmpsAAEyUT/?stkn=MXJyM2U5ZmZrdWJiYQ==",
-      "ep_id": "ep_095af5c90f"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "숯불 위 석쇠에 꼬치를 올리고",
-      "타지 않게 자주 돌려 가며 굽습니다",
-      "유즈코쇼를 곁들입니다"
-    ]
-  },
-  {
     "id": "menu_928908d261",
     "name": "토리야 쇼가야키",
+    "meal": "점심",
     "tags": [
       "토리야"
     ],
@@ -1025,6 +2174,7 @@
   {
     "id": "menu_9f1579b5dc",
     "name": "무화과 오픈샌드",
+    "meal": "아침·브런치",
     "tags": [
       "단편"
     ],
@@ -1070,6 +2220,7 @@
   {
     "id": "menu_0159df7547",
     "name": "아구꼬리불고기",
+    "meal": "저녁",
     "tags": [
       "단편"
     ],
@@ -1100,33 +2251,9 @@
     ]
   },
   {
-    "id": "menu_6667181047",
-    "name": "순두부찌개",
-    "tags": [
-      "EP.06"
-    ],
-    "lead": "캠핑 가서 직접 먹어보고 다음에 또 해먹고 싶은 메뉴들만 모아봤습니다😋",
-    "thumb": "./images/menus/ep06-1/thumb.jpg",
-    "photo": "./images/menus/ep06-1/p1.jpg",
-    "photos": [
-      "./images/menus/ep06-1/p2.jpg"
-    ],
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
-      "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
-      "ep_id": "ep_2e981e7834"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "냄비에 양념과 물을 넣고 끓이다가",
-      "순두부를 넣고 한소끔 더 끓입니다"
-    ]
-  },
-  {
     "id": "menu_638a5e2972",
     "name": "쭈꾸미 대패삼겹",
+    "meal": "저녁",
     "tags": [
       "EP.06"
     ],
@@ -1154,6 +2281,7 @@
   {
     "id": "menu_246b1d2fbf",
     "name": "무침회 + 납작만두",
+    "meal": "저녁",
     "tags": [
       "EP.06"
     ],
@@ -1178,107 +2306,9 @@
     ]
   },
   {
-    "id": "menu_7b37f5a212",
-    "name": "딸기 그릭요거트",
-    "tags": [
-      "EP.06"
-    ],
-    "lead": "캠핑 가서 직접 먹어보고 다음에 또 해먹고 싶은 메뉴들만 모아봤습니다😋",
-    "thumb": "./images/menus/ep06-4/thumb.jpg",
-    "photo": "./images/menus/ep06-4/p1.jpg",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
-      "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
-      "ep_id": "ep_2e981e7834"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "그릭요거트를 그릇에 담고",
-      "딸기를 곁들여 올립니다"
-    ]
-  },
-  {
-    "id": "menu_f852a3357b",
-    "name": "대패비빔면 양파쌈",
-    "tags": [
-      "EP.06"
-    ],
-    "lead": "캠핑 가서 직접 먹어보고 다음에 또 해먹고 싶은 메뉴들만 모아봤습니다😋",
-    "thumb": "./images/menus/ep06-5/thumb.jpg",
-    "photo": "./images/menus/ep06-5/p1.jpg",
-    "photos": [
-      "./images/menus/ep06-5/p2.jpg"
-    ],
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
-      "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
-      "ep_id": "ep_2e981e7834"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "대패삼겹살을 굽고",
-      "비빔면을 삶아 찬물에 헹궈 비빕니다",
-      "양파에 고기와 비빔면을 올려 싸 먹습니다"
-    ]
-  },
-  {
-    "id": "menu_a0f6082e9c",
-    "name": "닭발 + 바지락탕 + 순대계란전",
-    "tags": [
-      "EP.06"
-    ],
-    "lead": "캠핑 가서 직접 먹어보고 다음에 또 해먹고 싶은 메뉴들만 모아봤습니다😋",
-    "thumb": "./images/menus/ep06-6/thumb.jpg",
-    "photo": "./images/menus/ep06-6/p1.jpg",
-    "photos": [
-      "./images/menus/ep06-6/p2.jpg"
-    ],
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
-      "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
-      "ep_id": "ep_2e981e7834"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "닭발은 팬에 볶아 데우고",
-      "바지락은 물에 넣어 입이 벌어질 때까지 끓입니다",
-      "순대는 달걀물을 입혀 팬에 부칩니다"
-    ]
-  },
-  {
-    "id": "menu_5b29accdf6",
-    "name": "등갈비구이",
-    "tags": [
-      "EP.06"
-    ],
-    "lead": "캠핑 가서 직접 먹어보고 다음에 또 해먹고 싶은 메뉴들만 모아봤습니다😋",
-    "thumb": "./images/menus/ep06-7/thumb.jpg",
-    "photo": "./images/menus/ep06-7/p1.jpg",
-    "photos": [
-      "./images/menus/ep06-7/p2.jpg"
-    ],
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.06 무침회+납작만두, 대패비빔면 양파쌈 등",
-      "url": "https://www.instagram.com/p/DcRziqkk2Zs/?igsi=MTAxd3FvNjlla2xocA==",
-      "ep_id": "ep_2e981e7834"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "등갈비를 그릴에 올리고",
-      "뒤집어 가며 속까지 굽습니다"
-    ]
-  },
-  {
     "id": "menu_398b71fa68",
     "name": "리얼멜론아이스크림 (통멜론 빙수)",
+    "meal": "안주·디저트",
     "tags": [
       "단편"
     ],
@@ -1339,6 +2369,7 @@
   {
     "id": "menu_9d407bad1f",
     "name": "오징어감자전",
+    "meal": "안주·디저트",
     "tags": [
       "EP.05"
     ],
@@ -1366,6 +2397,7 @@
   {
     "id": "menu_7e55ef6c4e",
     "name": "조돌탕",
+    "meal": "안주·디저트",
     "tags": [
       "EP.05"
     ],
@@ -1392,6 +2424,7 @@
   {
     "id": "menu_351a541bfd",
     "name": "불닭냉면",
+    "meal": "점심",
     "tags": [
       "EP.05"
     ],
@@ -1417,61 +2450,9 @@
     ]
   },
   {
-    "id": "menu_ae245a0db4",
-    "name": "참외그릭요거트",
-    "tags": [
-      "EP.05"
-    ],
-    "lead": "맛도 좋고, 예쁘고, 만들기도 쉽고.",
-    "thumb": "./images/menus/ep05-4/thumb.jpg",
-    "photo": "./images/menus/ep05-4/p1.jpg",
-    "photos": [
-      "./images/menus/ep05-4/p2.jpg"
-    ],
-    "story": "참외 씨 파낸 자리에\n그릭요거트 채우고\n올리브오일만 둘러주면 끝.\n마땅히 세팅할 그릇이 없어서\n최근에 산 그리들에 올려봤는데\n잘 어울리나요?ㅎㅎ",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.05 불닭냉면, 오징어감자전, 염통꼬치 등",
-      "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
-      "ep_id": "ep_9032e63bcd"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "참외를 반으로 갈라 씨를 파내고",
-      "그 자리에 그릭요거트를 채웁니다",
-      "썰어서 담고 올리브오일을 두릅니다"
-    ]
-  },
-  {
-    "id": "menu_1d7b42ce5a",
-    "name": "삼겹살",
-    "tags": [
-      "EP.05"
-    ],
-    "lead": "설명이 필요한가요.",
-    "thumb": "./images/menus/ep05-5/thumb.jpg",
-    "photo": "./images/menus/ep05-5/p1.jpg",
-    "photos": [
-      "./images/menus/ep05-5/p2.jpg"
-    ],
-    "story": "캠핑은 고기서 고기죠 🥩",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.05 불닭냉면, 오징어감자전, 염통꼬치 등",
-      "url": "https://www.instagram.com/p/Dai-Bugk-qb/?igsh=MWgweDlycHA1ZWwwag==",
-      "ep_id": "ep_9032e63bcd"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "달군 팬에 삼겹살을 올려 앞뒤로 굽고",
-      "양파 같은 채소를 같이 굽습니다"
-    ]
-  },
-  {
     "id": "menu_7e50b308c3",
     "name": "염통꼬치",
+    "meal": "안주·디저트",
     "tags": [
       "EP.05"
     ],
@@ -1499,6 +2480,7 @@
   {
     "id": "menu_3a1acf86ac",
     "name": "토마토 콩피 샌드위치",
+    "meal": "아침·브런치",
     "tags": [
       "EP.04"
     ],
@@ -1526,6 +2508,7 @@
   {
     "id": "menu_d2686bdaa3",
     "name": "아롱사태 수육전골 + 병천순대",
+    "meal": "저녁",
     "tags": [
       "EP.04"
     ],
@@ -1553,6 +2536,7 @@
   {
     "id": "menu_8ec23ae0aa",
     "name": "모둠생선구이",
+    "meal": "저녁",
     "tags": [
       "EP.04"
     ],
@@ -1578,31 +2562,9 @@
     ]
   },
   {
-    "id": "menu_15eeea5c93",
-    "name": "곱창구이 한판",
-    "tags": [
-      "EP.04"
-    ],
-    "lead": "곱창을 돌돌 말아 먼저 구워준 다음, 나온 곱창기름에 감자 · 버섯 · 양파 · 부추 순으로 구우면 끝!",
-    "thumb": "./images/menus/ep04-4/thumb.jpg",
-    "photo": "./images/menus/ep04-4/p1.jpg",
-    "story": "곱창은 소팔소 제품 사시면\n실패할 일이 거의 없습니다 😆\n기름에 구운 감자랑 버섯이 진짜 맛있어요.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.04 토마토콩피 샌드위치, 아롱사태 수육 등",
-      "url": "https://www.instagram.com/p/DZa-Rr4k8JH/?igsh=b2d4eGxxNjc4eWd1",
-      "ep_id": "ep_17f905660e"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "곱창을 돌돌 말아 먼저 굽고",
-      "나온 곱창기름에 감자·버섯·양파·부추 순으로 굽습니다"
-    ]
-  },
-  {
     "id": "menu_450123d4d9",
     "name": "핫샌드위치 + 수프",
+    "meal": "아침·브런치",
     "tags": [
       "EP.04"
     ],
@@ -1631,6 +2593,7 @@
   {
     "id": "menu_19cb3a2eeb",
     "name": "양갈비 직화구이",
+    "meal": "저녁",
     "tags": [
       "EP.03"
     ],
@@ -1664,6 +2627,7 @@
   {
     "id": "menu_4e4de95648",
     "name": "조조칼국수 + 주천묵집 한상",
+    "meal": "점심",
     "tags": [
       "EP.03"
     ],
@@ -1696,6 +2660,7 @@
   {
     "id": "menu_e10f6e3141",
     "name": "참외 샐러드",
+    "meal": "안주·디저트",
     "tags": [
       "EP.03"
     ],
@@ -1738,65 +2703,9 @@
     "updated_at": "2026-12-30T04:44:15.000Z"
   },
   {
-    "id": "menu_644a8e7ccf",
-    "name": "상국이네 떡볶이",
-    "tags": [
-      "EP.03"
-    ],
-    "lead": "부산 해운대 40년 전통 맛집 떡볶이를 캠핑장에서 간편하게 먹을 수 있어서 좋았어요.",
-    "thumb": "./images/menus/ep03-4/thumb.jpg",
-    "photo": "./images/menus/ep03-4/p1.jpg",
-    "photos": [
-      "./images/menus/ep03-4/p2.jpg"
-    ],
-    "ingredients": [
-      "상국이네 떡볶이 밀키트",
-      "어묵꼬치"
-    ],
-    "story": "쿠팡에서 구매했는데 가성비도 괜찮고,\n매운맛 좋아하시는 분들께 추천합니다.\n14일 숙성 소스라 그런지\n맛이 진하고 꽤 중독적이었어요.\n어묵꼬치까지 같이 먹으면\n캠핑 분식 느낌 제대로 납니다.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등",
-      "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
-      "ep_id": "ep_d7955f38a0"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "밀키트의 떡과 소스를 넣고 끓이고",
-      "어묵꼬치를 곁들입니다"
-    ]
-  },
-  {
-    "id": "menu_edcf37f8f5",
-    "name": "컵라면 + 베테랑 김치만두",
-    "tags": [
-      "EP.03"
-    ],
-    "lead": "물놀이 후 라면은 국룰이죠 🤤",
-    "thumb": "./images/menus/ep03-5/thumb.jpg",
-    "photo": "./images/menus/ep03-5/p1.jpg",
-    "ingredients": [
-      "농심 육개장",
-      "베테랑 김치만두"
-    ],
-    "story": "이날은 농심 육개장에\n전주 베테랑칼국수 김치만두를 같이 먹었는데\n조합이 진짜 좋았어요.\n베테랑 만두는 개인적으로\n고기만두보다 김치만두가 훨씬 맛있어서\n김치만두로 추천드립니다.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.03 양갈비 구이, 조조칼국수, 참외샐러드 등",
-      "url": "https://www.instagram.com/p/DYnZcRPE3Lb/?igsh=OWZxc214enF6cGRk",
-      "ep_id": "ep_d7955f38a0"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "컵라면에 끓는 물을 붓고",
-      "김치만두를 데워 같이 먹습니다"
-    ]
-  },
-  {
     "id": "menu_397280cd8f",
     "name": "서브웨이 샐러드 + 또르띠야",
+    "meal": "아침·브런치",
     "tags": [
       "EP.02"
     ],
@@ -1825,38 +2734,9 @@
     ]
   },
   {
-    "id": "menu_9811d328d7",
-    "name": "훈제등갈비",
-    "tags": [
-      "EP.02"
-    ],
-    "lead": "캠핑은 숯요리가 제맛이지만… 귀찮죠 😂",
-    "thumb": "./images/menus/ep02-2/thumb.jpg",
-    "photo": "./images/menus/ep02-2/p1.jpg",
-    "photos": [
-      "./images/menus/ep02-2/p2.jpg"
-    ],
-    "ingredients": [
-      "등갈비",
-      "꾸버스 훈제박스"
-    ],
-    "story": "꾸버스 훈제박스 하나면 그냥 해결입니다\n간장양념에 재워서 넣어주면 끝!",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
-      "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
-      "ep_id": "ep_c2e684a351"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "등갈비를 간장양념에 재워 두고",
-      "훈제박스에 넣어 익힙니다"
-    ]
-  },
-  {
     "id": "menu_f0e03c5b7d",
     "name": "두릅튀김",
+    "meal": "안주·디저트",
     "tags": [
       "EP.02"
     ],
@@ -1889,6 +2769,7 @@
   {
     "id": "menu_648a6b9791",
     "name": "에그인헬 + 호밀빵",
+    "meal": "아침·브런치",
     "tags": [
       "EP.02"
     ],
@@ -1923,150 +2804,9 @@
     ]
   },
   {
-    "id": "menu_67567b6244",
-    "name": "닭발 + 어묵탕",
-    "tags": [
-      "EP.02"
-    ],
-    "lead": "불멍하면서 먹기 딱 좋은 야식 조합 🔥",
-    "thumb": "./images/menus/ep02-5/thumb.jpg",
-    "photo": "./images/menus/ep02-5/p1.jpg",
-    "ingredients": [
-      "냉동 닭발",
-      "치즈",
-      "어묵"
-    ],
-    "story": "얼큰한 국물 + 매콤한 닭발 = 계속 들어갑니다 😋",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
-      "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
-      "ep_id": "ep_c2e684a351"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "냉동 닭발을 팬에 볶아 데우고 치즈를 올립니다",
-      "어묵은 국물에 넣어 끓입니다"
-    ]
-  },
-  {
-    "id": "menu_9a5961e0b5",
-    "name": "봄나물 비빔면",
-    "tags": [
-      "EP.02"
-    ],
-    "lead": "남은 봄나물 처리용으로 이거만한 게 없습니다 비빔면이랑 같이 먹으면 조합 미쳤어요 👍",
-    "thumb": "./images/menus/ep02-6/thumb.jpg",
-    "photo": "./images/menus/ep02-6/p1.jpg",
-    "ingredients": [
-      "비빔면",
-      "두릅"
-    ],
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
-      "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
-      "ep_id": "ep_c2e684a351"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "비빔면을 삶아 찬물에 헹궈 비비고",
-      "두릅을 올립니다"
-    ]
-  },
-  {
-    "id": "menu_ff80ee5b37",
-    "name": "황태국",
-    "tags": [
-      "EP.02"
-    ],
-    "lead": "철수 전날 해장용으로 최고입니다 끓이기도 쉽고, 속이 편안해지는 메뉴 👍",
-    "thumb": "./images/menus/ep02-7/thumb.jpg",
-    "photo": "./images/menus/ep02-7/p1.jpg",
-    "ingredients": [
-      "황태",
-      "두부",
-      "참기름",
-      "고추"
-    ],
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.02 두릅 튀김, 등갈비 구이 등",
-      "url": "https://www.instagram.com/p/DX5BnxlE6hr/?igsh=amQzanpudnFjYzJs",
-      "ep_id": "ep_c2e684a351"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "냄비에 참기름을 두르고 황태를 볶다가",
-      "물을 붓고 끓입니다",
-      "두부와 고추를 넣고 한소끔 더 끓입니다"
-    ]
-  },
-  {
-    "id": "menu_678d826208",
-    "name": "꼬치구이",
-    "tags": [
-      "EP.01"
-    ],
-    "lead": "캠핑하면서 몇 번 해먹어봤는데 만족도가 정말 높았던 메뉴입니다.",
-    "thumb": "./images/menus/ep01-1/thumb.jpg",
-    "photo": "./images/menus/ep01-1/p1.jpg",
-    "photos": [
-      "./images/menus/ep01-1/p2.jpg",
-      "./images/menus/ep01-1/p3.jpg"
-    ],
-    "story": "숯에 구워 먹으면 캠핑 느낌도 제대로 나고\n맛도 확실해서 후회 없는 메뉴였어요.\n재료 : #야키토리토리야 구매",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
-      "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
-      "ep_id": "ep_a8b40077ca"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "숯불 위 석쇠에 꼬치를 올리고",
-      "타지 않게 자주 돌려 가며 굽습니다"
-    ]
-  },
-  {
-    "id": "menu_bc7021dbdf",
-    "name": "소고기 직화구이",
-    "tags": [
-      "EP.01"
-    ],
-    "lead": "버너에 구워도 맛있지만 화롯대에 구우면 불맛이 더해져서 훨씬 좋더라구요.",
-    "thumb": "./images/menus/ep01-2/thumb.jpg",
-    "photo": "./images/menus/ep01-2/p1.jpg",
-    "photos": [
-      "./images/menus/ep01-2/p2.jpg"
-    ],
-    "ingredients": [
-      "소고기(등심)",
-      "버터",
-      "허브솔트"
-    ],
-    "story": "가끔은 이렇게 한 번씩 기분 내기에도 좋은 메뉴입니다 :)",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
-      "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
-      "ep_id": "ep_a8b40077ca"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "소고기에 허브솔트를 뿌리고",
-      "화롯대 직화로 앞뒤를 굽습니다",
-      "버터를 올려 마무리합니다"
-    ]
-  },
-  {
     "id": "menu_5ae1773246",
     "name": "소고기 미나리말이찜",
+    "meal": "저녁",
     "tags": [
       "EP.01"
     ],
@@ -2094,97 +2834,6 @@
       "차돌박이에 미나리를 올려 돌돌 말고",
       "버섯과 함께 찜기에 올려",
       "고기가 익을 때까지 찝니다"
-    ]
-  },
-  {
-    "id": "menu_61c8c87110",
-    "name": "크림짬뽕파스타",
-    "tags": [
-      "EP.01"
-    ],
-    "lead": "짬뽕면 특유의 식감에 크림의 부드러운 맛이 더해져서 은근 잘 어울립니다.",
-    "thumb": "./images/menus/ep01-4/thumb.jpg",
-    "photo": "./images/menus/ep01-4/p1.jpg",
-    "photos": [
-      "./images/menus/ep01-4/p2.jpg"
-    ],
-    "story": "조금 더 칼칼하게 드시고 싶으시면\n페페론치노 추가도 추천드려요🔥\n재료 : 컬리에서 #크뽕 구매",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
-      "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
-      "ep_id": "ep_a8b40077ca"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "팬에 소스와 면을 넣고",
-      "저어 가며 끓이면 끝",
-      "칼칼하게 먹고 싶으면 페페론치노를 더합니다"
-    ]
-  },
-  {
-    "id": "menu_9649f48188",
-    "name": "알리올리오 파스타",
-    "tags": [
-      "EP.01"
-    ],
-    "lead": "집에서도 자주 해먹는 메뉴인데 캠핑장에서도 간단하게 해먹기 좋아서 자주 먹게 됩니다.",
-    "thumb": "./images/menus/ep01-5/thumb.jpg",
-    "photo": "./images/menus/ep01-5/p1.jpg",
-    "ingredients": [
-      "파스타면",
-      "올리브오일",
-      "페페론치노",
-      "허브",
-      "소금",
-      "후추"
-    ],
-    "story": "재료도 어렵지 않아서 준비하기 편한 메뉴예요.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
-      "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
-      "ep_id": "ep_a8b40077ca"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "파스타면을 삶고",
-      "팬에 올리브오일과 페페론치노를 넣어 향을 냅니다",
-      "면을 넣어 볶고 소금·후추·허브로 간합니다"
-    ]
-  },
-  {
-    "id": "menu_a1c0f70ab4",
-    "name": "토마토치즈샐러드 + 그릭요거트",
-    "tags": [
-      "EP.01"
-    ],
-    "lead": "아침에 가볍게 먹기 좋은 메뉴입니다.",
-    "thumb": "./images/menus/ep01-6/thumb.jpg",
-    "photo": "./images/menus/ep01-6/p1.jpg",
-    "ingredients": [
-      "샐러드",
-      "방울토마토",
-      "보코치니치즈",
-      "올리브오일",
-      "그릭요거트",
-      "꿀",
-      "견과류"
-    ],
-    "story": "그릭요거트는 집에서 만들어 가져가도 괜찮아서\n간단하게 챙겨 먹기 좋더라구요.",
-    "from": {
-      "title": "또 해먹고 싶은 캠핑 음식 · EP.01 야키토리 토리야 등",
-      "url": "https://www.instagram.com/p/DXUCu6vE6lw/?igsh=eDlvdml3dzFmaHMw",
-      "ep_id": "ep_a8b40077ca"
-    },
-    "published": true,
-    "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T04:44:15.000Z",
-    "how": [
-      "샐러드 채소에 방울토마토와 보코치니치즈를 올리고 올리브오일을 두릅니다",
-      "그릭요거트에는 꿀과 견과류를 올립니다"
     ]
   }
 ]
