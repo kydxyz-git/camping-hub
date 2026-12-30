@@ -285,6 +285,8 @@ dt{font-weight:600}
 .steps img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .steps p{padding:10px 12px 12px;font-size:15px;line-height:1.45;font-weight:600}
 .steps i{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--stamp);font-size:12px;font-style:normal;font-weight:800;margin-right:6px}
+.rcp{padding-left:22px;font-size:15px}
+.rcp li{margin:6px 0}
 .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
 .buy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
@@ -877,13 +879,15 @@ def menu_page(m, slug, menus, slugs, ep_pages):
     desc = f"{name} — 5년차 부부캠퍼 공대남자가 캠핑 가서 직접 만들어 먹은 메뉴. {lead}"[:150]
     canonical = url_of('menus', slug)
     body = [f'<p class="crumb"><a href="{SITE}/menus/">캠핑요리</a></p>', f'<h1>{e(name)}</h1>']
-    badges = ['<span class="badge pick">직접 만든 메뉴</span>'] + [f'<span class="badge line">{e(x)}</span>' for x in (m.get('tags') or [])]
+    badges = ([f'<span class="badge" style="background:#15181A">{e(m["ad"])}</span>'] if m.get('ad') else []) \
+        + ['<span class="badge pick">캠핑요리</span>'] + [f'<span class="badge line">{e(x)}</span>' for x in (m.get('tags') or [])]
     body.append(f'<div class="badges">{"".join(badges)}</div>')
     body.append(f'<p class="lead">{e(lead)}</p>')
     photo = m.get('photo') or m.get('thumb')
     if m.get('video'):
         cap = f'<figcaption>{e(m["video_note"])}</figcaption>' if m.get('video_note') else ''
-        body.append(f'<figure class="hero v"><video src="{e(abs_img(m["video"]))}" poster="{e(abs_img(photo))}" autoplay muted loop playsinline '
+        ratio = f' style="aspect-ratio:{e(m["video_ratio"])}"' if m.get('video_ratio') else ''
+        body.append(f'<figure class="hero v"><video{ratio} src="{e(abs_img(m["video"]))}" poster="{e(abs_img(photo))}" autoplay muted loop playsinline '
                     f'preload="metadata"></video>{cap}</figure>')
     elif photo:
         body.append(f'<figure class="hero v"><img src="{e(abs_img(photo))}" alt="{e(name)}"></figure>')
@@ -893,9 +897,12 @@ def menu_page(m, slug, menus, slugs, ep_pages):
         body.append('<h2>만드는 순서</h2><ol class="steps">' + ''.join(
             f'<li><img src="{e(abs_img(s["img"]))}" alt="{e(name)} 만드는 순서 {i}: {e(s["text"])}" loading="lazy"><p><i>{i}</i>{e(s["text"])}</p></li>'
             for i, s in enumerate(m['steps'], 1)) + '</ol>')
+    rc = m.get('recipe') or {}
+    if rc.get('lines'):
+        body.append(f'<h2>{e(rc.get("title") or "만드는 법")}</h2><ol class="rcp">' + ''.join(f'<li>{e(x)}</li>' for x in rc['lines']) + '</ol>')
     shots = ([photo] if (photo and m.get('video')) else []) + list(m.get('photos') or [])
     if shots:
-        body.append('<h2>완성 사진</h2><div class="shots">' + ''.join(
+        body.append(f'<h2>{"완성 사진" if (m.get("video") or m.get("steps")) else "사진 더 보기"}</h2><div class="shots">' + ''.join(
             f'<img src="{e(abs_img(p))}" alt="{e(name)}" loading="lazy">' for p in shots) + '</div>')
     if (m.get('story') or '').strip():
         body.append('<h2>먹어 보니</h2>' + ''.join(f'<p>{e(p)}</p>' for p in m['story'].split('\n') if p.strip()))
@@ -914,7 +921,9 @@ def menu_page(m, slug, menus, slugs, ep_pages):
             f'<span class="k">{e(b["label"])}</span><span class="n">{e(b["name"])}</span></a></li>' for b in m['buy']) + '</ul>'
             + '<p class="fine">' + (e(m["buy_note"]) + '<br>' if m.get('buy_note') else '')
             + '이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>')
-    sib = [x for x in menus if x['id'] != m['id']][:12]
+    rest = [x for x in menus if x['id'] != m['id']]
+    same = lambda x: (x.get('from') or {}).get('ep_id') == (m.get('from') or {}).get('ep_id')
+    sib = ([x for x in rest if same(x)] + [x for x in rest if not same(x)])[:12]
     if sib:
         body.append('<h2>다른 캠핑요리</h2><div class="mcards">' + ''.join(menu_card(x, slugs) for x in sib) + '</div>')
     about = {'@type': 'Thing', 'name': name}
