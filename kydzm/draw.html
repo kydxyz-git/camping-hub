@@ -44,7 +44,7 @@ aside{position:sticky;top:16px}@media(max-width:860px){aside{position:static}}ca
 <div class="bar"><span id="cnt"></span><span><button class="link" id="allO" type="button">표시 안 한 분 모두 O</button> &nbsp; <button class="link" id="more" type="button">댓글 단 분 모두 보기</button></span></div>
 <ul id="list"></ul></section>
 <aside><canvas id="cv" width="1080" height="1920" role="img" aria-label="추첨 화면"></canvas><div class="go"><p id="who"></p><button class="main" id="draw">추첨하기</button><p id="win" hidden></p><button id="save" hidden>영상 저장</button><label class="file" style="text-align:center">배경 사진 바꾸기<input type="file" id="bg" accept="image/*" hidden></label></div></aside></div>
-</main><script type="module">
+</main><script src="lib/passkey.js?v=261103c"></script><script type="module">
 import { readFollow } from './draw/follow.js?v=261231';
 import { makeScene, toMp4, pick, FPS } from './draw/draw.js?v=261231';
 const $ = i => document.getElementById(i), g = $('cv').getContext('2d', { alpha: false }), LIKE = ['참석', '신청', '응모', '도전', '저요'];
@@ -57,8 +57,10 @@ const say = s => $('msg').textContent = s, kst = s => new Date(+new Date(s) + 32
 // 비밀번호를 바꾸면 index·threads·insights·camp-live·board·mutuals·links와 이 파일의 PASSWORD_HASH를 같이 바꾼다. 뽑은 결과는 저장하지 않는다(사용자 뜻).
 const PASSWORD_HASH = 'fc0d164e3259b5a28b9b7ac489e95e1638ba1bc37a27c2bb07ac7bdb624f1347', AUTH_KEY = 'kydz_admin_authed', RP = 'https://api.github.com/repos/kydxyz-git/cupas';
 const enter = () => { $('login-screen').hidden = true; $('app').hidden = false; setTimeout(list); };
-if (sessionStorage.getItem(AUTH_KEY) === '1') enter(); else $('login-screen').hidden = false;
-$('lf').onsubmit = async e => { e.preventDefault(); const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode($('login-password').value)))].map(x => x.toString(16).padStart(2, '0')).join(''); if (h !== PASSWORD_HASH) return $('login-error').textContent = '비밀번호가 맞지 않습니다'; sessionStorage.setItem(AUTH_KEY, '1'); enter(); };
+// 관리자 로그인과 하나로(사용자 261231 '로그인은 그냥 내꺼기본을 같이 써야지'): camp-live와 같은 방식 — 대시보드에서 로그인했거나 이 브라우저에서 한 번 들어왔으면 안 물음
+const KEEP = 'kydz_camp_authed', pass = () => { sessionStorage.setItem(AUTH_KEY, '1'); enter(); };
+if (sessionStorage.getItem(AUTH_KEY) === '1' || localStorage.getItem(KEEP) === PASSWORD_HASH) pass(); else { $('login-screen').hidden = false; $('login-password').focus(); window.kydzPasskey?.mountLogin(pass); }
+$('lf').onsubmit = async e => { e.preventDefault(); const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode($('login-password').value)))].map(x => x.toString(16).padStart(2, '0')).join(''); if (h !== PASSWORD_HASH) return $('login-error').textContent = '비밀번호가 맞지 않습니다'; localStorage.setItem(KEEP, PASSWORD_HASH); pass(); window.kydzPasskey?.offer(); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function gh(path, o = {}) {
   const tok = localStorage.getItem('kydz_cupas_gh_token') || localStorage.getItem('kydz_admin_gh_token'); if (!tok) throw Error('관리 화면에서 깃허브 토큰을 먼저 넣어 주세요');
