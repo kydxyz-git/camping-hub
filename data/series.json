@@ -766,6 +766,16 @@
     "sort": "created_desc",
     "eps": [
       {
+        "id": "ep_cf5fcd93ad",
+        "ep": 0,
+        "title": "2026년 캠핑, 지도 한 장에 다 담아봤어요",
+        "url": "https://www.instagram.com/reel/DhmGzevTF-f/",
+        "thumb": "./images/series/spring-fall-2026-map-261231.jpg",
+        "published": true,
+        "created_at": "2026-12-31T04:55:55.000Z",
+        "updated_at": "2026-12-31T04:55:55.000Z"
+      },
+      {
         "id": "ep_047b66f749",
         "ep": 0,
         "title": "2026년 다닌 캠핑장 23곳",
