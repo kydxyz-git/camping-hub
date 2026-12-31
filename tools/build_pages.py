@@ -364,7 +364,7 @@ def page(*, title, desc, canonical, og_image, cta, track, body, jsonld=None, og_
 {body}
 <div class="foot">
 <a href="{SITE}/">홈</a><a href="{SITE}/camps/">다녀온 캠핑장</a><a href="{SITE}/gear/">캠핑용품</a><a href="{SITE}/menus/">캠핑요리</a><a href="{SITE}/foods/">추천 먹거리</a><a href="{SITE}/series/">시리즈</a>
-<p>5년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
+<p>6년차 부부캠퍼 공대남자가 직접 다녀오고 써 본 것만 기록합니다.</p>
 </div>
 </div>
 <div class="sticky"><a href="{e(SITE + cta[1])}">{e(cta[0])} →</a></div>
@@ -464,7 +464,7 @@ def camp_page(c, slug, by_region, slugs, eps_by_camp, products, ep_pages):
         desc_bits.append(f"{visits}회 방문")
     if extras:
         desc_bits.append('·'.join(extras[:4]))
-    desc = ' | '.join(desc_bits) + '. ' + (notes[0] if notes else '5년차 부부캠퍼가 직접 다녀온 캠핑장 기록.')
+    desc = ' | '.join(desc_bits) + '. ' + (notes[0] if notes else '6년차 부부캠퍼가 직접 다녀온 캠핑장 기록.')
     desc = desc[:150]
 
     rows = []
@@ -655,10 +655,10 @@ def product_page(p, slug, kind, cat_label, siblings, slugs):
     section_name = '캠핑용품' if is_gear else '추천 먹거리'
     if is_gear:
         lead = f"공대남자가 캠핑에서 실제로 쓰는 {cat_label} 장비, {name}입니다."
-        desc = f"{name} — 5년차 부부캠퍼 공대남자가 실제로 챙겨 다니는 {cat_label} 캠핑용품."
+        desc = f"{name} — 6년차 부부캠퍼 공대남자가 실제로 챙겨 다니는 {cat_label} 캠핑용품."
     else:
         lead = f"캠핑 가서 먹어 본 {name}입니다. 다시 살 만했던 것만 기록합니다."
-        desc = f"{name} — 5년차 부부캠퍼 공대남자가 캠핑에서 먹어 보고 다시 살 만했던 먹거리."
+        desc = f"{name} — 6년차 부부캠퍼 공대남자가 캠핑에서 먹어 보고 다시 살 만했던 먹거리."
     if p.get('pick'):
         lead += ' 공대남자 추천 제품입니다.'
     if p.get('desc'):
@@ -805,7 +805,7 @@ def ep_page(s, s_slug, x, e_slug, st, eps, e_slugs, camps_by_id, camp_slugs):
 def series_page(s, slug, eps, e_slugs, camps_by_id, camp_slugs, others, slugs):
     name = s['name']
     titles = [x['title'].strip() for x in eps]
-    lead = f"5년차 부부캠퍼 공대남자의 '{name}' 시리즈 {len(eps)}편을 한곳에 모았습니다."
+    lead = f"6년차 부부캠퍼 공대남자의 '{name}' 시리즈 {len(eps)}편을 한곳에 모았습니다."
     desc = f"{name} {len(eps)}편 — " + ' / '.join(titles)
     desc = desc if len(desc) <= 150 else desc[:149] + '…'
     body = [f'<p class="crumb"><a href="{SITE}/series/">시리즈</a></p>', f'<h1>{e(name)}</h1>', f'<p class="lead">{e(lead)}</p>']
@@ -949,7 +949,7 @@ def menu_page(m, slug, menus, slugs, ep_pages):
     if own.startswith('캠핑 가서 직접 먹어보고 다음에 또 해먹고 싶은'):  # 여러 메뉴에 똑같이 붙는 인사 문장은 화면에 안 보임(261231)
         own = ''
     lead = own or f"캠핑 가서 직접 만들어 먹은 {name}입니다."  # 검색 설명용
-    desc = f"{name} — 5년차 부부캠퍼 공대남자가 캠핑 가서 직접 만들어 먹은 메뉴. {lead}"[:150]
+    desc = f"{name} — 6년차 부부캠퍼 공대남자가 캠핑 가서 직접 만들어 먹은 메뉴. {lead}"[:150]
     canonical = url_of('menus', slug)
     body = [f'<p class="crumb"><a href="{SITE}/menus/">캠핑요리</a></p>', f'<h1>{e(name)}</h1>']
     badges = ([f'<span class="badge" style="background:#15181A">{e(m["ad"])}</span>'] if m.get('ad') else []) \
@@ -1149,7 +1149,7 @@ def main():
     region_order += [r for r in by_region if r not in region_order]
     write('camps/index.html', hub_page(
         hub='camps', title='다녀온 캠핑장 전체 목록', h1='다녀온 캠핑장',
-        lead=f'5년차 부부캠퍼 공대남자가 직접 다녀온 캠핑장 {len(camps)}곳의 기록입니다. 지역별로 정리했습니다.',
+        lead=f'6년차 부부캠퍼 공대남자가 직접 다녀온 캠핑장 {len(camps)}곳의 기록입니다. 지역별로 정리했습니다.',
         groups=[(r, by_region.get(r, [])) for r in region_order], redirect='/#camps', slugs=cs,
         extra=lambda c: f' <small>({int(c.get("visits") or 0)}회)</small>' if c.get('visits') else '').replace('</body>', camps_pc_js(camps, cs) + '</body>', 1))
     write('gear/index.html', hub_page(
