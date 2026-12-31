@@ -29,7 +29,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://kydz.kr'
 BRAND = '공대남자의 캠핑이야기'
-OG_DEFAULT = SITE + '/images/refs/og-1278df5b.jpg'
+OG_DEFAULT = SITE + '/images/refs/og-2786acc3.jpg'
 KST = datetime.timezone(datetime.timedelta(hours=9))
 OUT_DIRS = ['camps', 'gear', 'foods', 'series', 'menus']
 STATS_URL = 'https://kyd-stats.kydxyz.workers.dev/log'
