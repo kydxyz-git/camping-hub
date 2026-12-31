@@ -98,7 +98,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "모듬꼬치",
@@ -217,7 +217,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "등갈비",
@@ -242,6 +242,18 @@
         "name": "삼양 불닭소스",
         "url": "https://link.coupang.com/a/jUDLPXVapM",
         "thumb": "./images/menus/buy/309382251.jpg"
+      },
+      {
+        "label": "매운 고추",
+        "name": "국내산 청양고추",
+        "url": "https://link.coupang.com/a/jUWkNlrnqK",
+        "thumb": "./images/menus/buy/6201953316.jpg"
+      },
+      {
+        "label": "간장양념",
+        "name": "청정원 전통 돼지갈비양념",
+        "url": "https://link.coupang.com/a/jUWkNwv5SC",
+        "thumb": "./images/menus/buy/8180829931.jpg"
       }
     ],
     "buy_note": ""
@@ -332,7 +344,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "등심",
@@ -357,6 +369,12 @@
         "name": "농심 신라면 40개",
         "url": "https://link.coupang.com/a/jURMKoaVhY",
         "thumb": "./images/menus/buy/7958974.jpg"
+      },
+      {
+        "label": "살치살",
+        "name": "냉장 소고기 살치살 구이용",
+        "url": "https://link.coupang.com/a/jUWkNIswb6",
+        "thumb": "./images/menus/buy/8605303018.jpg"
       }
     ],
     "buy_note": ""
@@ -438,7 +456,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "어묵꼬치",
@@ -769,7 +787,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "크로와상",
@@ -830,6 +848,18 @@
         "name": "설향 딸기 중과",
         "url": "https://link.coupang.com/a/jUM2SZOoSW",
         "thumb": "./images/menus/buy/8785655895.jpg"
+      },
+      {
+        "label": "참외",
+        "name": "성주 꿀참외",
+        "url": "https://link.coupang.com/a/jUWkM6GA2K",
+        "thumb": "./images/menus/buy/8607316138.jpg"
+      },
+      {
+        "label": "샐러드",
+        "name": "국내산 채소믹스",
+        "url": "https://link.coupang.com/a/jUWkNbCToy",
+        "thumb": "./images/menus/buy/1676813901.jpg"
       }
     ],
     "buy_note": ""
@@ -978,7 +1008,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "된장찌개",
@@ -1009,6 +1039,12 @@
         "name": "오뚜기 옛날 참기름",
         "url": "https://link.coupang.com/a/jURMKRXaIC",
         "thumb": "./images/menus/buy/9519439579.jpg"
+      },
+      {
+        "label": "고추",
+        "name": "국내산 청양고추",
+        "url": "https://link.coupang.com/a/jUWkNlrnqK",
+        "thumb": "./images/menus/buy/6201953316.jpg"
       }
     ],
     "buy_note": ""
@@ -1218,7 +1254,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "떡볶이",
@@ -1243,6 +1279,12 @@
         "name": "농심 육개장 사발면",
         "url": "https://link.coupang.com/a/jUy8ylkxrM",
         "thumb": "./images/menus/buy/196473.jpg"
+      },
+      {
+        "label": "야채튀김",
+        "name": "사조 애니쿡 바삭한 야채튀김",
+        "url": "https://link.coupang.com/a/jUWkNhuCPY",
+        "thumb": "./images/menus/buy/165320127.jpg"
       }
     ],
     "buy_note": ""
@@ -1377,7 +1419,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "크뽕",
@@ -1509,7 +1551,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "비빔면",
@@ -1647,7 +1689,7 @@
     "ad": "협찬",
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "야끼소바",
@@ -1793,7 +1835,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "소곱창",
@@ -1934,7 +1976,7 @@
     ],
     "published": true,
     "created_at": "2026-12-31T00:00:00.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "삼겹살",
@@ -2114,7 +2156,7 @@
     "buy_note": "",
     "published": true,
     "created_at": "2026-12-30T04:16:33.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z"
+    "updated_at": "2026-12-31T00:08:00.784Z"
   },
   {
     "id": "menu_405b592e5f",
@@ -2195,7 +2237,7 @@
     "buy_note": "",
     "published": true,
     "created_at": "2026-12-30T04:16:33.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z"
+    "updated_at": "2026-12-31T00:08:00.784Z"
   },
   {
     "id": "menu_3cbf9cd1de",
@@ -2280,7 +2322,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "포장해 온 육수를 끓이고",
       "채소와 고기를 넣어 익혀 먹습니다",
@@ -2343,7 +2385,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "달군 팬에 훈제오리를 올려 볶듯이 굽고",
       "기름이 나오면 부추를 올려 숨이 죽을 정도만 익힙니다"
@@ -2390,7 +2432,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "오돌뼈는 팬에 볶아 데우고 주먹밥을 곁들입니다",
       "어묵꼬치는 주전자(포트)에 국물과 함께 넣어 끓입니다"
@@ -2438,7 +2480,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "화로대에 팬을 올리고 닭날개를 펼쳐 올립니다",
       "뒤집어 가며 속까지 익히고",
@@ -2485,7 +2527,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "패티를 굽고 치즈를 올려 녹입니다",
       "빵에 양상추, 양파, 패티를 차곡차곡 쌓고",
@@ -2555,7 +2597,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "밥에 고추다짐이를 넣어 섞고",
       "김 위에 얇게 펼쳐 돌돌 말아",
@@ -2600,7 +2642,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "손질한 꽃게에 마요네즈를 올리고",
       "숯불 석쇠에 올려",
@@ -2647,7 +2689,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "석쇠에 올려 겉만 노릇하게 굽고",
       "먹기 좋게 썬 뒤",
@@ -2690,7 +2732,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "남은 전과 명절 음식을 챙겨 가서",
       "팬에 올려 따뜻하게 데워 먹습니다"
@@ -2732,7 +2774,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "video": "./images/menus/toriya1-2/v.mp4",
     "video_note": "굽는 장면 · 소리 없음",
     "how": [
@@ -2807,7 +2849,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "빵에 그릭요거트를 바르고",
       "루꼴라, 무화과, 리코타 치즈 순으로 올립니다"
@@ -2836,6 +2878,12 @@
         "name": "브로드카세 사워도우 깜빠뉴",
         "url": "https://link.coupang.com/a/jUy8xJ3e7o",
         "thumb": "./images/menus/buy/9205348341.jpg"
+      },
+      {
+        "label": "무화과",
+        "name": "영암 무화과 (냉동, 반손질)",
+        "url": "https://link.coupang.com/a/jUWkMZRRxQ",
+        "thumb": "./images/menus/buy/9866645706.jpg"
       }
     ],
     "buy_note": ""
@@ -2867,7 +2915,7 @@
     ],
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "아구꼬리살에 양파와 버섯을 넣고",
       "매콤한 양념으로 볶습니다"
@@ -2909,7 +2957,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "팬 가장자리에 대패삼겹을 둘러 굽고",
       "가운데에 양념 쭈꾸미를 넣어 볶습니다",
@@ -2955,7 +3003,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "납작만두를 팬에 노릇하게 굽고",
       "접시에 둘러 담은 뒤 가운데에 무침회를 올립니다",
@@ -3037,7 +3085,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "video": "./images/menus/melon/v.mp4",
     "video_ratio": "9/16",
     "video_note": "올린 릴스 · 소리 없음",
@@ -3078,7 +3126,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "감자는 가늘게 채 썰고 오징어는 얇게 썹니다",
       "전분과 소금을 넣어 섞고",
@@ -3134,7 +3182,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "포장해 온 것을 냄비에 담고",
       "끓이기만 하면 끝"
@@ -3173,7 +3221,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "불닭볶음면을 삶아 찬물에 헹구고",
       "불닭소스에 먼저 비빈 뒤",
@@ -3228,7 +3276,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "숯불 그릴에 염통꼬치를 올려 돌려 가며 굽고",
       "양념 소스에 푹 찍어 먹습니다"
@@ -3268,7 +3316,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "방울토마토를 올리브유에 뭉근하게 익혀 콩피를 만들고 (집에서 미리 만들어 가면 편합니다)",
       "빵 위에 부라타치즈와 루꼴라를 올리고",
@@ -3336,7 +3384,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "냄비에 알배추와 팽이버섯을 듬뿍 넣고",
       "미리 준비한 아롱사태 수육을 위에 올려 끓입니다",
@@ -3397,7 +3445,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "석쇠에 기름을 살짝 바르고",
       "고등어·옥돔·박대를 올려",
@@ -3452,7 +3500,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "식빵에 스팸, 치즈, 양배추를 넣고",
       "핫샌드메이커에 넣어 약불에서 천천히 눌러 굽습니다",
@@ -3526,7 +3574,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "양갈비에 소금을 뿌리고",
       "화롯대 직화로 앞뒤를 굽습니다",
@@ -3581,7 +3629,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "칼국수를 끓이고",
       "메밀전병과 감자전은 팬에 데워 같이 냅니다"
@@ -3598,6 +3646,12 @@
         "name": "청정원 찰진 생칼국수",
         "url": "https://link.coupang.com/a/jUy8yqUFK8",
         "thumb": "./images/menus/buy/111217702.jpg"
+      },
+      {
+        "label": "감자전",
+        "name": "곰곰 바삭 한입 감자전",
+        "url": "https://link.coupang.com/a/jUWkNBsoeq",
+        "thumb": "./images/menus/buy/6072740742.jpg"
       }
     ],
     "buy_note": ""
@@ -3645,7 +3699,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "buy": [
       {
         "label": "견과류",
@@ -3676,6 +3730,12 @@
         "name": "솔리몬 스퀴즈드 레몬즙",
         "url": "https://link.coupang.com/a/jURMKIZt4C",
         "thumb": "./images/menus/buy/7473901049.jpg"
+      },
+      {
+        "label": "참외",
+        "name": "성주 꿀참외",
+        "url": "https://link.coupang.com/a/jUWkM6GA2K",
+        "thumb": "./images/menus/buy/8607316138.jpg"
       }
     ],
     "buy_note": ""
@@ -3705,7 +3765,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "또르띠야를 팬에 살짝 데우고",
       "샐러드를 올려 싸 먹습니다"
@@ -3746,7 +3806,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "두릅을 손질해 튀김옷을 얇게 입히고",
       "기름에 바삭하게 튀겨",
@@ -3791,7 +3851,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "팬에 양파와 베이컨을 볶고",
       "토마토소스를 넣어 끓이다가",
@@ -3864,7 +3924,7 @@
     },
     "published": true,
     "created_at": "2026-12-30T04:39:04.000Z",
-    "updated_at": "2026-12-30T23:04:21.084Z",
+    "updated_at": "2026-12-31T00:08:00.784Z",
     "how": [
       "차돌박이에 미나리를 올려 돌돌 말고",
       "버섯과 함께 찜기에 올려",
