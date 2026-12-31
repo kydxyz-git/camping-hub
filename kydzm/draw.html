@@ -18,6 +18,10 @@ li input{width:20px;height:20px;accent-color:var(--y)}li a{color:#fff;font-weigh
 li.off a{color:var(--s)}li.like{background:#3d3819}.ox{display:flex;gap:4px}.ox button{min-height:38px;width:44px;padding:0;background:var(--in);border:1px solid var(--line)}.ox .on{background:var(--b);color:#08202c;border-color:var(--b)}.ox .on.x{background:#ff9a88;border-color:#ff9a88}
 fieldset{border:0;padding:0;margin:0 0 16px}legend{color:var(--s);font-size:14px;padding:0;margin-bottom:4px}.seg{display:flex;gap:8px;flex-wrap:wrap}.seg input{position:absolute;opacity:0}.seg label>span{margin:0;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--t);font-size:16px;cursor:pointer}.seg input:checked+span{background:var(--b);color:#08202c;border-color:var(--b)}.seg input:focus-visible+span{outline:3px solid var(--b);outline-offset:2px}
 .btn{display:inline-block;border-radius:10px;border:1px solid var(--line);padding:10px 16px;color:var(--t);font-weight:700;text-decoration:none}.btn:hover{background:#1b344b}.fw{margin-bottom:16px}.fw details{display:inline-block;margin-left:12px;vertical-align:middle}.fw summary{cursor:pointer;color:var(--b);padding:8px 0}.fw ol{margin:4px 0;padding-left:20px;color:var(--s)}.fw li{display:list-item;padding:2px 0;border:0}#fmsg{margin:6px 0 0;color:var(--s);font-size:15px}#fmsg:empty{display:none}#fmsg.warn{color:var(--y)}.mut{margin-left:8px;padding:1px 7px;border-radius:6px;background:#23506f;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#q{max-width:420px}.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;margin:12px 0 4px}.none{color:var(--s);margin:8px 0}
+.post{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;white-space:normal;background:var(--card);padding:8px;min-height:80px}.post:hover{background:#1b3a57}.post img,.post i,#sel img{width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--in);display:block}
+.post b,#sel b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.35}.post small,#sel small{color:var(--s);font-size:14px;font-weight:600}.byurl summary{cursor:pointer;color:var(--b);padding:8px 0;width:max-content}.byurl .top{max-width:640px}
+#sel{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:8px}@media(max-width:560px){#sel{grid-template-columns:64px minmax(0,1fr)}#again{grid-column:1/3}}
 aside{position:sticky;top:16px}@media(max-width:860px){aside{position:static}}canvas{width:100%;max-width:340px;display:block;margin:0 auto 12px;border-radius:14px;background:var(--card);aspect-ratio:9/16}
 .go{display:grid;gap:8px}.go .main{font-size:20px;min-height:56px}#win{font-size:18px;font-weight:700;color:var(--y);margin:0;overflow-wrap:anywhere}#who{margin:0;color:var(--s);font-size:15px}[hidden]{display:none!important}
 </style></head><body><main id="login-screen" hidden>
@@ -26,7 +30,10 @@ aside{position:sticky;top:16px}@media(max-width:860px){aside{position:static}}ca
 </main><main id="app" hidden>
 <a class="link" href="./" style="text-decoration:none">← 관리 화면</a>
 <h1>이벤트 추첨</h1>
-<form class="top" id="form"><input type="url" id="link" aria-label="게시물 링크" placeholder="내 게시물 링크" required><button class="main" id="load">불러오기</button></form>
+<section id="picker"><label for="q" class="sr">제목으로 찾기</label><input type="text" id="q" placeholder="제목으로 찾기" autocomplete="off">
+<div id="posts" class="posts"><p class="none">게시물 목록을 불러오는 중…</p></div><button class="link" id="pmore" type="button" hidden>더 보기</button>
+<details class="byurl"><summary>링크로 불러오기</summary><form class="top" id="form"><input type="url" id="link" aria-label="게시물 링크" placeholder="내 게시물 링크" required><button id="load">불러오기</button></form></details></section>
+<div id="sel" hidden><img id="simg" alt=""><div><b id="stit"></b><small id="sinf"></small></div><button id="again" type="button">다른 게시물 고르기</button></div>
 <div id="msg" role="status"></div>
 <button class="link" id="demo" type="button">연습 명단으로 해 보기</button>
 <div class="grid" id="work" hidden><section>
@@ -49,7 +56,7 @@ const say = s => $('msg').textContent = s, kst = s => new Date(+new Date(s) + 32
 // ── 관리 화면용 (사용자 261231 '이 프로그램 내 홈페이지에 올려둬 일단'): 로그인은 다른 관리 화면과 같은 비밀번호, 댓글은 비공개 cupas의 ig-event 작업으로 모아 읽음(인스타 열쇠는 여기 없음).
 // 비밀번호를 바꾸면 index·threads·insights·camp-live·board·mutuals·links와 이 파일의 PASSWORD_HASH를 같이 바꾼다. 뽑은 결과는 저장하지 않는다(사용자 뜻).
 const PASSWORD_HASH = 'fc0d164e3259b5a28b9b7ac489e95e1638ba1bc37a27c2bb07ac7bdb624f1347', AUTH_KEY = 'kydz_admin_authed', RP = 'https://api.github.com/repos/kydxyz-git/cupas';
-const enter = () => { $('login-screen').hidden = true; $('app').hidden = false; };
+const enter = () => { $('login-screen').hidden = true; $('app').hidden = false; setTimeout(list); };
 if (sessionStorage.getItem(AUTH_KEY) === '1') enter(); else $('login-screen').hidden = false;
 $('lf').onsubmit = async e => { e.preventDefault(); const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode($('login-password').value)))].map(x => x.toString(16).padStart(2, '0')).join(''); if (h !== PASSWORD_HASH) return $('login-error').textContent = '비밀번호가 맞지 않습니다'; sessionStorage.setItem(AUTH_KEY, '1'); enter(); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -60,31 +67,52 @@ async function gh(path, o = {}) {
   if (!r.ok) throw Error(r.status === 401 ? '깃허브 토큰이 끝났습니다. 관리 화면에서 새로 넣어 주세요' : r.status === 403 || r.status === 404 ? '깃허브 토큰에 이 작업을 할 권한이 없습니다' : `불러오지 못했습니다 (${r.status})`);
   return r.status === 204 ? null : r.json();
 }
-async function loadPost(link) {
+// 고르는 목록 (사용자 261231 'URL 안 넣고 선택하는걸로도' → '바꿔줘'): cupas state/ig_posts.json(전체 게시물, 08·21시 갱신) + 작은 사진 state/thumbs/YYYY-MM.json(보이는 달만)
+let POSTS = null, shown = 12; const TH = {};
+const kind = p => p.product === 'REELS' ? '릴스' : '게시물', day = p => p.at.slice(0, 10).replaceAll('-', '. ');
+const found = () => { const w = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean); return POSTS.filter(p => w.every(x => p.title.toLowerCase().includes(x))); };
+const thumb = async p => { const ym = p.at.slice(0, 7); TH[ym] ??= gh(`/contents/state/thumbs/${ym}.json`, { maybe: true }).then(d => d?.items || {}).catch(() => ({})); return (await TH[ym])['ig:' + p.id] || ''; };
+function posts() {
+  if (!POSTS) return; const L = found();
+  $('posts').replaceChildren(...L.slice(0, shown).map(p => {
+    const b = document.createElement('button'), im = document.createElement('i'), d = document.createElement('div'), t = document.createElement('b'), n = document.createElement('small');
+    b.type = 'button'; b.className = 'post'; t.textContent = p.title || '(제목 없음)'; n.textContent = `${day(p)} · ${kind(p)}`; d.append(t, n); b.append(im, d); b.onclick = () => choose(p);
+    thumb(p).then(u => { if (!u) return; const i = new Image(); i.alt = ''; i.src = u; im.replaceWith(i); }); return b;
+  }));
+  if (!L.length) { const e = document.createElement('p'); e.className = 'none'; e.textContent = '맞는 게시물이 없습니다'; $('posts').append(e); }
+  $('pmore').hidden = L.length <= shown;
+}
+async function list() { try { POSTS = (await gh('/contents/state/ig_posts.json')).posts.filter(p => p.id && p.at).map(p => ({ ...p, title: p.title || '' })).sort((a, b) => b.at.localeCompare(a.at)); posts(); } catch (x) { const e = document.createElement('p'); e.className = 'none'; e.textContent = x.message; $('posts').replaceChildren(e); } }
+$('q').oninput = () => { shown = 12; posts(); }; $('pmore').onclick = () => { shown += 24; posts(); };
+$('again').onclick = () => { if (busy) return; $('sel').hidden = true; $('picker').hidden = false; };
+function byLink(link) {
   const code = link.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]+)/)?.[1]; if (!code) throw Error('인스타 게시물이나 릴스 링크를 넣어 주세요');
-  let post, acc = '';
-  for (const f of ['ig_media', 'ig_posts']) { const d = await gh(`/contents/state/${f}.json`); acc ||= typeof d.account === 'string' ? d.account : d.account?.username || ''; const L = Array.isArray(d) ? d : d.media || d.posts || Object.values(d).find(Array.isArray) || []; post = L.find(m => String(m.permalink || m.url || m.link || '').split('/').includes(code)); if (post) break; }
-  if (!post) throw Error('내 게시물 목록에 없는 링크입니다. 방금 올린 글은 아침 8시나 밤 9시 뒤에 됩니다');
+  if (!POSTS) throw Error('게시물 목록을 아직 불러오지 못했습니다');
+  const p = POSTS.find(m => String(m.permalink || '').split('/').includes(code)); if (!p) throw Error('내 게시물 목록에 없는 링크입니다. 방금 올린 글은 아침 8시나 밤 9시 뒤에 됩니다'); return p;
+}
+async function loadPost(post) {
   const mid = String(post.id).replace(/\D/g, ''), path = `/contents/state/ig_event/${mid}.json`, before = (await gh(path, { maybe: true }))?.collected_at, t0 = Date.now();
   await gh('/actions/workflows/ig-event.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { media: mid, word: $('word').value.trim() || '참여', deadline: $('end').value || '2099-12-31T23:59' } }) });
   for (let n = 0; Date.now() - t0 < 3e5; n++) {
     await wait(4000); say(`댓글을 불러오는 중… ${Math.round((Date.now() - t0) / 1000)}초 (보통 30초쯤)`);
-    const d = await gh(path, { maybe: true }); if (d && d.collected_at !== before) return { post: { id: mid, count: d.comments_count, me: acc.replace('@', '').toLowerCase() || 'kyd_zm', followers: 0 }, rows: d.rows };
+    const d = await gh(path, { maybe: true }); if (d && d.collected_at !== before) return { post: { id: mid, count: d.comments_count, me: 'kyd_zm', followers: 0 }, rows: d.rows };
     if (n % 3 === 2) { const run = (await gh('/actions/workflows/ig-event.yml/runs?per_page=5')).workflow_runs.find(r => +new Date(r.created_at) > t0 - 3e4); if (run?.status === 'completed' && run.conclusion !== 'success') throw Error('인스타에서 댓글을 모으지 못했습니다. 조금 뒤에 다시 눌러 주세요'); }
   }
   throw Error('5분이 지나도 끝나지 않았습니다. 집 PC가 켜져 있는지 봐 주세요');
 }
 
-$('form').onsubmit = async e => {
-  e.preventDefault(); if (busy) return; busy = true; $('load').disabled = true; say('댓글을 불러오는 중…');
+$('form').onsubmit = e => { e.preventDefault(); try { choose(byLink($('link').value)); } catch (x) { say(x.message); } };
+async function choose(p) {
+  if (busy) return; busy = true; stop(); $('work').hidden = true; $('picker').hidden = true; $('sel').hidden = false; $('again').disabled = $('demo').disabled = true; $('stit').textContent = p.title || '(제목 없음)'; $('sinf').textContent = `${day(p)} · ${kind(p)}`; $('simg').removeAttribute('src'); thumb(p).then(u => u && ($('simg').src = u));
+  scrollTo({ top: 0 }); say('댓글을 불러오는 중…');
   try {
-    let { post, rows: got } = await loadPost($('link').value);
+    let { post, rows: got } = await loadPost(p);
     got = [...new Map(got.map(r => [r.id, r])).values()]; const gap = post.count - got.length;
     say(`댓글 ${got.length}개를 모두 불러왔습니다` + (gap > 0 ? ` (인스타 표시는 ${post.count}개, 숨김·삭제된 댓글 때문에 다를 수 있습니다)` : '')); total = post.followers; open(post.id, post.me, got); fnote();
   } catch (x) { say(x.message || '인터넷 연결을 확인해 주세요'); }
-  busy = false; $('load').disabled = false;
-};
-$('demo').onclick = () => { const L = ['camping_a', 'forest_b', 'tent_c', 'fire_d', 'lake_e', 'star_f', 'river_g', 'moon_h', 'pine_i', 'cloud_j', 'wind_k', 'snow_l', 'hello_m', 'nice_n', 'wow_o', 'good_p']; say('연습 명단입니다'); $('fmsg').textContent = ''; open('demo', '', L.map((u, i) => ({ id: i, user: u, text: i < 12 ? '참여합니다!' : '사진 예뻐요', at: '2026-12-01T00:00:00Z' }))); L.slice(0, 9).forEach(u => fol[u] = 'O'); $('place').value ||= '연습 캠핑장'; show(); };
+  busy = false; $('again').disabled = $('demo').disabled = false;
+}
+$('demo').onclick = () => { $('sel').hidden = true; $('picker').hidden = false; const L = ['camping_a', 'forest_b', 'tent_c', 'fire_d', 'lake_e', 'star_f', 'river_g', 'moon_h', 'pine_i', 'cloud_j', 'wind_k', 'snow_l', 'hello_m', 'nice_n', 'wow_o', 'good_p']; say('연습 명단입니다'); $('fmsg').textContent = ''; open('demo', '', L.map((u, i) => ({ id: i, user: u, text: i < 12 ? '참여합니다!' : '사진 예뻐요', at: '2026-12-01T00:00:00Z' }))); L.slice(0, 9).forEach(u => fol[u] = 'O'); $('place').value ||= '연습 캠핑장'; show(); };
 function open(i, m, r) { stop(); id = i; me = m; rows = r; on = {}; fol = JSON.parse(localStorage['f' + id] || '{}'); showAll = false; wins = []; scene = null; $('win').hidden = $('save').hidden = true; $('draw').textContent = '추첨하기'; $('work').hidden = false; show(); still(); }
 
 const tagN = () => Math.max(0, Math.min(20, Math.floor(+$('tags').value) || 0));   // 친구 태그: 나와 본인을 뺀 서로 다른 @아이디 수
