@@ -90,10 +90,10 @@
   if (inAdminFrame || /[?&]embed=1/.test(location.search)) return;
   // 로그인 전엔 메뉴를 안 그림 + 잠금 없는 화면은 로그인 화면으로 (사용자 261203 '비밀번호 넣기 전까지는 왼쪽 메뉴도 안보여야', '콘티는 그냥 열리고')
   //  - 로그인 표시는 관리자 로그인 하나(sessionStorage kydz_admin_authed) — 대시보드·캠핑사이트 어디서 넣든 같이 열림
-  //  - 자기 로그인 화면이 있는 곳(대시보드·캠핑사이트)만 그 자리에서 묻고, 나머지는 대시보드 로그인으로 보냈다가 로그인하면 돌아옴(?next=)
+  //  - 자기 로그인 화면이 있는 곳(대시보드·캠핑사이트·이벤트 추첨)만 그 자리에서 묻고, 나머지는 대시보드 로그인으로 보냈다가 로그인하면 돌아옴(?next=)
   const isAuthed = () => { try { return sessionStorage.getItem('kydz_admin_authed') === '1'; } catch (e) { return false; } };
   const pageName = location.pathname.split('/').pop();
-  if (!isAuthed() && !['', 'index.html', 'camp-live.html'].includes(pageName)) {
+  if (!isAuthed() && !['', 'index.html', 'camp-live.html', 'draw.html'].includes(pageName)) {
     location.replace('./?next=' + encodeURIComponent(pageName + location.search + location.hash));
     return;
   }
@@ -135,7 +135,7 @@
     ['📌', '업무 관리', [['board.html', '📋', '운영판'], ['board.html?tab=posts', '📅', '올린 글 달력'], ['board.html?tab=autos', '⏰', '자동화'], ['board.html?tab=conns', '🔌', '연결']]],
     ['🎬', '콘텐츠 관리', [['./#series', '🎬', '시리즈 EP'], ['./#camps', '🏕', '캠핑장'], ['./#foods', '🍖', '음식'], ['./#items', '🛠', '장비'], ['links.html', '🔗', '링크 점검']]],
     ['📱', 'SNS 관리', [['youtube.html', '📺', '유튜브 AI시말서'],   // 순서·구분선 (사용자 261216 '저 메뉴 추가하자' → '저렇게 하되 구분 선 좀'): 넷째 칸 true = 앞에 선
-      ['mutuals.html', '📸', '인스타 공대남자', true], ['mutuals.html?acct=simalseo', '📸', '인스타 AI시말서'],
+      ['mutuals.html', '📸', '인스타 공대남자', true], ['mutuals.html?acct=simalseo', '📸', '인스타 AI시말서'], ['draw.html', '🎁', '이벤트 추첨'],   // 추첨 (사용자 261231 '메뉴에 넣어줘')
       ['threads.html', '🧵', '쓰레드 캠린이', true], ['sns.html?v=threads', '🧵', '쓰레드 AI시말서'],
       ['sns.html?v=blog', '📝', '블로그 공대남자', true], ['sns.html?v=blog2', '📝', '블로그 ' + blog2Name()]]],
     ['🔥', '딜보드 관리', [['deals.html', '🔥', '딜 보드']]],

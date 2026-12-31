@@ -22,13 +22,12 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{color:var(--s);font-size:14px
 .post{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;white-space:normal;background:var(--card);padding:8px;min-height:80px}.post:hover{background:#1b3a57}.post img,.post i,#sel img{width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--in);display:block}
 .post b,#sel b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.35}.post small,#sel small{color:var(--s);font-size:14px;font-weight:600}.byurl summary{cursor:pointer;color:var(--b);padding:8px 0;width:max-content}.byurl .top{max-width:640px}
 #sel{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:8px}@media(max-width:560px){#sel{grid-template-columns:64px minmax(0,1fr)}#again{grid-column:1/3}}
-aside{position:sticky;top:16px}@media(max-width:860px){aside{position:static}}canvas{width:100%;max-width:340px;display:block;margin:0 auto 12px;border-radius:14px;background:var(--card);aspect-ratio:9/16}
+aside{position:sticky;top:60px}@media(max-width:860px){aside{position:static}}canvas{width:100%;max-width:340px;display:block;margin:0 auto 12px;border-radius:14px;background:var(--card);aspect-ratio:9/16}
 .go{display:grid;gap:8px}.go .main{font-size:20px;min-height:56px}#win{font-size:18px;font-weight:700;color:var(--y);margin:0;overflow-wrap:anywhere}#who{margin:0;color:var(--s);font-size:15px}[hidden]{display:none!important}
-</style></head><body><main id="login-screen" hidden>
+</style><script src="lib/nav.js?v=261231"></script></head><body><main id="login-screen" hidden>
 <h1>이벤트 추첨</h1>
 <form id="lf" style="max-width:320px;display:grid;gap:10px"><label><span>관리 화면 비밀번호</span><input type="password" id="login-password" autocomplete="current-password" required></label><button class="main" id="login-submit">로그인</button><p id="login-error" role="status" style="margin:0;color:var(--y)"></p></form>
 </main><main id="app" hidden>
-<a class="link" href="./" style="text-decoration:none">← 관리 화면</a>
 <h1>이벤트 추첨</h1>
 <section id="picker"><label for="q" class="sr">제목으로 찾기</label><input type="text" id="q" placeholder="제목으로 찾기" autocomplete="off">
 <div id="posts" class="posts"><p class="none">게시물 목록을 불러오는 중…</p></div><button class="link" id="pmore" type="button" hidden>더 보기</button>
@@ -64,7 +63,7 @@ $('lf').onsubmit = async e => { e.preventDefault(); const h = [...new Uint8Array
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function gh(path, o = {}) {
   const tok = localStorage.getItem('kydz_cupas_gh_token') || localStorage.getItem('kydz_admin_gh_token'); if (!tok) throw Error('관리 화면에서 깃허브 토큰을 먼저 넣어 주세요');
-  const r = await fetch(RP + path, { cache: 'no-store', ...o, headers: { Accept: 'application/vnd.github.raw+json', Authorization: `Bearer ${tok}` } });
+  const r = await fetch(RP + path, { cache: 'no-store', knQuiet: true, ...o, headers: { Accept: 'application/vnd.github.raw+json', Authorization: `Bearer ${tok}` } });
   if (r.status === 404 && o.maybe) return null;
   if (!r.ok) throw Error(r.status === 401 ? '깃허브 토큰이 끝났습니다. 관리 화면에서 새로 넣어 주세요' : r.status === 403 || r.status === 404 ? '깃허브 토큰에 이 작업을 할 권한이 없습니다' : `불러오지 못했습니다 (${r.status})`);
   return r.status === 204 ? null : r.json();
